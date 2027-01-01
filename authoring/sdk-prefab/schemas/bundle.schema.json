@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcforge2.local/schemas/prefab/bundle.schema.json",
+  "title": "ArcForge Prefab Library Bundle",
+  "description": "Top-level authoring document for AssetRegistry v2 prefabs, variants, locks, and overrides.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "prefabs"],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 2
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "prefabs": {
+      "type": "object",
+      "additionalProperties": { "type": "object" }
+    },
+    "variants": {
+      "type": "object",
+      "additionalProperties": { "type": "object" }
+    },
+    "locks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["targetId"],
+        "properties": {
+          "targetId": { "type": "string" },
+          "fields": { "type": "array", "items": { "type": "string" } },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "overrides": {
+      "type": "object"
+    }
+  }
+}

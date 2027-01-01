@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcforge2.dev/schemas/vfx/emitter.schema.json",
+  "title": "VFX Emitter Descriptor",
+  "type": "object",
+  "required": ["id", "kind"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "kind": { "type": "integer", "minimum": 0, "maximum": 9 },
+    "rate": { "type": "number", "minimum": 0 },
+    "burst": { "type": "integer", "minimum": 0 },
+    "life": {
+      "type": "array",
+      "items": { "type": "number", "minimum": 0 },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "size": {
+      "type": "array",
+      "items": { "type": "number", "minimum": 0 },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "aspect": { "type": "number", "minimum": 0.01 },
+    "speed": {
+      "type": "array",
+      "items": { "type": "number", "minimum": 0 },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "spreadRad": { "type": "number", "minimum": 0 },
+    "direction": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "color": {
+      "type": "array",
+      "items": { "type": "number", "minimum": 0 },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "alpha": { "type": "number", "minimum": 0, "maximum": 1 },
+    "gravity": { "type": "number" },
+    "drag": { "type": "number", "minimum": 0 },
+    "heat": { "type": "number", "minimum": 0 },
+    "swirl": { "type": "number", "minimum": 0 },
+    "socket": { "$ref": "#/$defs/socketBinding" },
+    "sizeCurve": { "type": "array", "items": { "$ref": "#/$defs/keyframe" } },
+    "alphaCurve": { "type": "array", "items": { "$ref": "#/$defs/keyframe" } },
+    "tags": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "keyframe": {
+      "type": "object",
+      "required": ["t", "v"],
+      "additionalProperties": false,
+      "properties": {
+        "t": { "type": "number", "minimum": 0 },
+        "v": { "type": "number" },
+        "interp": { "enum": ["linear", "smooth", "step"] }
+      }
+    },
+    "socketBinding": {
+      "type": "object",
+      "required": ["bone"],
+      "additionalProperties": false,
+      "properties": {
+        "bone": { "type": "string", "minLength": 1 },
+        "offset": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "rotationEuler": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "followRotation": { "type": "boolean" },
+        "followMode": { "enum": ["rigid", "position-only", "world-spawn"] }
+      }
+    }
+  }
+}

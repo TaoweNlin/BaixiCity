@@ -1,0 +1,97 @@
+#play #settings .optRow[hidden],#play #settings .bx-caption[hidden]{display:none!important}
+#play #settings .optRail button:disabled{opacity:.4;cursor:default}
+#play #settings .optRail button:disabled[aria-pressed=true]{opacity:.74}
+#play #settings .bx-fg-tip{margin:0 0 5px;padding:0 0 7px;border-bottom:1px solid #97c6db20;color:#a8c3d1}
+#play #settings .bx-fg{border-bottom:0}
+#play #settings [data-do="pref.frameGen.true"]{letter-spacing:.05em}
+#bx-frame-rate{pointer-events:none;display:inline-flex;align-items:center;gap:5px;
+ color:#dfedf3;background:#0c1b2cde;box-shadow:0 2px 6px #09223a35;border:1px solid #b1d4eb57;padding:4px 8px;border-radius:7px;
+ font:600 11px/1.2 "Segoe UI","Microsoft YaHei",sans-serif;white-space:nowrap;user-select:none}
+#bx-frame-rate[hidden]{display:none}
+#bx-frame-rate b{font:750 13px/1.1 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums;color:#fff}
+#bx-frame-rate i{height:11px;width:1px;background:#afccdc55;margin:0 2px}
+#bx-frame-rate[data-active="yes"] b:last-child{color:#8affdf}
+@media(max-height:480px),(max-width:600px){
+ #bx-frame-rate{font-size:10px;padding:3px 5px;gap:4px}
+ #bx-frame-rate b{font-size:11px}
+}
+/* Beside the radar on wide screens. The old absolute position under the map
+   also belongs to the active commission card, so keep both in separate rows. */
+#play #hud #address:has(#bx-frame-rate:not([hidden])){
+ display:grid;grid-template-columns:max-content auto;grid-template-rows:max-content 1fr;
+ grid-template-areas:"radar district" "radar meter";align-items:start;row-gap:6px
+}
+#play #hud #address #map-btn{grid-area:radar}
+#play #hud #address #district{grid-area:district}
+#play #hud #address #bx-frame-rate{position:static;grid-area:meter;justify-self:start;max-width:max-content}
+@media(orientation:landscape) and (max-width:690px){
+ #play #hud #address #bx-frame-rate{align-self:end;margin-bottom:5px}
+}
+/* Phone portraits have the Toy strip and the game controls alongside the
+   radar. Share the exact map height with the commission lane below. */
+@media(orientation:portrait) and (max-width:950px){
+ :root{--bx-radar-h:clamp(58px,19vw,80px);--bx-hud-y:16px;--bx-meter-h:22px}
+ #play #hud #address{top:var(--bx-hud-y)}
+ #play #hud #address #map-btn{width:var(--bx-radar-h)}
+ #play #hud #address:has(#bx-frame-rate:not([hidden])){
+  grid-template-columns:max-content;grid-template-rows:var(--bx-radar-h) var(--bx-meter-h);
+  grid-template-areas:"radar" "meter";row-gap:4px
+ }
+ #play #hud #address #bx-frame-rate{box-sizing:border-box;height:var(--bx-meter-h)}
+ body:has(#bx-frame-rate:not([hidden])) #j-hud #j-track{
+   top:calc(var(--bx-hud-y) + var(--bx-radar-h) + 4px + var(--bx-meter-h) + 7px)
+ }
+}
+
+/* Reserve the right edge for controls and the numeric distance. Long
+   destination names may elide, but never the metres or the frame counter. */
+#play #hud #way div{min-width:0}
+#play #hud #way i,#play #hud #way strong{flex:none}
+#play #hud #way b,#play #hud #way small{display:block;min-width:0}
+@media(orientation:portrait) and (max-width:950px){
+ #play #hud #way{gap:4px;padding-right:6px}
+ #play #hud #way strong{padding-left:5px}
+ body:has(#j-hud:not([hidden]) #j-track:not([hidden])) #play #hud #note{
+   left:auto;right:10px;transform:none;max-width:min(47vw,206px);white-space:normal;line-height:1.35;font-size:12px;
+   top:calc(146px + 3px);text-align:center;padding:7px 9px
+ }
+ body[data-air=yes]:has(#j-hud:not([hidden])) #play #hud #note{top:202px}
+}
+@media(orientation:landscape) and (pointer:fine) and (max-height:635px){
+ #play #hud #address #map-btn{width:86px}
+ #play #hud #district small{display:none}
+}
+@media(orientation:landscape) and (pointer:fine) and (max-width:1190px){
+ #play #hud:has(#way:not([hidden])) #tools{gap:5px}
+ #play #hud:has(#way:not([hidden])) #tools kbd,#play #hud:has(#way:not([hidden])) #tools #missions-key span{display:none}
+ #play #hud #way{max-width:32vw;left:48%;gap:7px;transform:translateX(-50%)}
+ #play #hud #district{max-width:15vw;min-width:0}
+ #play #hud #district b,#play #hud #district small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(orientation:landscape) and (pointer:fine) and (max-width:920px){
+ #play #hud:has(#way:not([hidden])) #tools #clock{display:none}
+ #play #hud #way{max-width:29vw;left:50%;padding:5px 8px;gap:6px}
+ #play #hud #address #map-btn{width:86px}
+ #play #hud #district small{display:none}
+}
+@media(orientation:landscape) and (max-width:690px){
+ #play #hud #way{max-width:31vw;left:46%;transform:translateX(-50%)}
+ #play #hud #way small{font-size:9px}
+}
+
+@media(pointer:coarse) and (orientation:landscape) and (max-width:950px){
+ #play #hud #way:not([hidden]){max-width:28vw}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-width:815px){
+ #play #hud:has(#way:not([hidden])) #tools #clock{display:none}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:390px){
+ #j-hud #j-track{padding:5px 8px;max-width:clamp(168px,32vw,196px)}
+ #j-hud #j-track strong,#j-hud #j-track .j-guide{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
+ #j-hud #j-track strong{margin:2px 0}
+ #j-hud #j-track .j-clock{margin-top:3px;font-size:11px;line-height:1.25}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:355px){
+ #j-hud #j-marker[data-type=edge]{display:flex;gap:3px;transform:translate(-50%,-88%)}
+ #j-hud #j-marker[data-type=edge] span{font-size:10px;padding:3px 5px}
+}

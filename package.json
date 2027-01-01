@@ -1,0 +1,46 @@
+{
+  "name": "baixi-city",
+  "version": "19.6.0",
+  "license": "MIT",
+  "repository": "github:TaoweNlin/BaixiCity",
+  "private": true,
+  "type": "module",
+  "description": "Baixi City 19.6 · Xinghua Lane / ArcForge 2.1 WebGPU edition",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "workspaces": [
+    "packages/*",
+    "authoring/*",
+    "assets"
+  ],
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  },
+  "scripts": {
+    "wasm:verify": "node scripts/build-wasm.mjs --verify && node scripts/compile-embedded.mjs",
+    "wasm:rebuild": "node scripts/build-wasm.mjs --rebuild && node scripts/compile-embedded.mjs --rebuild",
+    "wasm:verify:compile": "node scripts/compile-embedded.mjs --compile",
+    "check:boundaries": "node scripts/check-boundaries.mjs --strict",
+    "test:p0": "node --test packages/types/tests/*.test.js packages/core/tests/*.test.js packages/wasm/tests/*.test.js packages/workers/tests/*.test.js packages/gpu/tests/*.test.js packages/render-graph/tests/*.test.js packages/compiler/tests/*.test.js packages/baker/tests/*.test.js packages/bundler/tests/*.test.js packages/cli/tests/*.test.js",
+    "verify:edition": "node --no-maglev --test checks/edition.test.mjs",
+    "site": "node tools/build-site.mjs",
+    "build:site": "npm run build && npm run site",
+    "prebuild": "node --no-maglev checks/workshop191.mjs",
+    "build": "node --no-maglev tools/build.mjs",
+    "build:fast": "node --no-maglev tools/build.mjs --gzip",
+    "check:game": "node --no-maglev packages/cli/bin/arcforge2.mjs check game --json",
+    "qa:core": "node --no-maglev tools/qa18.mjs",
+    "test": "node --no-maglev checks/run.mjs",
+    "build:assets": "node --no-maglev tools/build-viewer.mjs",
+    "build:all": "npm run build && npm run build:assets",
+    "street": "node --no-maglev tools/street-author.mjs",
+    "test:cover": "python qa/raid_cover_suite.py",
+    "build:anatomy": "node --no-maglev tools/raid-stage.mjs",
+    "test:anatomy": "node --no-maglev --test --test-concurrency=1 packages/physics/tests/*.test.js packages/animation/tests/*.test.js qa/raid_motion_binding.mjs && node --no-maglev qa/raid_thigh.mjs",
+    "test:anatomy:motion": "node --no-maglev qa/raid_human_skin.mjs review 27 && node --no-maglev qa/raid_loaded_motion.mjs && node --no-maglev qa/raid_contact_fit.mjs && node --no-maglev qa/raid_cover_motion.mjs thigh=campaign-thigh && node --no-maglev qa/raid_temporal.mjs --full"
+  }
+}

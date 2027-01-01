@@ -1,0 +1,106 @@
+{
+  "name": "@arcforge2/streaming",
+  "version": "2.1.0",
+  "description": "ArcForge 2.1 WebGPU streaming subsystem: GPU compute frustum/LOD culling, Hi-Z occlusion pyramid, Render Bundle reuse, drawIndexedIndirect with non-indirect fallback, 4-LOD toroidal GroundPages clipmap, 16-layer SurfacePages asset atlas pool, and generic SectorStreamer.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    },
+    "./indirect": {
+      "types": "./src/index.d.ts",
+      "import": "./src/indirect.js"
+    },
+    "./hierarchy": {
+      "types": "./src/index.d.ts",
+      "import": "./src/hierarchy.js"
+    },
+    "./geometry": {
+      "types": "./src/index.d.ts",
+      "import": "./src/geometry.js"
+    },
+    "./ground-pages": {
+      "types": "./src/index.d.ts",
+      "import": "./src/ground-pages.js"
+    },
+    "./surface-pages": {
+      "types": "./src/index.d.ts",
+      "import": "./src/surface-pages.js"
+    },
+    "./sector-window": {
+      "types": "./src/sector-window.d.ts",
+      "import": "./src/sector-window.js"
+    },
+    "./shadow-index": {
+      "types": "./src/shadow-index.d.ts",
+      "import": "./src/shadow-index.js"
+    },
+    "./pass-indices": {
+      "types": "./src/shadow-index.d.ts",
+      "import": "./src/shadow-index.js"
+    },
+    "./sectors": {
+      "types": "./src/index.d.ts",
+      "import": "./src/sectors.js"
+    },
+    "./cache": {
+      "types": "./src/index.d.ts",
+      "import": "./src/cache.js"
+    },
+    "./draw-visitor": {
+      "types": "./src/draw-visitor.d.ts",
+      "import": "./src/draw-visitor.js"
+    },
+    "./prefetch": {
+      "types": "./src/prefetch.d.ts",
+      "import": "./src/prefetch.js"
+    },
+    "./multi-draw": {
+      "types": "./src/multi-draw.d.ts",
+      "import": "./src/multi-draw.js"
+    },
+    "./resident": {
+      "types": "./src/resident.d.ts",
+      "import": "./src/resident.js"
+    },
+    "./hlod": {
+      "types": "./src/hlod.d.ts",
+      "import": "./src/hlod.js"
+    },
+    "./index-ranges": {
+      "types": "./src/index-ranges.d.ts",
+      "import": "./src/index-ranges.js"
+    },
+    "./relay": {
+      "types": "./src/index.d.ts",
+      "import": "./src/relay.js"
+    },
+    "./compile.worker": "./src/compile.worker.js",
+    "./lod.wgsl": "./src/lod.wgsl.js",
+    "./ground-field": "./src/ground-field.js"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "HLOD.md",
+    "PASS-INDICES.md"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "@arcforge2/types": "*",
+    "@arcforge2/gpu": "*",
+    "@arcforge2/workers": "*",
+    "@arcforge2/wasm": "*",
+    "@arcforge2/compiler": "*",
+    "@arcforge2/baker": "*",
+    "three": "0.180.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}

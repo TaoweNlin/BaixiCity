@@ -1,0 +1,47 @@
+{
+  "colliders": [
+    {
+      "id": "shop-wall-north",
+      "category": "wall",
+      "x": 0,
+      "y": 0,
+      "z": -4,
+      "w": 8,
+      "h": 3.2,
+      "d": 0.3
+    },
+    {
+      "id": "wall-lamp-01",
+      "category": "fixture",
+      "tags": ["mounted", "lighting-fixture"],
+      "attachTo": "shop-wall-north",
+      "mounted": true,
+      "x": -1.5,
+      "y": 1.4,
+      "z": -3.82,
+      "w": 0.25,
+      "h": 0.3,
+      "d": 0.22
+    },
+    {
+      "id": "street-bench-01",
+      "category": "prop",
+      "x": 2.8,
+      "y": 0,
+      "z": 1.5,
+      "w": 1.6,
+      "h": 0.85,
+      "d": 0.6
+    }
+  ],
+  "doors": [
+    {
+      "id": "shop-front-door",
+      "x": 0,
+      "z": -3.85,
+      "normalX": 0,
+      "normalZ": 1,
+      "open": true
+    }
+  ]
+}

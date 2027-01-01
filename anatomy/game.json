@@ -1,0 +1,10 @@
+{
+  "id": "baixi.anatomy",
+  "title": "白汐市 · 青岚人体动作室 10",
+  "engine": "2.0.0",
+  "entry": "main.js",
+  "scene": "scene.json",
+  "css": "style.css",
+  "strictWebGPU": true,
+  "output": "白汐市_青岚_人体动作室10.html"
+}

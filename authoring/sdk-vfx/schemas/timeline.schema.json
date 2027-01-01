@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcforge2.dev/schemas/vfx/timeline.schema.json",
+  "title": "VFX Timeline Track Descriptor",
+  "type": "object",
+  "required": ["id", "kind", "clips"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "kind": { "enum": ["emitter", "trail", "forceField", "paramCurve", "event"] },
+    "targetId": { "type": "string", "minLength": 1 },
+    "clips": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "start", "end"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "start": { "type": "number", "minimum": 0 },
+          "end": { "type": "number", "minimum": 0 },
+          "weight": { "type": "number", "minimum": 0 },
+          "payload": {}
+        }
+      }
+    },
+    "keyframes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["t", "v"],
+        "additionalProperties": false,
+        "properties": {
+          "t": { "type": "number", "minimum": 0 },
+          "v": { "type": "number" },
+          "interp": { "enum": ["linear", "smooth", "step"] }
+        }
+      }
+    },
+    "enabled": { "type": "boolean" }
+  }
+}

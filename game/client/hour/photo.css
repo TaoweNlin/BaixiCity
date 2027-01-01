@@ -1,0 +1,117 @@
+.snapshot #play{background:#0b1421}
+.snapshot #city{inset:auto}
+.snapshot #shade{display:none}
+#photo #composition{position:absolute;inset:auto;box-shadow:inset 0 0 0 1px #fff9;background:linear-gradient(90deg,transparent 33.28%,#ffffff87 33.31%,#ffffff87 33.36%,transparent 33.41%,transparent 66.59%,#ffffff87 66.64%,#ffffff87 66.69%,transparent 66.72%),linear-gradient(transparent 33.21%,#ffffff8a 33.32%,#ffffff8a 33.37%,transparent 33.46%,transparent 66.54%,#ffffff8a 66.64%,#ffffff8a 66.7%,transparent 66.79%)}
+#photo .p-panel{position:absolute;right:var(--gap);top:calc(clamp(13px,3vh,34px) + 63px);width:276px;background:var(--panel);max-height:calc(100vh - 121px);overflow-y:auto;scrollbar-width:thin;touch-action:pan-y;backdrop-filter:blur(17px);border-radius:0;border:1px solid #edf7ff2a;padding:18px 18px 14px;box-shadow:0 12px 44px #08162141}
+#photo .p-panel div{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#photo .p-panel div strong{font-size:16px;font-weight:850}
+#photo .p-panel button{background:#a8d6f111;border:none;box-shadow:none;height:32px;font-size:13px;flex:1;border-radius:0}
+#photo .p-panel #pc-default{background:none;color:var(--sea);height:auto;flex:0}
+#photo .p-panel button:hover,#photo .p-panel button.chosen{background:#9bccc52a;color:var(--sun)}
+#photo .p-presets{margin:15px 0 18px}
+#photo label{display:grid;align-items:center;grid-template-columns:1fr auto;row-gap:2px;margin-bottom:9px;color:#d4e5ef;font-size:12px}
+#photo label b{font-weight:650}
+#photo output{font:700 12px Consolas,monospace;color:var(--sun)}
+#photo input[type=range]{grid-column:1/-1;width:100%;height:20px;margin:0;appearance:none;outline-offset:0;cursor:pointer;background:none;touch-action:none}
+#photo input::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,var(--sea) var(--range),#7894ab69 var(--range));border-radius:0}
+#photo input::-webkit-slider-thumb{appearance:none;width:13px;height:13px;margin-top:-4.5px;border:2px solid #effffd;background:#1b5860;box-shadow:0 0 0 3px #8ae4ce21;border-radius:0;transform:rotate(45deg) scale(.8)}
+#photo .p-film{padding-top:10px;border-top:1px solid #e0ffff1f}
+#photo .p-film button{height:48px;font-size:11px;display:flex;flex-direction:column;gap:4px}
+#photo .p-film i{width:27px;height:16px;background:linear-gradient(137deg,#9bd1f0,#493e68 56%,#ff7e53);border-radius:4px}
+#photo .p-film button:nth-child(2) i{background:linear-gradient(135deg,#ffde99,#e48565 64%,#3c5556)}
+#photo .p-film button:nth-child(3) i{background:linear-gradient(135deg,#84f6ee,#255391 61%,#e186cd)}
+#photo .p-film button:nth-child(4) i{background:linear-gradient(135deg,#f8f7f1,#202632)}
+#photo{--panel:linear-gradient(145deg,#142c50f5,#0a1c39ec);--sun:#8ffff1;--sea:#88f6eb;--gap:4%;position:absolute;inset:0;pointer-events:none;z-index:7;color:#fff}
+#photo .p-panel{pointer-events:auto;clip-path:var(--cut);border-top:.15rem solid #82fff0;top:calc(5% + 4.77rem);width:clamp(288px,23vw,398px);scrollbar-color:#92ffff #122642;max-height:calc(88% - 5rem);z-index:6}
+#stage #photo.dialsOpen .focal{display:none}
+#photo .p-panel button{clip-path:var(--slope);font-size:1rem;min-height:2.59rem;padding-inline:.4rem}
+#photo .p-panel .p-film button{font-size:.83rem;min-height:3.32rem}
+#photo .p-panel .p-presets button:hover,#photo .p-panel button.chosen{color:#17274d;background:var(--bright)}
+#photo #pc-default{white-space:nowrap;min-width:3.14rem}
+#photo .p-panel label{font-size:.98rem;margin-block:.32rem}
+#photo .p-panel output{font-family:var(--display);font-size:1rem}
+#photo input[type=range]{height:1.81rem}
+#photo input::-webkit-slider-thumb{border:1px solid #e3ffff;box-shadow:0 0 0 1px #9bfff9;transform:rotate(45deg) scale(.92);background:linear-gradient(-45deg,#4cd5c1,#fff)}
+#photo .p-toggle,#photo .pc-extra button{height:2.85rem;min-width:3.05rem;background:#0d2146ab;gap:.47em;padding-inline:.87em;justify-content:center;font-weight:670;clip-path:var(--slope);border-left:.16rem solid #88fcff57}
+#photo .p-toggle:is([aria-pressed=true],:hover),#photo .pc-extra button:is(:hover,[aria-pressed=false]),#photo #pc-grid.isOn{background:var(--bright);color:#122548}
+#photo .pc-extra{position:absolute;left:4.7%;bottom:11.38%;display:flex;flex-wrap:wrap;gap:.34rem;align-items:center}
+#photo #pc-save b{font-family:var(--display);font-size:.96em}
+#photo .lensnotice{pointer-events:none;text-align:center}
+#photo #pc-report .ico{width:1.18em}
+#photo #pc-report span{white-space:normal;text-align:left}
+#photo #pc-take:disabled{opacity:.69}
+#photo #pc-take:disabled i{background:#cde0ed99}
+#photo .focal button{font-family:var(--display)}
+#photo .p-hint{position:absolute;left:4.9%;bottom:4.36%;text-shadow:0 1px 4px #071429;font-weight:620;font-size:.93rem}
+#photo .p-toast{position:absolute;top:18%;left:50%;translate:-50% 0;padding:.66rem 1.49rem;color:white;clip-path:var(--form);border-bottom:.15rem solid var(--mint);background:#0b203ee2;white-space:nowrap}
+#photo .target:disabled{opacity:.79}
+#stage.touch #photo .p-hint,#stage.noHints #photo .p-hint{display:none}
+#stage.touch #photo .pc-extra button,#stage.touch #photo .p-toggle{min-height:44px;min-width:44px}
+#stage.touch #photo .p-panel input{height:30px}
+#photo.busy,#photo.busy button,#photo.busy input{pointer-events:none}
+#photo.busy .shutter{animation:printing .7s ease-in-out infinite alternate}
+@keyframes printing{to{scale:.92;opacity:.76}}
+#photo #pc-count{white-space:nowrap}
+@media(max-width:1180px){
+ #photo .pc-extra{gap:.18rem;left:3.15%}
+ #photo .pc-extra button{padding-inline:.61rem}
+ #photo .pc-extra kbd{display:none}
+ #photo #pc-save b{display:none}
+}
+@media(orientation:landscape) and (max-height:580px),(orientation:landscape) and (max-width:864px){
+ #photo .p-panel{top:calc(2% + 51px);right:3.36%;width:clamp(210px,33vw,290px);max-height:calc(95dvh - 62px);padding:1.03rem 1.13rem}
+ #photo .p-panel div strong{font-size:14px}
+ #photo.dialsOpen .subjects{opacity:.74}
+ #photo .p-hint{display:none}
+ #photo .pc-extra{bottom:3.8%}
+ #photo .pc-extra button{font-size:11px}
+ #stage #photo .subjects{gap:.35rem;top:46.3%}
+ #stage #photo .target img{height:clamp(30px,11vh,53px);width:clamp(57px,18vh,89px)}
+ #stage #photo .lensnotice{white-space:normal;font-size:11.5px;max-width:50%;bottom:37%;padding:.41em .76em}
+ #stage #photo .lensnotice strong{white-space:nowrap}
+ #stage #photo .lenscontrols{bottom:8.5%}
+ #photo header .toptools{gap:.77rem}
+ #photo .pc-extra #pc-save b{display:none}
+ #photo .p-toggle span{display:none}
+ #stage #photo .focal button{font-size:11px}
+}
+@media(orientation:landscape) and (max-width:730px){
+ #photo .pc-extra{bottom:1.68%;gap:2px}
+ #stage #photo .pc-extra button{min-width:37px;min-height:39px;padding:0 .35rem}
+ #stage #photo .pc-extra #pc-crop svg{display:none}
+ #stage #photo .lenscontrols{gap:1.23rem;bottom:7.32%}
+ #stage #photo .subjects{top:45.1%;gap:.22rem}
+ #stage #photo .target span{font-size:10px}
+ #stage #photo .lensnotice{bottom:37%;max-width:51%}
+ #stage #photo #pc-label{display:none}
+}
+@media(max-aspect-ratio:1059/1000){
+ #photo .p-panel{right:5%;width:min(90vw,352px);max-height:62%;top:13%}
+ #photo .p-hint{display:none}
+ #photo .pc-extra{left:50%;bottom:max(2.2%,env(safe-area-inset-bottom));translate:-50% 0;width:max-content;gap:.55rem}
+ #photo .pc-extra button{font-size:.94rem;padding-inline:.89rem}
+ #photo .p-toggle span{display:none}
+ #stage #photo .lensnotice{font-size:.96rem;max-width:88%;width:max-content;white-space:nowrap}
+ #stage #photo .lenscontrols{bottom:14.84%}
+ #stage #photo .focal{bottom:26%}
+ #stage #photo .lensnotice{bottom:34%}
+ #photo .toptools{gap:.64rem}
+ #photo .strip small{display:none}
+ #photo.dialsOpen :is(.lensnotice,.subjects){visibility:hidden}
+}
+@media(max-aspect-ratio:1059/1000) and (max-height:725px){
+ #stage #photo .lenscontrols{bottom:11.85%}
+ #stage #photo .focal{bottom:24%}
+ #stage #photo .lensnotice{bottom:33.6%}
+ #stage #photo .lenscontrols>div{display:none}
+ #photo .pc-extra{bottom:1.6%}
+}
+
+@media(orientation:landscape) and (max-width:721px){
+ #stage #photo.dialsOpen .lenscontrols,#stage #photo.dialsOpen .lensnotice{left:38%}
+ #stage #photo.dialsOpen .lenscontrols{gap:.62rem}
+ #stage #photo.dialsOpen .pc-extra{left:2.5%;gap:.09em}
+ #stage #photo.dialsOpen .pc-extra button{font-size:11px;min-width:33px;min-height:34px}
+ #stage #photo.dialsOpen .p-panel{width:min(34vw,236px);padding-inline:1rem}
+ #stage #photo.dialsOpen .lensnotice{max-width:40%}
+}

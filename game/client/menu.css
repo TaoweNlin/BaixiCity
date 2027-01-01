@@ -1,0 +1,212 @@
+:root{--bx-top:env(safe-area-inset-top,0px);--bx-bottom:env(safe-area-inset-bottom,0px);--bx-left:env(safe-area-inset-left,0px);--bx-right:env(safe-area-inset-right,0px);--bx-height:calc(100dvh - var(--bx-top) - var(--bx-bottom))}
+#play #hud,#play #overlay,#play #settings,#play #atlas,#play #photo,#j-modal{inset:var(--bx-top) var(--bx-right) var(--bx-bottom) var(--bx-left);height:auto;width:auto}
+#play #overlay #window{max-height:calc(var(--bx-height) - 15px)}
+#play #settings>section,#play #settings>article{max-height:calc(var(--bx-height) - 24px)}
+#play #prefs #toy-turn{background:#0d4e5c;color:#b0fcef;padding:9px 12px}
+#toy-explain{padding:.5em;color:#ffdb9e;font-size:13px}
+@media(pointer:coarse),(max-width:710px){
+ #play #hud #context{left:auto;right:calc(5vw + 74px);bottom:calc(9vh + 78px);padding:10px 12px;min-height:44px;max-width:min(225px,46vw);justify-content:center}
+ #play #hud:has(#express:not([hidden])) #context{right:calc(5vw + 144px);bottom:calc(9vh + 72px);max-width:33vw}
+ #play #hud #context kbd,#play #tools kbd{display:none}
+ #play #hud #context span{white-space:normal;text-align:center}
+ #play #tools button{min-width:36px;height:36px}
+ #play #tools{gap:5px}
+ #play #hud #mobility{top:calc(3.27vh + 44px)}
+ #play #hud #stick{left:4vw;bottom:5vh}
+}
+@media(pointer:coarse) and (orientation:portrait),(max-width:710px) and (orientation:portrait){
+ #play #hud #context,#play #hud:has(#express:not([hidden])) #context{right:5vw;bottom:calc(9vh + 151px);max-width:78vw}
+ #play #hud:has(#way:not([hidden])) #mobility{top:calc(4vh + 133px)}
+ #play #hud #address #map-btn{width:clamp(59px,20vw,86px)}
+}
+@media(max-width:365px){#play #tools #clock{display:none}#play #tools button{min-width:32px}}
+@media(pointer:coarse) and (max-height:450px) and (orientation:landscape){
+ #play #tools #missions-key span{display:none}
+ #play #hud #context{right:calc(5vw + 76px);bottom:calc(9vh + 76px);max-width:34vw}
+ #play #address #map-btn{width:70px}
+ #play #hud #touch button{width:54px;height:54px}
+ #play #hud #touch #call,#play #hud #touch #dropKey{bottom:calc(9vh + 65px)}
+ #play #hud #touch #fast{right:calc(5vw + 67px)}
+ #play #hud #touch #express{right:5vw;bottom:calc(9vh + 66px)}
+ #play #hud #touch:has(#express:not([hidden])) #call{right:calc(5vw + 67px);bottom:calc(9vh + 66px)}
+}
+#boarding .b-head{top:max(5.2%,calc(6px + var(--bx-top)))}
+#boarding .b-stub{bottom:max(5.6%,calc(12px + var(--bx-bottom)))}
+#boarding .b-head,#boarding .b-name,#boarding .b-stub{left:max(var(--margin),calc(10px + var(--bx-left)))}
+#boarding .b-head,#boarding .b-stub{right:max(var(--margin),calc(10px + var(--bx-right)))}
+#play #prefs #toy-turn[hidden],#toy-explain[hidden]{display:none!important}
+#j-hud #j-track{margin-top:var(--bx-top);margin-left:var(--bx-left)}
+#j-message{top:max(9vh,calc(5px + var(--bx-top)))}
+@media(pointer:coarse){
+ #boarding footer span{display:none}
+ #boarding footer:before{content:'左侧摇杆移动　　右侧滑动转向　　双指缩放';font-size:clamp(10px,2.85vw,15px);letter-spacing:0}
+ :lang(en) #boarding footer:before{content:'Move on the left · Drag to look · Pinch to zoom'}
+ #boarding .b-name{top:max(15.6%,calc(44px + var(--bx-top)))}
+ #j-hud #j-track{max-width:min(188px,47vw)}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:455px){
+ #j-hud #j-track{top:calc(3.27vh + 78px);max-width:clamp(138px,23vw,197px)}
+ #j-modal:not([data-page="talk"]){padding:4px 7px}
+ #j-modal .j-book{padding:7px 12px 4px}
+ #j-modal .j-book .j-head{margin:0 0 6px}
+ #j-modal .j-book .j-body{display:grid;grid-template-columns:minmax(133px,28%) minmax(0,1fr);gap:9px}
+ #j-modal .j-book .j-options{display:grid;grid-template-columns:1fr;grid-template-rows:repeat(4,minmax(38px,1fr));gap:4px}
+ #j-modal .j-book .j-option{min-height:0;padding-block:3px}
+ #j-modal .j-book .j-info{max-height:max(145px,calc(var(--bx-height) - 97px));overflow-y:auto}
+ #j-modal .j-book .j-art{height:clamp(22px,calc(var(--bx-height) - 290px),58px)}
+ #j-modal .j-book .j-art strong{bottom:4px}
+ #j-modal .j-book .j-content{padding:7px 11px}
+ #j-modal .j-book .j-info p{font-size:13px;margin:4px 0;line-height:1.35}
+ #j-modal .j-book .j-save{padding-top:3px}
+ #j-modal .j-book .j-actions{margin-top:6px}
+ #j-modal .j-info :is(.j-loss,.j-primary,.j-sub){min-height:35px;padding:5px 10px}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:355px){
+ #j-modal .j-book .j-art{display:none}
+ #j-modal .j-book .j-info h2{font-size:17px}
+ #j-modal .j-book .j-info .j-from{margin-top:0;font-size:11px}
+ #j-modal .j-book .j-head h1{font-size:20px}
+ #j-hud #j-track{top:calc(3.27vh + 77px)}
+}
+
+@media(pointer:coarse) and (max-width:760px) and (orientation:landscape){
+ #play #hud:has(#way:not([hidden])) #tools #clock{display:none}
+ #play #hud:has(#way:not([hidden])) #way{max-width:28vw;left:46%;transform:translateX(-50%)}
+ #play #hud:has(#way:not([hidden])) #way b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+}
+
+@media(pointer:coarse) and (orientation:portrait){
+ #play #hud #note{top:calc(4vh + 93px);font-size:12px;line-height:1.35;padding:7px 12px;max-width:76vw;white-space:normal;text-align:center}
+ #play #hud:has(#way:not([hidden])) #note{top:calc(4vh + 178px)}
+}
+
+/* Bilibili's desktop phone mock has a 55–87px floating strip and supplies no inset.
+   Keep the world full bleed. Reserve the larger of the inset and strip, just once. */
+:root{
+ --bx-top:var(--bx-sdk-top,env(safe-area-inset-top,0px));
+ --bx-left:var(--bx-sdk-left,env(safe-area-inset-left,0px));
+ --bx-right:var(--bx-sdk-right,env(safe-area-inset-right,0px));
+ --bx-bottom:var(--bx-sdk-bottom,env(safe-area-inset-bottom,0px));
+}
+#play #hud.off{pointer-events:none}
+#play #unhide{bottom:calc(var(--bx-bottom) + 30px);right:calc(var(--bx-right) + 16px)}
+#play #settings,#play #overlay{padding:clamp(6px,1.6vh,17px) clamp(7px,2.2vw,35px);background:#03182c79;backdrop-filter:blur(8px)}
+#play #window,#play #settings aside{background:linear-gradient(135deg,#193448f9,#0a1b2efc 65%);border:1px solid #b3daff42;
+ overflow:hidden;display:flex;flex-direction:column;min-height:0;max-width:100%;border-radius:21px;box-shadow:0 18px 54px #04142863;padding:0;max-height:100%}
+#play #settings aside{width:445px;height:min(610px,100%);--ice:#85f0de}
+#play #overlay #window{width:620px;height:min(604px,100%);max-height:100%}
+#play #settings header,#play #window .top{display:flex;justify-content:flex-start;align-items:center;gap:12px;min-width:0;flex:none;padding:16px 20px 12px;margin:0;border:0;background:linear-gradient(115deg,#29506665,transparent 80%)}
+#play #window .top>div{border-left:4px solid #ffab69;padding-left:12px}
+#play #window h1,#play #settings h2{letter-spacing:.025em;font-size:21px;line-height:1.25;margin:2px 0 0;color:#f9fcff}
+#play #window .top small,#play #settings header small{font-size:10px;font-weight:750;letter-spacing:.09em;color:#89e9db}
+#play #quit,#play #settings header button{margin:0 0 0 auto;flex:none;color:#ecf4ff;width:37px;height:37px;padding:0;font-size:25px;line-height:30px;background:#b5dbff14;border-radius:50%;border:1px solid #d5eeff38;display:grid;place-items:center}
+#play #window .bar,#play #settings footer{display:flex;align-items:center;justify-content:space-between;flex:none;margin:0;gap:9px;border-top:1px solid #addbf828;padding:10px 15px;background:#07172c99}
+#play #window .bar>span{font-size:12px;color:#a7bfd0}
+#play #settings footer button,#play #window .bar button{min-height:41px;border-radius:10px;font-weight:700;font-size:14px;letter-spacing:.02em}
+#play #window .bar button,#play #settings footer button:last-child{color:#091e33;background:#abf0e6;min-width:45%;padding:0 18px;margin-left:auto}
+#play #window .bar button span{color:inherit}
+#play .bx-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#061628aa;border:1px solid #b7dffe21;border-radius:12px;padding:3px 4px;gap:2px;flex:none;margin:0 14px 5px}
+#play .bx-tabs button{font-size:14px;font-weight:700;letter-spacing:.02em;min-height:37px;color:#afc4d5;line-height:1.2;background:transparent;padding:0 1px;border-radius:9px}
+#play .bx-tabs button[aria-pressed=true]{background:#8ceadc;color:#062733;box-shadow:0 2px 7px #0513226b}
+#play #window .bx-tabs button[aria-pressed=true]{background:#ffb674;color:#331c10}
+#play .bx-tabs button:focus-visible,#play .bx-action:focus-visible{outline:2px solid white;outline-offset:-2px}
+#play #settings .optBody,#play #help{display:block;min-height:0;flex:1;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#557286 transparent;padding:0 19px 14px;margin:0}
+#play #help *:not(button),#play #settings .optBody *:not(input){touch-action:pan-y}
+#play #settings .bx-group,#play #prefs{display:block;min-width:0}
+#play #prefs .bx-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#play #prefs .bx-group[hidden],#play #settings .bx-group[hidden]{display:none!important}
+#play #settings h3,#play #prefs h3{grid-column:1/-1;display:flex;align-items:center;gap:8px;color:#a9c9da;font-size:12px;letter-spacing:.07em;padding:0;border:0;margin:14px 0 4px;font-weight:680}
+#play #prefs h3:before{content:'';display:block;width:3px;height:11px;background:#ffab69;transform:skew(-12deg)}
+#play #prefs h3:after{content:'';height:1px;background:#bce2ff21;flex:1}
+#play #settings .optRow{gap:10px;min-height:52px;font-size:14px;font-weight:650;justify-content:space-between}
+#play #settings .optRow>span{flex:none;max-width:37%}
+#play #settings .optRail{margin:0;flex:0 1 68%;min-width:0}
+#play #settings .optRail button{font-size:13px;height:35px;flex:1;white-space:nowrap;min-width:0;padding:1px 4px}
+#play #settings .bx-caption,#play #settings #viewHint{margin:12px 0 0;color:#a3c0d3;font-size:12px;line-height:1.6}
+#play #settings #viewHint{margin-top:16px;border-top:1px solid #ebfbff16;padding-top:10px}
+#play #settings .bx-turn #toy-turn{display:flex;align-items:center;justify-content:center;margin:8px 0 6px;background:#124552;border:1px solid #67e3d65a;min-height:42px;color:#a0f8e4;border-radius:11px;width:100%;font-weight:730;font-size:14px}
+#play #settings .bx-turn #toy-turn[hidden]{display:none!important}
+#play #prefs .bx-action{display:flex;align-items:center;gap:10px;min-width:0;min-height:54px;background:#183148a8;padding:9px 12px;border-radius:12px;border:1px solid #aad3f52a;font-size:14px;line-height:1.32;text-align:left;font-weight:680;color:#eff6ff}
+#play #prefs .bx-action::before{display:none}
+#play #prefs .bx-action:hover{background:#264761;border-color:#aad3f577}
+#play #prefs .bx-action:active{background:#166270}
+#play #prefs .bx-action svg{width:20px;height:20px;flex:none;stroke:#7de3d8;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#play #prefs #bx-explore .bx-action:nth-child(-n+5) svg,#play #prefs #bx-rides .bx-action:nth-child(n+7) svg{stroke:#ffb679}
+#play #prefs .bx-action kbd{order:2;min-width:19px;text-align:center;padding:3px 4px;border:1px solid #94a8c442;border-radius:5px;color:#9eb8cf;background:#132439;font:600 11px Arial;margin-left:auto}
+#play #prefs #bx-control{display:block}
+#play #prefs .bx-touch-guide{display:none}
+#play #prefs .bx-key-guide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#play #prefs .bx-key-guide p,#play #prefs .bx-touch-guide p{display:flex;min-height:40px;font-size:13px;gap:9px;line-height:1.55;padding:7px 0;border-bottom:1px solid #d7ecff14}
+#play #prefs .bx-key-guide kbd{font-size:11px;min-width:55px}
+#play #window .bx-tabs,#play #settings .bx-tabs{position:relative;z-index:1}
+@media(pointer:coarse),(max-width:720px){
+ #play #prefs .bx-touch-guide{display:block}
+ #play #prefs .bx-key-guide,#play #prefs .bx-action kbd,#play #window .bar>span{display:none}
+ #play #window .bar button{width:100%}
+ #play #settings aside,#play #overlay #window{height:min(558px,100%);width:min(468px,100%);border-radius:17px}
+ #play #settings header,#play #window .top{padding:11px 14px 9px}
+ #play #settings header span{width:37px;height:37px}
+ #play #settings h2,#play #window h1{font-size:19px}
+ #play #settings .optBody,#play #help{padding:0 13px 13px}
+ #play .bx-tabs{margin:0 12px 4px}
+ #play #window .bar,#play #settings footer{padding:8px 12px}
+ #play #settings .optRow{min-height:48px;font-size:13px;gap:6px}
+ #play #settings .optRail button{font-size:12px;padding:0 2px}
+ #play #prefs .bx-action{font-size:13px;gap:8px;min-height:48px;padding:9px 10px}
+ #play #prefs .bx-action svg{width:18px;height:18px}
+}
+@media(orientation:portrait) and (max-width:950px){
+ :root[data-bx-toy]{--bx-top:max(92px,var(--bx-sdk-top,env(safe-area-inset-top,0px)));--bx-bottom:max(10px,var(--bx-sdk-bottom,env(safe-area-inset-bottom,0px)))}
+ #play #hud #address{left:11px;top:16px}
+ #play #hud #address #map-btn{width:clamp(58px,19vw,80px)}
+ #play #hud #tools{top:8px;right:10px;gap:5px}
+ #play #hud #tools button{height:40px;min-width:39px;border-radius:10px;padding:0 8px;justify-content:center}
+ #play #hud #tools #clock{padding:0 8px}
+ #play #hud #mobility,#play #hud:has(#way:not([hidden])) #mobility{right:10px;top:55px;gap:6px}
+ #play #hud #mobility button{min-height:37px;padding:7px 12px;font-size:13px}
+ #play #hud #way{top:100px;right:10px;left:auto;max-width:min(47vw,206px);transform:none}
+ #play #hud #altimeter{top:99px;right:10px}
+ #play #hud:has(#way:not([hidden])) #altimeter{top:143px;right:10px}
+ #play #hud #note{top:101px}
+ #play #hud:has(#way:not([hidden])) #note{top:146px}
+ #j-hud #j-track{left:10px;top:100px;max-width:calc(49vw - 12px);min-width:0}
+ #play #hud #kits{bottom:8px}
+ #play #overlay,#play #settings{padding:7px 10px 10px;align-items:flex-start;justify-content:center}
+ #play #hud #touch #call,#play #hud #touch #dropKey{bottom:calc(9vh + 76px)}
+ #play #hud #touch #fast{right:calc(5vw + 70px)}
+ #play #hud #context,#play #hud:has(#express:not([hidden])) #context{bottom:calc(9vh + 148px)}
+ #boarding .b-name{top:max(16%,calc(50px + var(--bx-top)))}
+ #boarding .b-head{top:calc(7px + var(--bx-top))}
+ #boarding .b-stub{bottom:max(5%,calc(12px + var(--bx-bottom)))}
+ #play #hud #district,#play #tools kbd,#play #hud #missions-key span,#play #map-btn kbd{display:none}
+}
+@media(orientation:portrait) and (max-width:364px){
+ #play #hud #tools button{min-width:38px}
+ #play #hud #tools #clock{display:none}
+ #play #settings .optRail button{font-size:11.5px}
+ #play #settings .optRow{font-size:12px}
+ #play .bx-tabs button{font-size:12px}
+ #play #prefs .bx-action{padding:8px;font-size:12px}
+ #play #window .bar,#play #settings footer{padding:6px 9px}
+}
+@media(orientation:landscape) and (max-height:530px){
+ #play #settings,#play #overlay{padding:5px 8px;justify-content:center;align-items:center}
+ #play #settings aside,#play #overlay #window{width:min(770px,100%);height:100%;border-radius:14px;position:relative;display:grid;grid-template-columns:clamp(130px,23vw,190px) 1fr;grid-template-rows:auto 1fr auto;gap:0;overflow:hidden}
+ #play #settings header,#play #window .top{grid-column:1;grid-row:1;padding:12px 10px 6px 13px}
+ #play #window .top>div{padding-left:7px}
+ #play #settings header small,#play #window .top small,#play #settings header>span,#play #window .bar>span{display:none}
+ #play #settings h2,#play #window h1{font-size:15px}
+ #play #quit,#play #settings header button{height:30px;width:30px;font-size:23px}
+ #play #window .bx-tabs,#play #settings .bx-tabs{grid-column:1;grid-row:2/4;display:grid;grid-template-rows:repeat(4,minmax(31px,1fr));grid-template-columns:1fr;margin:8px 10px 12px;padding:4px;min-height:0}
+ #play .bx-tabs button{min-height:30px;font-size:13px}
+ #play #settings .optBody,#play #help{grid-column:2;grid-row:1/3;border-left:1px solid #c0d8ff1f;padding:0 14px 11px;min-width:0}
+ #play #window .bar,#play #settings footer{grid-column:2;grid-row:3;padding:6px 10px}
+ #play #settings footer button,#play #window .bar button{font-size:13px;min-height:34px;height:34px}
+ #play #settings .optRow{min-height:44px}
+ #play #prefs .bx-action{min-height:40px;font-size:12px;padding:6px 10px}
+ #play #window .bar button{width:auto}
+}
+:lang(en) #play .bx-tabs button{font-size:12px}
+:lang(en) #play #prefs .bx-action{font-size:12px}
+#gpu-state article{max-height:min(95dvh,calc(var(--bx-height) - 12px));overflow:auto}
+@media(orientation:portrait){#gpu-state{padding-top:var(--bx-top);padding-bottom:var(--bx-bottom)}}

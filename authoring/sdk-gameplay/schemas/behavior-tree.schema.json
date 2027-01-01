@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcforge2.dev/schemas/gameplay/behavior-tree.schema.json",
+  "title": "Gameplay Behavior Tree",
+  "type": "object",
+  "required": ["id", "root"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "version": { "type": "string" },
+    "description": { "type": "string" },
+    "root": { "$ref": "#/$defs/node" },
+    "tags": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "node": {
+      "type": "object",
+      "required": ["id", "type"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "type": { "enum": ["selector", "sequence", "parallel", "inverter", "condition", "action"] },
+        "name": { "type": "string" },
+        "children": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/node" }
+        },
+        "child": { "$ref": "#/$defs/node" },
+        "successPolicy": { "enum": ["all", "any"] },
+        "failurePolicy": { "enum": ["any", "all"] },
+        "key": { "type": "string" },
+        "op": { "enum": ["eq", "neq", "gt", "gte", "lt", "lte", "truthy", "falsy", "exists"] },
+        "value": {},
+        "action": { "type": "string" },
+        "params": { "type": "object" },
+        "duration": { "type": "number", "minimum": 0 },
+        "setKey": { "type": "string" },
+        "setValue": {}
+      }
+    }
+  }
+}

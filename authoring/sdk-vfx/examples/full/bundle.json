@@ -1,0 +1,180 @@
+{
+  "version": "2.0.0",
+  "id": "vfx-full-blade-burst",
+  "seed": 1337,
+  "emitters": [
+    {
+      "id": "impact-sparks",
+      "kind": 0,
+      "burst": 32,
+      "rate": 12,
+      "life": [0.18, 0.55],
+      "size": [0.04, 0.12],
+      "aspect": 1.8,
+      "speed": [2.5, 7.2],
+      "spreadRad": 2.4,
+      "direction": [0, 1, 0],
+      "color": [2.42, 0.42, 0.08],
+      "alpha": 1.0,
+      "gravity": 9.81,
+      "drag": 2.1,
+      "heat": 1.2,
+      "socket": { "bone": "hand_r", "offset": [0.1, 0.0, 0.45], "followRotation": true, "followMode": "rigid" },
+      "sizeCurve": [
+        { "t": 0.0, "v": 1.2, "interp": "smooth" },
+        { "t": 0.5, "v": 0.65, "interp": "linear" }
+      ],
+      "alphaCurve": [
+        { "t": 0.0, "v": 1.0, "interp": "smooth" },
+        { "t": 0.5, "v": 0.0, "interp": "linear" }
+      ],
+      "tags": ["combat", "impact"]
+    },
+    {
+      "id": "shock-ring",
+      "kind": 6,
+      "burst": 1,
+      "rate": 0,
+      "life": [0.3, 0.45],
+      "size": [0.8, 2.6],
+      "speed": [0, 0],
+      "color": [0.31, 1.47, 2.18],
+      "alpha": 0.85,
+      "gravity": 0,
+      "drag": 0.5,
+      "tags": ["shockwave"]
+    },
+    {
+      "id": "dust-plume",
+      "kind": 4,
+      "burst": 10,
+      "rate": 4,
+      "life": [0.4, 0.9],
+      "size": [0.25, 0.6],
+      "speed": [0.8, 2.0],
+      "color": [0.42, 0.46, 0.52],
+      "alpha": 0.5,
+      "gravity": -0.4,
+      "drag": 1.6,
+      "swirl": 0.6
+    }
+  ],
+  "trails": [
+    {
+      "id": "heavy-sweep",
+      "azimuthDeg": 15,
+      "elevationDeg": 8,
+      "bankDeg": -12,
+      "fromDeg": -110,
+      "toDeg": 95,
+      "radius": 1.75,
+      "center": [0, 1.1, 0],
+      "width": 0.36,
+      "palette": 1,
+      "duration": 0.24,
+      "tailLag": 0.09,
+      "release": 0.16,
+      "motes": true,
+      "moteDensity": 1.5,
+      "refraction": 0.35,
+      "socket": { "bone": "weapon_root", "offset": [0, 0, 0.2], "followRotation": true, "followMode": "rigid" },
+      "tags": ["slash", "heavy"]
+    }
+  ],
+  "forceFields": [
+    {
+      "id": "swirl-vortex",
+      "kind": "vortex",
+      "origin": [0, 1.0, 0],
+      "axis": [0, 1, 0],
+      "strength": 4.5,
+      "radius": 6.0,
+      "falloff": 1.2,
+      "enabled": true
+    },
+    {
+      "id": "cross-wind",
+      "kind": "directional",
+      "origin": [0, 0, 0],
+      "axis": [1, 0, 0.25],
+      "strength": 1.2,
+      "radius": 20.0,
+      "falloff": 0,
+      "enabled": true
+    }
+  ],
+  "timelines": [
+    {
+      "id": "tl-trail",
+      "kind": "trail",
+      "targetId": "heavy-sweep",
+      "clips": [
+        { "id": "clip-sweep", "start": 0.0, "end": 0.4, "weight": 1.0 }
+      ]
+    },
+    {
+      "id": "tl-sparks",
+      "kind": "emitter",
+      "targetId": "impact-sparks",
+      "clips": [
+        { "id": "clip-burst", "start": 0.08, "end": 0.55, "weight": 1.0 }
+      ]
+    },
+    {
+      "id": "tl-events",
+      "kind": "event",
+      "clips": [
+        { "id": "evt-shake", "start": 0.08, "end": 0.14, "payload": { "cameraShake": "heavy-hit" } },
+        { "id": "evt-sfx", "start": 0.06, "end": 0.12, "payload": { "sfx": "blade_impact" } }
+      ]
+    }
+  ],
+  "socketBindings": [
+    {
+      "id": "bind-sparks-hand",
+      "targetId": "impact-sparks",
+      "targetKind": "emitter",
+      "bone": "hand_r",
+      "offset": [0.1, 0.0, 0.45],
+      "followRotation": true,
+      "followMode": "rigid"
+    }
+  ],
+  "materialParamTracks": [
+    {
+      "id": "blade-emissive",
+      "materialSlot": "blade_edge",
+      "param": "emissiveIntensity",
+      "keyframes": [
+        { "t": 0.0, "v": 0.2, "interp": "smooth" },
+        { "t": 0.12, "v": 4.0, "interp": "smooth" },
+        { "t": 0.45, "v": 0.1, "interp": "linear" }
+      ]
+    }
+  ],
+  "eventTriggers": [
+    {
+      "id": "trig-on-heavy-hit",
+      "eventType": "combat.hit.heavy",
+      "timelineId": "tl-sparks",
+      "socket": "hand_r",
+      "scale": 1.0
+    }
+  ],
+  "refractionSlots": [
+    {
+      "id": "heat-wave",
+      "strength": 0.4,
+      "radius": 2.2,
+      "ior": 1.15,
+      "mode": "heat-distortion-slot",
+      "enabled": true,
+      "note": "Uses existing distortion slot metadata; full grab-pass refraction editor node is future-plan."
+    }
+  ],
+  "locks": [],
+  "overrides": {},
+  "meta": {
+    "description": "Complete multi-track combat VFX bundle demonstrating all schema features."
+  }
+}

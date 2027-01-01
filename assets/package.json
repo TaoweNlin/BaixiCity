@@ -1,0 +1,25 @@
+{
+  "name": "@arcforge-kit/urban",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline procedural asset factories for ArcForge 2.1",
+  "exports": {
+    ".": "./index.js",
+    "./character": "./character/index.js",
+    "./street": "./street/index.js",
+    "./fleet": "./fleet/catalog.js",
+    "./foliage": "./foliage/index.js",
+    "./surfaces": "./surfaces/index.js",
+    "./geometry": "./geometry/index.js"
+  },
+  "peerDependencies": {
+    "three": "0.180.0",
+    "@arcforge2/animation": "*",
+    "@arcforge2/core": "*",
+    "@arcforge2/physics": "*",
+    "@arcforge2/materials": "*",
+    "@arcforge2/vehicles": "*",
+    "@arcforge2/wasm": "*"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "@arcforge2/bundler",
+  "version": "2.1.0",
+  "description": "ArcForge 2.1 offline single-HTML bundler with WebGPU-only and authoring-isolation guards, inline workers, binary dedup, LZMA1/gzip compression, and Base92 self-extraction.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./recipe": {
+      "types": "./src/recipe.d.ts",
+      "import": "./src/recipe.js"
+    },
+    "./guards": {
+      "types": "./src/index.d.ts",
+      "default": "./src/guards.js"
+    },
+    "./worker-inline": "./src/worker-inline.js",
+    "./ship": "./src/pack/ship.cjs",
+    "./raw-lz": "./src/pack/raw-lz.cjs",
+    "./mesh-pack": "./src/pack/mesh-pack.cjs"
+  },
+  "types": "./src/index.d.ts",
+  "files": [
+    "src",
+    "README.md",
+    "examples"
+  ],
+  "dependencies": {
+    "esbuild": "^0.25.12"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}

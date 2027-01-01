@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcforge2.dev/schemas/vfx/trail.schema.json",
+  "title": "VFX Slash Trail Descriptor",
+  "type": "object",
+  "required": ["id"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "azimuthDeg": { "type": "number" },
+    "elevationDeg": { "type": "number" },
+    "bankDeg": { "type": "number" },
+    "fromDeg": { "type": "number" },
+    "toDeg": { "type": "number" },
+    "radius": { "type": "number", "minimum": 0.001 },
+    "center": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "width": { "type": "number", "minimum": 0.001 },
+    "palette": { "type": "integer", "minimum": 0, "maximum": 3 },
+    "duration": { "type": "number", "minimum": 0.001 },
+    "tailLag": { "type": "number", "minimum": 0 },
+    "release": { "type": "number", "minimum": 0 },
+    "lead": { "type": "number" },
+    "motes": { "type": "boolean" },
+    "moteDensity": { "type": "number", "minimum": 0 },
+    "refraction": { "type": "number", "minimum": 0 },
+    "socket": {
+      "type": "object",
+      "required": ["bone"],
+      "additionalProperties": false,
+      "properties": {
+        "bone": { "type": "string", "minLength": 1 },
+        "offset": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "followRotation": { "type": "boolean" },
+        "followMode": { "enum": ["rigid", "position-only", "world-spawn"] }
+      }
+    },
+    "tags": { "type": "array", "items": { "type": "string" } }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcforge2.local/schemas/world-ir.schema.json",
+  "title": "ArcForge 2.0 GeometryKernel JSON IR",
+  "type": "object",
+  "required": ["version", "op", "payload"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": "2.0" },
+    "op": {
+      "type": "string",
+      "enum": [
+        "signedArea",
+        "pointInPolygon",
+        "clipPolygon",
+        "insetPolygon",
+        "subdivideParcel",
+        "roadRibbon",
+        "sliceBuilding"
+      ]
+    },
+    "payload": { "type": "object" }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcforge2.local/schemas/qa-config.schema.json",
+  "title": "ArcForge 2.0 QA Run Config",
+  "description": "Configuration file accepted by `arcforge2 qa run` and `runQaSuite()`.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion"],
+  "properties": {
+    "schemaVersion": { "const": "2.0.0" },
+    "label": { "type": "string" },
+    "target": { "type": "string" },
+    "seed": { "type": "integer" },
+    "collisions": {
+      "type": "object",
+      "properties": {
+        "scene": { "type": "object" },
+        "scenePath": { "type": "string" },
+        "rules": { "type": "object" }
+      }
+    },
+    "footSlide": {
+      "type": "object",
+      "properties": {
+        "poses": { "type": "array" },
+        "clip": { "type": "object" },
+        "clipPath": { "type": "string" },
+        "spec": { "type": "object" }
+      }
+    },
+    "clipping": {
+      "type": "object",
+      "properties": {
+        "primitives": { "type": "object" },
+        "primitivesPath": { "type": "string" },
+        "options": { "type": "object" }
+      }
+    },
+    "reachability": {
+      "type": "object",
+      "properties": {
+        "navGrid": { "type": "object" },
+        "navGridPath": { "type": "string" },
+        "queries": { "type": "array" },
+        "options": { "type": "object" }
+      }
+    },
+    "visualDiff": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["reference", "candidate"],
+        "properties": {
+          "id": { "type": "string" },
+          "reference": { "type": "string" },
+          "candidate": { "type": "string" },
+          "minSsim": { "type": "number", "minimum": 0, "maximum": 1 },
+          "minPsnr": { "type": "number", "minimum": 0 }
+        }
+      }
+    },
+    "browser": {
+      "type": "object",
+      "properties": {
+        "targetHtml": { "type": "string" },
+        "outDir": { "type": "string" },
+        "shotsPath": { "type": "string" },
+        "shots": { "type": "array" },
+        "minFreeMemoryGiB": { "type": "number", "minimum": 0 },
+        "allowLowMemory": { "type": "boolean" },
+        "encodeVideo": { "type": "boolean" },
+        "fps": { "type": "number", "minimum": 1 },
+        "frames": { "type": "integer", "minimum": 0 },
+        "settleMs": { "type": "number", "minimum": 0 },
+        "timeoutMs": { "type": "number", "minimum": 1000 },
+        "width": { "type": "integer", "minimum": 64 },
+        "height": { "type": "integer", "minimum": 64 },
+        "channel": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcforge2.local/schemas/prefab/prefab.schema.json",
+  "title": "ArcForge Prefab Definition",
+  "description": "Parametric or composite prefab supporting inheritance (extends), typed sockets, material overrides, OBB/capsule collision, and interaction anchors.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id"],
+  "$defs": {
+    "vec3": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "materialSlot": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "baseColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$" },
+        "roughness": { "type": "number", "minimum": 0, "maximum": 1 },
+        "metalness": { "type": "number", "minimum": 0, "maximum": 1 },
+        "emissive": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$" },
+        "emissiveIntensity": { "type": "number", "minimum": 0 },
+        "opacity": { "type": "number", "minimum": 0, "maximum": 1 },
+        "textureRef": { "type": "string", "maxLength": 200 },
+        "family": { "type": "string", "maxLength": 64 }
+      }
+    },
+    "collider": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "shape", "center"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "shape": { "type": "string", "enum": ["obb", "box", "capsule", "sphere"] },
+        "center": { "$ref": "#/$defs/vec3" },
+        "size": { "$ref": "#/$defs/vec3" },
+        "radius": { "type": "number", "minimum": 0.001 },
+        "height": { "type": "number", "minimum": 0.001 },
+        "yaw": { "type": "number" },
+        "layer": { "type": "string", "enum": ["solid", "prop", "character", "trigger", "doorway", "roof", "ground", "sensor"] },
+        "trigger": { "type": "boolean" }
+      }
+    },
+    "interaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "action", "position"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "action": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "label": { "type": "string", "maxLength": 120 },
+        "hint": { "type": "string", "maxLength": 240 },
+        "position": { "$ref": "#/$defs/vec3" },
+        "yaw": { "type": "number" },
+        "radius": { "type": "number", "minimum": 0.1 },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1, "maxLength": 48 }
+        }
+      }
+    },
+    "compositionChild": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["asset"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "asset": { "type": "string", "pattern": "^[a-z][a-z0-9_.-]{1,63}$" },
+        "at": { "$ref": "#/$defs/vec3" },
+        "yaw": { "type": "number" },
+        "scale": { "type": "number", "minimum": 0.01, "maximum": 100 },
+        "options": { "type": "object" },
+        "overrides": { "type": "object" }
+      }
+    }
+  },
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_.-]{1,63}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "category": {
+      "type": "string",
+      "enum": ["shopfront", "doorway", "room", "building", "street-prop", "furniture", "rooftop", "character-outfit", "composite", "generic"]
+    },
+    "origin": {
+      "type": "string",
+      "enum": ["center", "center-front", "floor-center", "socket"]
+    },
+    "extends": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_.-]{1,63}$"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 400
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1, "maxLength": 48 }
+    },
+    "levels": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "params": {
+      "type": "object"
+    },
+    "defaults": {
+      "type": "object"
+    },
+    "recipe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["shopfront", "doorway", "room", "street-prop", "character-outfit", "rooftop", "box", "cylinder", "custom"]
+        },
+        "options": { "type": "object" }
+      }
+    },
+    "composition": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/compositionChild" }
+    },
+    "sockets": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "colliders": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/collider" }
+    },
+    "interactions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/interaction" }
+    },
+    "materials": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/materialSlot" }
+    },
+    "palette": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "meta": {
+      "type": "object"
+    }
+  }
+}

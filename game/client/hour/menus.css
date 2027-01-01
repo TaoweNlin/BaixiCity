@@ -1,0 +1,120 @@
+
+#stage .launchpad .sampleAccess{max-width:46%}
+#view .launchpad,#view .observatory,#view .campaign,#view .stylebook{background-color:#0c203a}
+#view .receipt{background:linear-gradient(122deg,#091b3d67,#0a163061);backdrop-filter:blur(16px)}
+#view .dialogue{background:transparent}
+#view .startLine,#view .texture.prefs,#view .albumview,#view .stereo,.exploreDesk{background-color:#07172d}
+#view .turnLabel{font-size:.98rem}
+.archiveOps{position:absolute;bottom:2.26%;left:50%;translate:-50% 0;display:flex;align-items:center;gap:.72rem}
+#stage .dataDisk,#stage .fovAuto,#stage .tourKeys,.saveFrame{display:inline-flex;align-items:center;gap:.49rem;padding:.44rem 1rem .51rem;color:#dcfaff;font-size:.91rem;font-weight:625;background:linear-gradient(130deg,#0d2346b0,#14275199);border-left:.15em solid #8ef5e4;clip-path:var(--slope);min-height:2.51rem}
+#stage .dataDisk:is(:hover,:focus-visible),#stage .tourKeys:hover,#stage .fovAuto[aria-pressed=true],#stage .fovAuto:hover{background:var(--bright);color:#092934}
+#stage .saveFrame{position:absolute;bottom:.68rem;right:.8rem;text-decoration:none;min-height:39px}
+#modal .recordActions{display:flex;align-items:center;justify-content:flex-end;gap:1.16rem;margin-top:1.47rem}
+#modal .recordActions :is(.outline,.mainbtn){padding:.65rem 1.2rem}
+#stage .saveState{display:flex;align-items:center;gap:.7rem;margin-top:1.54rem}
+.markEntry{display:flex;gap:1.02rem;align-items:center;padding:.8rem 0;border-bottom:1px solid #f2f6fd21}
+.markEntry img{width:28%;aspect-ratio:1.766;object-fit:cover;clip-path:var(--cut)}
+.markEntry strong{font-size:1.06rem;margin-right:auto}
+.markEntry small{display:block;color:var(--mint);font-size:.83em;margin-top:.3rem}
+#stage .markEntry button{font-size:1rem;padding:.57rem .83rem;min-width:0}
+#stage .activeRun button{min-width:0;padding-inline:1.16em;gap:.47em}
+#stage .activeRun{gap:.82em}
+#stage .billActions button{min-width:0;padding-inline:1.18em;gap:.48em}
+#stage .billActions{flex-wrap:wrap;gap:.64rem}
+#stage .motorbook .lookacts{flex-wrap:wrap;gap:.68em}
+#stage .motorbook .lookacts button{padding-inline:1.14em;min-width:0;gap:.43em}
+#stage .motorbook .lookacts button.one{min-width:9em}
+#stage .prefs .fovAuto{font-size:.9rem;margin-left:auto;min-width:3.83em;padding-inline:.87em}
+#stage .prefs .pref-fov>div{gap:.64em}
+#stage .prefs .pref-fov .gauge{width:51%}
+#stage .prefs .prefrow .railChoice:disabled{opacity:.34}
+#stage .prefs .trimPanel{margin:.86rem 0 1rem}
+.trimPanel>div:first-child{display:flex;align-items:center;gap:.76rem;color:var(--mint);font-size:1.14em;margin:.94rem 0 .32rem}
+.trimPanel .reset{margin-left:auto;font-size:.94rem;gap:.59rem;min-height:2.34rem}
+#stage .prefs .optCard img{pointer-events:none}
+#stage .consoleInk .optionName{min-width:0}
+#stage .prefs .prefitem{touch-action:manipulation}
+.exploreDesk{color:#f3faff}
+.exploreDesk .scene img{opacity:.61;filter:blur(.72rem) saturate(1.07) brightness(.58)}
+.exploreDesk .tourSheet{position:absolute;inset:14% 11% 7%;display:flex;flex-direction:column}
+.tourTabs,.visitTab{display:flex;align-items:center}
+.tourTabs{gap:2.71rem;border-bottom:1px solid #bad6ed54;flex-shrink:0}
+.tourTabs .tourKeys{margin-left:auto}
+.visitTab{gap:.76rem;position:relative;font-weight:675;padding:.83em .46em;font-size:1.29rem;opacity:.71}
+.visitTab>span{font:italic 700 .79em var(--display)}
+.visitTab[aria-pressed=true],.visitTab:hover{color:#93fff0;opacity:1}
+.visitTab[aria-pressed=true]:after{content:"";position:absolute;bottom:-.06rem;height:.25rem;left:0;right:0;transform:skew(-22deg);background:currentColor}
+#stage .tourSheet .tourgrid{overflow-y:auto;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(6.9rem,1fr);gap:1rem;margin:1.43rem 0 .62rem;touch-action:pan-y;padding:.25rem .75rem .82rem .1rem;scrollbar-color:#98ebe7 #0b2636}
+.tourSheet .tourpick{isolation:isolate;position:relative;border:0;align-items:flex-end;justify-content:flex-start;height:100%;padding:0 8% 6%;border-radius:0;clip-path:polygon(1rem 0,100% 0,calc(100% - .6rem) calc(100% - 1rem),calc(100% - 1.6rem) 100%,0 100%);box-shadow:none;transform:skewX(-2deg);font-size:1.34rem;font-weight:720;transition:filter .22s;animation:printIn .28s var(--move) both;animation-delay:calc(24ms * var(--entry));text-shadow:0 .11em .35em #030f2b}
+@keyframes printIn{from{translate:1.22rem .61rem;opacity:0}}
+.tourSheet .tourpick img,.tourSheet .tourpick:before{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;z-index:-2;transition:scale .4s var(--snap)}
+.tourSheet .tourpick:nth-child(3n+2){translate:0 .24rem}
+.tourSheet .tourpick:before{content:"";z-index:-1;background:linear-gradient(33deg,#051934df 6%,#061d3b66 48%,#0d163756)}
+.tourSheet .tourpick span{transform:skew(-3deg)}
+.tourSheet .tourpick small{position:absolute;top:13%;right:9%;font:750 .97rem var(--display);background:#122548ca;color:#e4fcff;letter-spacing:.07em;padding:.12em .61em;border:1px solid #f7fdff66}
+.tourSheet .tourpick:is(:focus-visible,:hover) img{scale:1.14}
+.tourSheet .tourpick:is(:focus-visible,:hover):before{box-shadow:inset 0 -.24rem var(--mint);background:linear-gradient(31deg,#051b3dea,transparent)}
+.tourAfter{color:#c6e4ff;text-align:right;font-size:1rem;line-height:1.61;opacity:.91}
+@media(max-width:1150px),(max-height:644px){
+ #stage .tourSheet .tourgrid{grid-auto-rows:minmax(80px,1fr)}
+ .exploreDesk .tourSheet{inset:15% 6% 4%}
+ .visitTab{font-size:14px;min-height:43px}
+ .tourSheet .tourpick{font-size:15px}
+ .touch .archiveOps{bottom:1.24%}
+ #stage .dataDisk{min-height:38px}
+ #stage .activeRun button{padding-inline:.79em}
+}
+@media(max-width:900px),(max-height:500px){
+ #stage .activeRun .ico,#stage .activeRun kbd{display:none}
+ #stage .prefs .fovAuto{font-size:11.5px}
+ #stage .dataDisk{min-height:34px;padding:.32rem .76rem}
+ .archiveOps{bottom:1%}
+ .exploreDesk .tourSheet{inset:max(54px,14%) 5% 2.6%}
+ #stage .tourSheet .tourgrid{margin:.42rem 0;gap:.52rem;grid-auto-rows:minmax(66px,1fr)}
+ .touch .campaign .trayHelp{display:none}
+ .touch .campaign .archiveOps{left:auto;right:5%;translate:0 0}
+ .tourSheet .tourpick small{font-size:.88rem}
+ .tourAfter{font-size:11px}
+ .visitTab{min-height:38px;padding:.57em .4em}
+ .tourTabs{gap:.98rem}
+ #stage .activeRun{gap:.44em}
+ .en .campaign .activeRun button{font-size:11px!important}
+}
+@media(max-aspect-ratio:1059/1000){
+ .campaign .trayHelp{display:none}
+ .campaign .archiveOps{left:auto;right:5.6%;translate:0 0;bottom:4.1%}
+ #stage .dataDisk{font-size:12px;min-height:44px}
+ #stage .activeRun{gap:.54em}
+ #stage .activeRun button{flex:1;min-width:0;padding-inline:.83em}
+ #stage .activeRun .ico{display:none}
+ .tourTabs{gap:1.1rem}
+ .visitTab{gap:.41rem;padding-inline:.26em;font-size:1.13rem}
+ #stage .tourSheet .tourgrid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(80px,1fr);gap:.67rem}
+ #stage .launchpad .sampleAccess{max-width:98%}
+ .exploreDesk .tourSheet{inset:12% 4.5% 4%}
+ .tourSheet .tourpick span{font-size:1rem}
+ #stage .recordbody .markEntry{gap:.52rem}
+}
+@media(max-width:500px){
+ .visitTab>span,.visitTab:nth-child(4),.tourKeys .ico{display:none}
+ #stage .tourKeys{font-size:12px;min-height:36px}
+ .en .tourTabs{gap:.75rem}
+ .en .visitTab{font-size:13px}
+ .markEntry img{width:21%}
+ .markEntry strong{font-size:.91rem}
+ .markEntry .outline .ico{display:none}
+ .markEntry .outline:has(.ico:only-child) .ico{display:block}
+ #stage .prefs .fovAuto{padding-inline:.62rem;min-width:0}
+ #stage .billActions button{font-size:.93em;padding-inline:.8em}
+}
+
+@media(orientation:landscape) and (max-width:960px){
+ #stage .motorbook .lookacts button{padding-inline:.91em}
+ #stage .motorbook .lookacts .outline .ico{display:none}
+}
+@media(max-width:900px),(max-height:500px),(max-aspect-ratio:1059/1000){
+ #stage .prefs .pref-fov>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem .67rem}
+ #stage .prefs .pref-fov .gauge{grid-column:1/-1;width:100%;min-width:0}
+ #stage .prefs .pref-fov .sensor{min-width:2.7rem}
+ #stage.touch .prefs .pref-fov .fovAuto{min-height:40px}
+}

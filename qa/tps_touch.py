@@ -1,0 +1,25 @@
+from tps_live import *
+with menu(dist,(860,430),mobile=True) as p:
+ ready(p);step(p,85);settle(p,7)
+ def tap(selector):
+    b=p.locator('#tpsUi '+selector)
+    assert b.is_visible()
+    b.tap(timeout=4500)
+ tap('[data-cmd="aimTap"]')
+ step(p,24)
+ assert p.evaluate('st.aim>.95')
+ tap('[data-press="fire"]');step(p,9)
+ assert p.evaluate('st.stats.shots===1')
+ shot(p,'touch-firing')
+ tap('[data-cmd="reload"]');step(p,118)
+ assert p.evaluate('st.mags["02"].loaded===30&&st.mags["02"].spare===179')
+ tap('[data-cmd="next"]');step(p,33,False);until(p,'!st.loading');step(p,37)
+ assert p.evaluate('st.id==="08"')
+ tap('.stop');step(p,5);assert p.evaluate('!st.active')
+ tap('.arsenal:not(.stop)');until(p,'!st.loading');step(p,81)
+ assert p.evaluate('st.active&&!st.training')
+ p.set_viewport_size({'width':430,'height':860})
+ step(p,5);shot(p,'touch-vertical')
+ assert p.evaluate('!document.pointerLockElement&&document.documentElement.scrollWidth<=innerWidth')
+ print('touch OK, WebGPU errors',p.evaluate('qa.look.native.errors'))
+

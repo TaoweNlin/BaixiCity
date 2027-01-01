@@ -1,0 +1,47 @@
+{
+  "name": "@arcforge2/navigation",
+  "version": "2.1.0",
+  "description": "Zero-business-coupling navigation stack for ArcForge 2.1: route.wasm A* grid routing, generic world walkmap survey builder, sparse road Dijkstra with continuous snapping and hybrid gateway handoff, and WorkerPool inline worker adapter.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    },
+    "./directions": {
+      "types": "./src/index.d.ts",
+      "import": "./src/directions.js"
+    },
+    "./walkmap": {
+      "types": "./src/index.d.ts",
+      "import": "./src/walkmap.js"
+    },
+    "./road-graph": {
+      "types": "./src/index.d.ts",
+      "import": "./src/road-graph.js"
+    },
+    "./worker": {
+      "types": "./src/index.d.ts",
+      "import": "./src/directions.worker.js"
+    }
+  },
+  "dependencies": {
+    "@arcforge2/types": "*",
+    "@arcforge2/wasm": "*",
+    "@arcforge2/workers": "*"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "examples"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "license": "MIT"
+}

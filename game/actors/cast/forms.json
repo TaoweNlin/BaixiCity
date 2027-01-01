@@ -1,0 +1,178 @@
+{
+  "masters": {
+    "xiaotang": {
+      "id": "xiaotang",
+      "name": "晓棠",
+      "F": true,
+      "front": 307,
+      "side": 735,
+      "back": 1227,
+      "floor": 966,
+      "unit": 0.00179,
+      "identity": "commuter.7",
+      "seed": 7,
+      "role": "commuter",
+      "iris": "jade",
+      "tone": [
+        1,
+        0.799,
+        0.72
+      ],
+      "hip": [
+        44,
+        420,
+        10
+      ],
+      "knee": [
+        44,
+        650,
+        6
+      ],
+      "foot": [
+        49,
+        920,
+        -13
+      ],
+      "toe": [
+        49,
+        948,
+        54
+      ],
+      "arm": [
+        60,
+        225,
+        0
+      ],
+      "elbow": [
+        107,
+        339,
+        -6
+      ],
+      "hand": [
+        144,
+        447,
+        6
+      ],
+      "wrist": [
+        141,
+        451,
+        4
+      ],
+      "neck": [
+        0,
+        195,
+        6
+      ],
+      "head": [
+        0,
+        148,
+        9
+      ],
+      "chest": [
+        0,
+        280,
+        4
+      ],
+      "spine": [
+        0,
+        350,
+        5
+      ],
+      "eyes": 124,
+      "chin": 175,
+      "crown": 25,
+      "headWidth": 1,
+      "profileOffset": 5.35
+    },
+    "yuchuan": {
+      "id": "yuchuan",
+      "name": "屿川",
+      "F": false,
+      "front": 292,
+      "side": 728,
+      "back": 1251,
+      "floor": 954,
+      "unit": 0.001948,
+      "identity": "commuter.0",
+      "seed": 0,
+      "role": "commuter",
+      "iris": "honey",
+      "tone": [
+        1,
+        0.763,
+        0.68
+      ],
+      "hip": [
+        46,
+        437,
+        18
+      ],
+      "knee": [
+        50,
+        646,
+        12
+      ],
+      "foot": [
+        59,
+        907,
+        -9
+      ],
+      "toe": [
+        59,
+        937,
+        58
+      ],
+      "arm": [
+        84,
+        208,
+        0
+      ],
+      "elbow": [
+        124,
+        334,
+        -6
+      ],
+      "hand": [
+        157,
+        451,
+        6
+      ],
+      "wrist": [
+        158,
+        456,
+        5
+      ],
+      "neck": [
+        0,
+        165,
+        5
+      ],
+      "head": [
+        0,
+        118,
+        9
+      ],
+      "chest": [
+        0,
+        277,
+        6
+      ],
+      "spine": [
+        0,
+        366,
+        10
+      ],
+      "eyes": 98,
+      "chin": 147,
+      "crown": 12,
+      "headWidth": 0.846,
+      "headFit": {
+        "axes": [1.255, 1.154, 1.148],
+        "pivotZ": 9,
+        "crownLift": [0, 17.9, 3.2, 17.9, 13.7]
+      },
+      "profileOffset": 5.65
+    }
+  },
+  "variants": []
+}

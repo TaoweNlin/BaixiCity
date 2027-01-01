@@ -1,0 +1,119 @@
+{
+ "use": [
+  "guardH2",
+  "guardD1",
+  "guardD2",
+  "guardD3",
+  "fguardH1",
+  "fguardH2",
+  "fguardD1",
+  "fguardD2",
+  "fguardD3",
+  "farmor",
+  "feliteH1",
+  "feliteH2",
+  "bossD1",
+  "bossH2",
+  "cut"
+ ],
+ "trim": {
+  "guardH1": [
+   0,
+   0.781
+  ],
+  "guardH2": [
+   0,
+   0.54
+  ],
+  "hurtA": [
+   0,
+   0.64
+  ],
+  "bossH1": [
+   0,
+   0.81
+  ],
+  "fguardH2": [
+   0,
+   0.44
+  ],
+  "guardD4": [
+   0,
+   0.869
+  ],
+  "fguardD4": [
+   0,
+   0.548
+  ],
+  "fguardD5": [
+   0,
+   0.457
+  ],
+  "feliteD3": [
+   0,
+   0.68
+  ],
+  "fguardH4": [
+   0,
+   0.745
+  ],
+  "bossH3": [
+   0,
+   0.711
+  ]
+ },
+ "rate": {
+  "start": 1.061,
+  "gate": 1.035,
+  "ready": 1.09,
+  "decrypt": 1.067,
+  "phase2": 1.073,
+  "recover": 1.04,
+  "armor": 1.067,
+  "guardD3": 1.08,
+  "bossD1": 1.044,
+  "cut": 1.061,
+  "ecallC": 1.185,
+  "dangerC": 1.13,
+  "cutB": 1.083,
+  "ecoverFire": 1.091
+ },
+ "audition": [
+  "start",
+  "arrival",
+  "flank",
+  "fcallC",
+  "guardH1",
+  "guardD2",
+  "berth",
+  "boss",
+  "rail",
+  "cut",
+  "phase2"
+ ],
+ "pickups": {
+  "dangerB": "dangerB",
+  "dangerC": "dangerC",
+  "railB": "railB",
+  "cutB": "cutB",
+  "bossShort": "bossShort",
+  "guardD4": "guardD4",
+  "fguardD4": "fguardD4",
+  "guardD5": "guardD5",
+  "fguardD5": "fguardD5",
+  "eliteD3": "eliteD3",
+  "feliteD3": "feliteD3",
+  "fguardH4": "fguardH4",
+  "bossH3": "bossH3",
+  "gexposed": "gexposed",
+  "fgexposed": "fgexposed",
+  "gpush": "gpush",
+  "fgpush": "fgpush",
+  "eflank": "eflank",
+  "feflank": "feflank",
+  "ecoverFire": "ecoverFire",
+  "fecoverFire": "fecoverFire",
+  "ecallC": "ecallC",
+  "farmor": "earmor"
+ }
+}

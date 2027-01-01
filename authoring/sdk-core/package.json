@@ -1,0 +1,28 @@
+{
+  "name": "@arcforge2/sdk-core",
+  "version": "2.1.0",
+  "type": "module",
+  "description": "ArcForge 2.1 Authoring SDK core: zero-dep JSON Schema Draft 2020-12 validator, envelopes, deterministic PRNG/IDs, atomic patch store, locks/overrides, snapshots, BuildDag, and design-intent compiler",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    },
+    "./schemas/*": "./schemas/*"
+  },
+  "types": "./src/index.d.ts",
+  "files": [
+    "src",
+    "schemas",
+    "examples",
+    "API.md",
+    "verify.mjs"
+  ],
+  "dependencies": {
+    "@arcforge2/core": "*"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "verify": "node verify.mjs --json"
+  }
+}

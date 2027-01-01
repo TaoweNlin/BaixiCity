@@ -1,0 +1,88 @@
+.mapview{background:#152e59}
+#ocean{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;isolation:isolate}
+#ocean:active{cursor:grabbing}
+#sheet{position:absolute;top:0;left:0;isolation:isolate}
+#sheet img,.pathmap,.grids{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pathmap polyline{vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round;fill:none}
+.pathmap{filter:drop-shadow(0 0 .71rem #6afffac4)}
+.mapdots{animation:fastpath 2s linear infinite}
+@keyframes fastpath{to{stroke-dashoffset:-54}}
+.grids{background-image:linear-gradient(to bottom,#c9f4ff14 1px,transparent 1px),linear-gradient(to right,#c9f4ff14 1px,transparent 1px);background-size:5% 8.888%}
+.watername,.islename{position:absolute;color:#d6faff94;font-size:1.23rem;font-weight:580;letter-spacing:.87em;text-shadow:0 1px 3px #17285688;pointer-events:none}
+.mapedge{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0618389e,transparent 37%),linear-gradient(0deg,#061838a3,transparent 23%,transparent 74%,#051432a9)}
+.mapview header{pointer-events:none}.mapview .back{pointer-events:auto}
+.poimark{position:absolute;width:2.61rem;height:2.61rem;border-radius:55% 55% 55% .34rem;transform:translate(-50%,-96%) rotate(-45deg);background:linear-gradient(160deg,#10224a,#222f54);border:2px solid #def3ffde;filter:drop-shadow(.09rem .31rem .41rem #0d164baa)}
+.poimark .ico{width:1.46rem;height:1.46rem;transform:rotate(45deg)}
+.poimark.me{border-radius:50%;background:#0876a2ab;color:white;transform:translate(-50%,-50%);box-shadow:0 0 0 .72rem #38e1fc42;border:.1rem solid #e3ffff}
+.poimark.me .ico{fill:#fff;stroke-width:1.7;transform:rotate(80deg)}
+.poimark.selected{z-index:4;width:3.35rem;height:3.35rem;background:var(--bright);color:#172447;border-color:white;box-shadow:0 0 0 .35rem #8fe9ff49,0 0 2rem #89f8ff66}
+.poimark.selected .ico{height:1.79rem;width:1.79rem}.poimark.selected span{position:absolute;left:106%;bottom:115%;transform:translate(-50%,50%) rotate(45deg);font-size:1.09rem;letter-spacing:.06em;font-weight:670;color:white;background:#0e1c40d9;border:1px solid #b6fcfc80;border-radius:.43rem;padding:.43rem .99rem}
+#stage .poimark:active{transform:translate(-50%,-96%) rotate(-45deg) scale(.96)!important}
+.mapinfo{position:absolute;left:5.18%;top:26.8%;width:min(26rem,31%);min-width:19.1rem;display:flex;flex-direction:column;gap:1.36rem;padding:1.73rem 1.83rem 2rem;background:linear-gradient(147deg,#112542d6,#203968bb);backdrop-filter:blur(1.4rem);border:var(--rim);border-radius:1.68rem;box-shadow:0 1.15rem 3.15rem #0b163453,inset 0 .07rem .17rem #eeffff2b}
+.maphead{display:flex;align-items:center;gap:.44rem;color:var(--blue);font-size:var(--label)}
+.maphead small{margin-left:auto;color:var(--muted);font-size:.92rem}
+.mapinfo nav{display:flex;align-items:center;justify-content:space-between;gap:.37rem;color:#f4fbff}
+.mapinfo nav div{flex:1;text-align:center;line-height:1.3}
+.mapinfo h2{font-size:1.63rem;font-weight:730}
+.mapinfo p{font-size:var(--label);color:#bed9ff;margin-top:.42rem}
+.movePoi{width:2.28rem;height:2.28rem;border-radius:50%;background:#ffffff12;border:1px solid #fff4;flex-shrink:0}
+.movePoi .ico{width:1rem;stroke-width:2.18}
+.mapinfo .choice{min-height:2.62rem;font-size:var(--label)}
+.mapinfo .pick{width:100%}
+.mapkm{display:flex;justify-content:space-between;gap:.55rem;align-items:center;font-size:1rem;color:var(--muted);margin:-.52rem 0}
+.mapkm b{font-size:1.73rem;color:#fff;font-weight:610;line-height:1.54}.mapkm small{font-size:.96rem;font-weight:530}
+.mapbuttons{position:absolute;right:5.15%;bottom:10.1%;display:flex;flex-direction:column;gap:.68rem;align-items:flex-end}
+.loc{border-radius:50%;width:3.06rem;height:3.06rem;background:#122446b8;box-shadow:var(--soft);backdrop-filter:blur(.66rem);border:1px solid #fff6}
+.loc:first-of-type{margin-bottom:.57rem}
+.rulerm{display:block;position:relative;font-size:.87rem;margin-top:.69rem;white-space:nowrap;text-align:right;width:var(--len,100px);color:#ebfbff}
+.rulerm:after{display:block;content:"";width:100%;border:1px solid #e6faff;border-top:0;height:.34rem;margin-top:.15rem}
+.mapcaption{position:absolute;bottom:6%;left:5.2%;color:#d3ebff;font-size:.91rem;letter-spacing:.03em}
+@media(hover:hover){.movePoi:hover,.loc:hover,.poimark:hover{color:var(--blue);background:#183365dd}}
+
+.prefGrid,.playerGrid{position:absolute;inset:15% 10% 10.2%;display:grid;grid-template-columns:23% 72.8%;gap:4.2%;min-height:0;min-width:0}
+.prefnav{display:flex;flex-direction:column;justify-content:flex-start;gap:.36rem;padding:1.17rem 0}
+.prefitem{gap:1.1rem;height:14%;min-height:3.13rem;justify-content:flex-start;padding:0 1.39rem;color:#cee1ff;border:1px solid transparent;border-radius:.91rem}
+.prefitem b{font-size:1.18rem;letter-spacing:.04em;font-weight:590}
+.prefitem .ico{width:1.44rem;height:1.44rem;stroke-width:1.95}
+.prefitem .ico:last-child{width:1rem;height:1rem;margin-left:auto;opacity:0}
+.prefitem.chosen,.song.playing{background:linear-gradient(99deg,#8affed35,#88def919);color:var(--blue);border-color:#a2e7fa61}
+.prefitem.chosen .ico:last-child{opacity:1}
+.prefview,.songs{background:linear-gradient(134deg,#2e436589,#1a2d54ab);backdrop-filter:blur(1.7rem);border:var(--rim);padding:1.79rem 2.29rem 1.35rem;border-radius:1.58rem;box-shadow:0 .7rem 3rem #0713342e,inset 0 1px 0 #fff2;display:flex;flex-direction:column;min-height:0}
+.prefbar,.prefactions,.prefrow>div,.rangeOpt{display:flex;align-items:center;justify-content:space-between;gap:.79rem}
+.prefbar{padding-bottom:1.03rem;border-bottom:1px solid #bed9ff30}
+.prefbar h2{font-size:1.68rem;font-weight:600}
+.prefbar span{display:flex;align-items:center;gap:.35rem;font-size:.87rem;color:#bbceee}
+.prefrows{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:.45rem 1.34rem .5rem .1rem;margin-right:-1.39rem}
+.prefrow{padding:1.04rem 0;border-bottom:1px solid #9bb9f123}
+.prefrow:last-child{border:none}
+.prefrow b{font-size:var(--text);font-weight:610;letter-spacing:.018em}
+.prefrow kbd{display:inline-flex;height:auto;min-height:1.85rem;text-align:center;font-size:.93rem;padding:.25rem .64rem;background:#0a14334f;white-space:normal}
+#stage .prefrow kbd{display:inline-flex!important}
+.prefrow p{font-size:.95rem;line-height:1.64;color:#c1d6f8;margin-top:.52rem}
+.prefrow .choice{min-width:4.31rem}
+.prefrow.dim b,.prefrow.dim p{color:#b9c8df}
+.rangeOpt{width:49%;gap:1rem}
+.rangeOpt input{flex:1;min-width:0;accent-color:#8ff6ed;cursor:pointer}
+.rangeOpt output{font:620 1.1rem 'Segoe UI';color:var(--blue);min-width:3rem;text-align:right}
+.prefactions{border-top:1px solid #bddaff29;padding-top:.97rem}
+.reset{height:2.78rem;color:#c9ddff;font-size:.99rem}
+.blocked{color:#ffe6a6;font-size:.94rem;min-height:2.6rem}
+.playerGrid{inset:17% 13% 13%;grid-template-columns:40% 55%;gap:5%}
+.songs{gap:.22rem;justify-content:space-between;padding:1.1rem;overflow:auto}
+.song{flex:1;justify-content:flex-start;gap:1.31rem;padding:.57rem 1.31rem;border:1px solid transparent;border-radius:.8rem;text-align:left;min-height:2.71rem}
+.song i,.song span{font-style:normal;font-size:.95rem;font-variant-numeric:tabular-nums;opacity:.78}
+.song b{font-weight:580;font-size:var(--text)}
+.song span{margin-left:auto}
+.diskarea{display:flex;align-items:center;flex-direction:column;justify-content:center}
+.discArt{width:min(21rem,39vh);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#0d1529 0 1.3px,#1d2849 1.5px 2.5px);position:relative;box-shadow:0 1.26rem 2.48rem #0105186b,0 0 0 1px #fff6}
+.discArt img{border-radius:50%;width:61%;height:61%;top:19.5%;left:19.5%;object-fit:cover;position:absolute}
+.discArt:before,.discArt:after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent,#c7e8ff47 9%,transparent 20%,transparent 49%,#9ca1ff59 59%,transparent 70%)}
+.discArt:after{inset:47%;background:#132345;border:.2rem solid #fffe}
+.discArt.on{animation:spintune 13s linear infinite}
+@keyframes spintune{to{transform:rotate(360deg)}}
+.diskarea h1{margin-top:1.71rem;text-align:center;font-size:1.88rem;font-weight:610}
+.diskarea p{margin-top:.34rem;color:var(--muted)}
+.playerUI{display:flex;gap:1.76rem;align-items:center;margin-top:1.59rem}
+.playtoggle{background:var(--bright);color:#1a294c;width:4.13rem;height:4.13rem;border-radius:50%;box-shadow:0 .16rem 1rem #b0eeff32}
+.playtoggle .ico{width:1.86rem;height:1.86rem;fill:currentColor;stroke-width:3}
+@media(hover:hover){.song:hover,.prefitem:hover,.photoSide:hover,.flightkey:not(.selected):hover{background-color:#b6dfff1a}}

@@ -1,0 +1,36 @@
+{
+  "name": "白汐市 19.6 · 杏花里",
+  "start": "sakura",
+  "seed": 520619,
+  "unit": "m",
+  "world": {
+    "extent": 5200,
+    "block": 52,
+    "road": 6.5,
+    "sidewalk": 5,
+    "tramZ": -23,
+    "railHeight": 7.4
+  },
+  "entry": {
+    "x": -5.48,
+    "z": 10.5,
+    "yaw": 2.59
+  },
+  "bike": {
+    "x": -4.31,
+    "z": 15.22,
+    "yaw": 0.438
+  },
+  "time": "day",
+  "profile": "auto",
+  "sport": {
+    "x": -33.45,
+    "z": 62.12,
+    "yaw": 1.5707963267948966
+  },
+  "bayStart": {
+    "x": -34.7,
+    "z": 60.045,
+    "yaw": 1.491
+  }
+}

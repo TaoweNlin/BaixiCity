@@ -1,0 +1,20 @@
+{
+  "bounds": { "minX": -14, "minZ": -12, "maxX": 14, "maxZ": 12 },
+  "unit": 0.5,
+  "roads": [
+    { "points": [{ "x": -12, "z": 6 }, { "x": 12, "z": 6 }], "width": 4, "walkWidth": 1.5 }
+  ],
+  "platforms": [
+    { "x": 0, "z": -5, "w": 8, "d": 6 }
+  ],
+  "obstacles": [
+    { "id": "wall-left", "x": -3.5, "y": 0, "z": -2, "w": 3.0, "d": 0.35, "h": 3.2 },
+    { "id": "wall-right", "x": 3.5, "y": 0, "z": -2, "w": 3.0, "d": 0.35, "h": 3.2 },
+    { "id": "wall-side-west", "x": -5.0, "y": 0, "z": -5, "w": 0.35, "d": 6.0, "h": 3.2 },
+    { "id": "wall-side-east", "x": 5.0, "y": 0, "z": -5, "w": 0.35, "d": 6.0, "h": 3.2 },
+    { "id": "wall-back", "x": 0, "y": 0, "z": -8, "w": 10.0, "d": 0.35, "h": 3.2 }
+  ],
+  "doors": [
+    { "id": "main-entry", "outside": { "x": 0, "z": 0 }, "inside": { "x": 0, "z": -5 } }
+  ]
+}

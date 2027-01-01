@@ -1,0 +1,50 @@
+{
+  "name": "@arcforge2/physics",
+  "version": "2.1.0",
+  "description": "Analytic Space collision, XPBD ClothSheet, layered ClothShell, and parameterized 17-node XPBD ActiveBody / ActivePilot ragdolls for ArcForge 2.1. General 3D rigid-body dynamics and CCD are future-plan.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    },
+    "./space": {
+      "types": "./src/index.d.ts",
+      "import": "./src/space.js"
+    },
+    "./cloth": {
+      "types": "./src/index.d.ts",
+      "import": "./src/cloth.js"
+    },
+    "./cloth-shell": {
+      "types": "./src/index.d.ts",
+      "import": "./src/cloth-shell.js"
+    },
+    "./active-body": {
+      "types": "./src/index.d.ts",
+      "import": "./src/active-body.js"
+    },
+    "./active-pilot": {
+      "types": "./src/index.d.ts",
+      "import": "./src/active-pilot.js"
+    }
+  },
+  "dependencies": {
+    "@arcforge2/core": "*",
+    "three": "0.180.0"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "examples"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "license": "MIT"
+}

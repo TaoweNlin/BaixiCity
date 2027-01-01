@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>ArcForge2 Blank WebGPU Example</title>
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #091322;
+      color: #e2e8f0;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    canvas {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+    }
+    .af-banner {
+      position: fixed;
+      inset: 16px;
+      max-width: 520px;
+      height: fit-content;
+      margin: auto;
+      padding: 24px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid #334155;
+      border-radius: 12px;
+      line-height: 1.5;
+    }
+    .af-hud {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      padding: 6px 10px;
+      font-size: 12px;
+      background: rgba(9, 19, 34, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 6px;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

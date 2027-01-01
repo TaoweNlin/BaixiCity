@@ -1,0 +1,87 @@
+{
+  "version": "2.0",
+  "id": "minimal-corner",
+  "title": "Minimal Corner Block",
+  "seed": 1001,
+  "bounds": { "minX": -40, "minZ": -32, "maxX": 40, "maxZ": 32 },
+  "terrain": { "baseElevation": 0, "slopeX": 0, "slopeZ": 0, "tileSize": 32, "cutouts": [] },
+  "districts": [
+    {
+      "id": "d_main",
+      "name": "Main Block",
+      "purpose": "commercial",
+      "style": "modern",
+      "outline": [[-32, -24], [32, -24], [32, 4], [-32, 4]],
+      "hasPlaza": false
+    }
+  ],
+  "roads": [
+    {
+      "id": "r_main",
+      "name": "Main Street",
+      "kind": "local",
+      "width": 8,
+      "walkWidth": 3,
+      "carriageRatio": 0.65,
+      "lanes": 2,
+      "speedLimit": 30,
+      "points": [[-36, 12], [36, 12]],
+      "crosswalks": []
+    }
+  ],
+  "parcels": [
+    {
+      "id": "p_1",
+      "districtId": "d_main",
+      "use": "cafe",
+      "outline": [[-8, -14], [8, -14], [8, 4], [-8, 4]],
+      "setback": 0.4
+    }
+  ],
+  "buildings": [
+    {
+      "id": "b_cafe",
+      "name": "Corner Cafe",
+      "districtId": "d_main",
+      "parcelId": "p_1",
+      "use": "cafe",
+      "roof": "flat",
+      "floors": 1,
+      "floorHeight": 3.8,
+      "baseElevation": 0,
+      "outline": [[-6, -12], [6, -12], [6, 2], [-6, 2]],
+      "walkIn": true,
+      "wallThickness": 0.25,
+      "doors": [
+        { "id": "door_cafe_main", "edgeIndex": 2, "offset": 0.5, "width": 2.4, "height": 2.6, "kind": "double" }
+      ],
+      "thresholds": [
+        { "id": "thr_cafe", "x": 0, "z": 2.6, "w": 2.8, "d": 2.0, "yaw": 0 }
+      ],
+      "interior": {
+        "floorHeight": 0,
+        "ceilingHeight": 3.6,
+        "fixtures": [
+          { "id": "counter_cafe", "kind": "counter", "x": 0, "z": -9, "w": 4, "d": 1 }
+        ]
+      }
+    }
+  ],
+  "plazas": [],
+  "ecology": [],
+  "trafficLanes": [
+    { "id": "r_main_fwd", "roadId": "r_main", "direction": "forward", "width": 2.6, "speedLimit": 30, "points": [[-36, 13.3], [36, 13.3]] },
+    { "id": "r_main_bwd", "roadId": "r_main", "direction": "backward", "width": 2.6, "speedLimit": 30, "points": [[36, 10.7], [-36, 10.7]] }
+  ],
+  "pedestrianPaths": [
+    { "id": "ped_sidewalk", "kind": "sidewalk", "width": 2.4, "points": [[-30, 6.2], [30, 6.2]] },
+    { "id": "ped_cafe_entry", "kind": "interior", "width": 1.8, "points": [[0, 6.2], [0, 2.5], [0, -4]] }
+  ],
+  "interactions": [
+    { "id": "int_cafe_door", "kind": "door", "label": "Cafe Door", "buildingId": "b_cafe", "x": 0, "y": 1.1, "z": 2.9, "yaw": 0, "radius": 1.8, "prompt": "Enter cafe" }
+  ],
+  "nav": { "unit": 0.625, "seed": { "x": 0, "z": 6.2 } },
+  "streaming": { "sectorSize": 48, "lodDistances": [45, 110, 240] },
+  "locks": [],
+  "overrides": []
+}

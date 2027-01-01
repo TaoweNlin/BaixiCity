@@ -1,0 +1,115 @@
+{
+  "version": "2.0.0",
+  "id": "camera-full-showcase",
+  "seed": 2026,
+  "duration": 6.0,
+  "tracks": [
+    {
+      "id": "establishing-dolly",
+      "spline": "catmullrom",
+      "tension": 0.5,
+      "sensorHeightMm": 24,
+      "keys": [
+        { "t": 0.0, "position": [-6, 3.2, 12], "target": [0, 1.2, 0], "focalLengthMm": 24, "aperture": 5.6, "dofEnabled": true, "shutterAngleDeg": 180 },
+        { "t": 1.2, "position": [-2, 2.4, 8], "target": [0, 1.4, 0], "focalLengthMm": 35, "aperture": 4.0, "dofEnabled": true, "shutterAngleDeg": 180 },
+        { "t": 2.4, "position": [2.5, 2.0, 5.5], "target": [0, 1.5, 0], "focalLengthMm": 50, "aperture": 2.8, "dofEnabled": true, "shutterAngleDeg": 150 },
+        { "t": 3.5, "position": [4.0, 1.8, 4.0], "target": [0, 1.4, 0], "focalLengthMm": 65, "aperture": 2.0, "dofEnabled": true, "shutterAngleDeg": 120 }
+      ]
+    },
+    {
+      "id": "hero-closeup",
+      "spline": "cubic",
+      "sensorHeightMm": 24,
+      "keys": [
+        { "t": 0.0, "position": [1.8, 1.6, 2.8], "target": [0, 1.4, 0], "focalLengthMm": 85, "aperture": 1.8, "dofEnabled": true, "rushAmount": 0.15, "outTangent": [0.4, 0.1, -0.3] },
+        { "t": 3.0, "position": [-0.9, 1.55, 2.4], "target": [0, 1.45, 0], "focalLengthMm": 85, "aperture": 2.0, "dofEnabled": true, "rushAmount": 0.0, "inTangent": [-0.3, 0.0, -0.2] }
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "id": "blend-to-closeup",
+      "from": "shot-establish",
+      "to": "shot-closeup",
+      "startTime": 2.8,
+      "duration": 0.7,
+      "ease": "easeInOut",
+      "blendLens": true,
+      "blendTarget": true
+    }
+  ],
+  "shakes": [
+    {
+      "id": "impact-kick",
+      "duration": 0.65,
+      "decay": 2.2,
+      "seed": 7,
+      "axes": {
+        "upward": { "frequency": 5.2, "damping": 0.55, "impulse": 1.4 },
+        "lateral": { "frequency": 6.0, "damping": 0.62, "impulse": 0.75 },
+        "roll": { "frequency": 4.5, "damping": 0.58, "impulse": 0.14 },
+        "pull": { "frequency": 7.0, "damping": 0.65, "impulse": 0.9 },
+        "vertical": { "frequency": 4.1, "damping": 0.72, "impulse": -0.5 }
+      },
+      "tags": ["combat", "impact"]
+    }
+  ],
+  "rigs": [
+    {
+      "id": "tps-shoulder",
+      "mode": "shoulder",
+      "distance": 3.2,
+      "offset": 0.75,
+      "eye": 1.5,
+      "side": 1,
+      "fov": 56,
+      "aimFov": 39,
+      "aimDistance": 2.0,
+      "padding": 0.18,
+      "avoidance": {
+        "enabled": true,
+        "probePadding": 0.2,
+        "predictiveLookahead": true,
+        "contractSpeed": 20,
+        "recoverSpeed": 8
+      },
+      "lens": {
+        "fovDeg": 56,
+        "focalLengthMm": 23,
+        "aperture": 4.0,
+        "focusDistance": 4.0,
+        "shutterAngleDeg": 180,
+        "dofEnabled": false,
+        "motionBlurEnabled": true,
+        "rushAmount": 0
+      }
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot-establish",
+      "trackId": "establishing-dolly",
+      "start": 0.0,
+      "end": 3.2,
+      "rigId": "tps-shoulder"
+    },
+    {
+      "id": "shot-closeup",
+      "trackId": "hero-closeup",
+      "start": 3.0,
+      "end": 6.0,
+      "shakeEvents": [
+        { "shakeId": "impact-kick", "time": 3.6, "intensity": 1.0 }
+      ]
+    }
+  ],
+  "events": [
+    { "id": "ev-cue-music", "time": 0.0, "type": "audio.cue", "payload": { "track": "intro" } },
+    { "id": "ev-cue-impact", "time": 3.6, "type": "vfx.trigger", "payload": { "bundle": "impact-sparks" } }
+  ],
+  "locks": [],
+  "overrides": {},
+  "meta": {
+    "description": "Multi-shot camera choreography sequence with Catmull-Rom/cubic tracks, LensState DoF animation, transition blending, spring shake, and obstacle-avoidance rig config."
+  }
+}

@@ -1,0 +1,323 @@
+/* Screen edges are independent of the prop layer. */
+.touch .launchpad :is(.skyClock,.coins3,.navcap,.langKey,.closetButton,.sampleAction,.launchTile,.quickTile,.enterCity,.toAll,.featureHit),.touch .campaign :is(.storyTab,.recordKey),.touch :is(.rotMove,.orbitItem){min-height:44px;min-width:44px}
+.touch .launchpad .featuredTabs{display:none}
+.ldDay .toAll kbd{background:#f3fcffb8;color:#223e6a;border-color:#27456770}
+.high .padaura{background:linear-gradient(0deg,#071330d9,transparent 39%),linear-gradient(90deg,transparent 47%,#1224418f)}
+.high .ldDay .quickLabel{color:white;text-shadow:0 2px .5em #031536}
+.high .campaign .storyShade{background:linear-gradient(91deg,#071432fa,#081c3fd6 38%,transparent 76%),linear-gradient(0deg,#0b183def,transparent 33%)}
+.high .prefs .prefview{background:#0c1b37fc}
+.large .quickLabel,.large .toAll b,.large .switchText{font-size:1.21em}
+.large .storyPitch{font-size:1.18em}
+.large .prefrow p{font-size:1.09rem}
+@media(min-aspect-ratio:193/100){
+ .launchpad .scene:before{content:"";position:absolute;inset:-3em;background:var(--avatar) center center/cover;filter:blur(2em)}
+ .ldDay .scene:before{background-image:var(--sunny)}
+ .launchpad .scene img{position:relative;width:auto;max-width:100%;height:100%;left:calc(35% - 36em);mask-image:linear-gradient(90deg,transparent,#000 11%,#000 79%,transparent)}
+ .dashboard{left:70.4%}
+ .campaignArt img{object-position:61% 39%}
+ .storyText{left:10%}
+ .storyTray{left:11%;right:11%}
+ .tabToy{width:auto;height:128%}
+ .tabCopy{left:32%}
+ .rotaryPad,.rotaryHelp{left:68%}
+ .dialPost{left:10.3%}
+}
+@media(min-aspect-ratio:270/100){
+ .launchpad .scene img{left:calc(38.5% - 37.4em)}
+ .dashboard{left:65.8%}
+ .storyTray{left:17%;right:17%}
+ .tabCopy{left:36%}
+}
+@media(min-aspect-ratio:106/100) and (max-aspect-ratio:157/100){
+ .launchpad .scene img{object-position:46% 40%}
+ .launchpad{--lu:1.05vw}
+ .dashboard{left:75.1%;top:52.6%}
+ .identityTab{bottom:15.1%;left:3.3%}
+ .padaura{background:linear-gradient(90deg,transparent 40%,#1a295e1f),linear-gradient(0deg,#05153694,transparent 28%)}
+ .storyText{top:19%;left:6%}
+ .campaign{font-size:1.12vw}
+ .storyTray{height:10.3%;left:4.4%;right:4.4%}
+ .tabToy{width:36%;bottom:14%}
+ .tabCopy{left:35%;font-size:.94em}
+ .trayHelp{font-size:1.07em}
+ .storyStamp{bottom:29.7%}
+ .storyText h1{font-size:3.28em}
+ .rotaryPad{width:45em;height:45em;margin:-22.5em 0 0 -22.5em}
+ .rotaryHelp b{font-size:1.09em}
+ .observatory{font-size:1.05vw}
+ .dialPost{left:5.91%;width:37.3%}
+ .prefs .prefGrid{left:5.16%;right:5.16%}
+}
+@media(min-aspect-ratio:106/100) and (max-aspect-ratio:124/100){
+ .launchpad .scene img{object-position:44% 43%}
+ .dashboard{top:53.2%;left:74.2%}
+ .launchpad .scene{height:91%;top:7%;mask-image:linear-gradient(transparent,#000 11%,#000 88%,transparent)}
+ .launchpad{--lu:1.073vw}
+ .storyTray{height:9.5%}
+ .storyText{height:31em;width:39em;max-width:50%}
+}
+@media(max-width:1150px) and (orientation:landscape){
+ .launchpad .sampleAction{font-size:max(11.5px,.97em)}
+ .quickTile .quickLabel,.launchpad .toAll b{font-size:max(11.5px,1.24em)}
+ .headliner{font-size:max(10.5px,1em)}
+ .headlineText span{font-size:max(10.6px,1.05em)}
+ .utilityRow>button{font-size:max(11.25px,1.04em)}
+ .utilityRow .navcap,.utilityRow .langKey{width:max(38px,2.92em);height:max(38px,2.92em)}
+ .sampleAction kbd{font-size:.74em}
+ .storyText .actionsJob button{font-size:1.16em}
+ .storyText .actionsJob .mainbtn,.storyText .actionsJob .outline{min-width:8.41em;padding:0 1.32em}
+ .storyText .storyPitch{font-size:1.22em;line-height:1.52;width:98%;margin-top:.94em}
+ .storyText .ruleLine{font-size:1.11em}
+ .tabCopy small{font-size:1em}
+ .prefs .prefGrid{left:4%;right:4.3%}
+ .prefs .prefview{padding:1.39rem 1.62rem}
+ .prefs .prefitem b{font-size:1.17rem}
+ .prefs .prefTitle{gap:.67rem}
+ .prefs .prefrow{padding:.86rem 0}
+ .prefTitle .swatch3{width:3.87rem}
+ .gauge{width:65%}
+ .prefs .railChoice{padding:.59em 1.03em}
+ .consoleArc{left:-68rem}
+}
+@media(min-aspect-ratio:106/100) and (max-height:635px), (min-aspect-ratio:106/100) and (max-width:885px){
+ .launchpad{--lu:min(1.047vw,1.81vh)}
+ .launchpad .scene img{object-position:48.2% 40%}
+ .launchpad .identityTab{bottom:17%}
+ .heroSkin:after,.chunkTop:after{box-shadow:inset 0 0 0 1px #ffffff7a,inset 0 -.24em .41em #13173619}
+ .dashboard{left:75%;top:55.1%;height:43em;margin-top:-21.5em}
+ .utilityRow{top:max(1.2%,env(safe-area-inset-top));right:max(2.6%,var(--safeX));gap:1.08em}
+ .utilityRow .coins3,.utilityRow .skyClock{border:0;box-shadow:none!important;border-radius:0;background:none!important;min-width:0;isolation:isolate;padding:0 .82em;gap:.46em}
+ .utilityRow .coins3:before,.utilityRow .skyClock:before{content:"";position:absolute;z-index:-1;inset:.49em 0;border-radius:2.29em;background:linear-gradient(155deg,#3a6489f0,#14254dcf);border:1px solid #c3f3ff9f;box-shadow:inset 0 .07em #fffa,0 .16em #112245}
+ .ldDay .utilityRow .coins3:before,.ldDay .utilityRow .skyClock:before{background:linear-gradient(#fff,#d8edff);box-shadow:0 .14em #517aa7}
+ .utilityRow .navcap,.utilityRow .langKey{height:3.41em;width:3.41em}
+ .utilityRow>button{font-size:11.8px}
+ .skyDial{font-size:.93em}
+ .utilityRow .navcap kbd{display:none}
+ .launchpad .navcap,.launchpad .langKey{min-height:40px;width:40px;min-width:40px}
+ .launchpad .headliner{font-size:max(10px,1.11em);top:.65em;gap:.41em;padding:.29em .87em .29em .44em}
+ .launchpad .featureHit .hull>kbd{display:none}
+ .headlineText{top:42.7%;gap:.15em}
+ .headlineText strong{font-size:2.32em;letter-spacing:.004em}
+ .headlineText span{font-size:max(10.5px,1.06em)}
+ .en .headlineText span{font-size:max(10px,1.03em)}
+ .launchpad .spotlight{top:4.7%;height:24.9%}
+ .featureContents .propLift{top:-17%;width:41.3%}
+ .node-garage .propLift{top:-21%;width:76.1%}
+ .node-air .chunkTop em,.launchpad .chunkTop em{font-size:1em}
+ .launchpad .chunkLabel{font-size:max(12.16px,1.63em);left:.65em;bottom:.39em}
+ .launchpad .node-air .chunkLabel{left:0}
+ .launchpad .chunkLabel kbd,.quickTile kbd,.takeoff kbd{display:none}
+ .launchpad .quickLabel{font-size:max(11.5px,1.36em);letter-spacing:.02em;bottom:-.39em}
+ .launchpad .enterCity span{font-size:max(13.23px,1.61em)}
+ .launchpad .enterCity,.launchpad .toAll{height:100%}
+ .launchpad .toAll b{letter-spacing:.02em}
+ .takeoff{top:89%;height:11.37%}
+ .touch .takeoff :is(.toAll,.enterCity){min-height:44px}
+ .sampleAccess{gap:1.5em;bottom:max(env(safe-area-inset-bottom),.8%);left:3%}
+ .launchpad .sampleAction{gap:.36em;padding:.22em}
+ .sampleAction kbd{display:none}
+ .closetTag{font-size:max(11px,1em)}
+ .portraitLabel>span{font-size:max(16px,2em)}
+ .portraitLabel small{font-size:max(11.23px,1.14em)}
+ .badgeCity{font-size:1.18em}
+ .rotaryPad{width:44em;height:44em;left:70%;top:49%;margin:-22em 0 0 -22em}
+ .rotaryHelp{top:92.9%;left:70%}
+ .rotaryHelp b{font-size:max(11px,1.22em);font-weight:600}
+ .orbitShell b{font-size:max(10.8px,2.61cqw);padding:.1em .48em .17em;letter-spacing:0}
+ .centerCTA{font-size:max(11.4px,2.7cqw)}
+ .discCore .swatch3{max-height:93%}
+ .dialPost{top:28%;left:6%;width:37.8%}
+ .issueNumber{font-size:1.45em}
+ .dialLead{font-size:max(11px,1.25em);letter-spacing:.04em}
+ .dialPost h1{font-size:4.46em}
+ .dialItemName{font-size:max(13px,1.71em)}
+ .rotorFoot{margin-top:2.03em;gap:.9em}
+ .rotorFoot :is(.mainbtn,.outline){font-size:max(12px,1.21em);padding:0 1.1em;min-width:0;gap:.48em}
+ .rotorFoot kbd{display:none}
+ .observatory header{left:3.6%;right:3.6%;top:2.8%}
+ .observatory .strip,.campaign .strip{font-size:12px}
+ .observatory .coins3,.campaign .coins3{font-size:11px}
+ .observatory .back,.campaign .back{font-size:12px}
+ .campaign{font-size:min(1.04vw,1.82vh)}
+ .campaign header{top:2.88%;left:4.43%;right:4.12%}
+ .storyText{left:5.23%;top:16.7%;width:44.74em;max-width:47.9%;height:30.37em}
+ .storyText h1{font-size:3.03em;margin:.19em 0}
+ .storySource{height:2.33em}
+ .issueCode,.authorNote{font-size:max(10.85px,1.29em)}
+ .jobStatus{font-size:max(10px,1.19em)}
+ .storyText .storyPitch{font-size:max(11.73px,1.25em);line-height:1.43;margin-top:.54em}
+ .scoreboard{margin:.85em 0 .46em;font-size:max(10.8px,1.19em)}
+ .scoreboard>span{min-height:2.17em;gap:.52em}
+ .scoreboard strong{font-size:1.15em}
+ .storyText .ruleLine{font-size:max(10.91px,1.19em);line-height:1.39}
+ .storyText .actionsJob button{font-size:max(12px,1.4em);gap:.71em;min-height:44px}
+ .storyStamp{right:4%;font-size:max(10px,1.07em)}
+ .storyTray{left:4.2%;right:4.2%;bottom:12%;height:11.88%;gap:1.6em}
+ .tabCopy strong{font-size:max(11.2px,1.37em)}
+ .tabCopy small{font-size:max(10px,1em)}
+ .tabToy{width:34.7%}
+ .en .tabCopy strong{font-size:max(10.76px,1.22em)}
+ .recordKey{left:4%;bottom:.12%;font-size:max(11.22px,1.09em)}
+ .trayHelp{right:4%;bottom:3%;font-size:max(10.95px,1.09em)}
+ .prefs .prefGrid{grid-template-columns:24.6% 72.4%;gap:3%;left:3.21%;right:3.21%;top:calc(2% + 49px);bottom:max(47px,10.3%)}
+ .prefs .prefview{padding:.58rem 1.63rem .67rem}
+ .prefs .prefnav{padding:0;gap:.15rem;overflow-y:auto;overflow-x:hidden;justify-content:flex-start;padding-left:.46rem}
+ .prefs .prefitem{min-height:44px;height:16.18%;width:87%;flex-shrink:0}
+ .prefs .prefTitle{gap:.57rem;border-radius:3rem .91rem 2.4rem 3rem;height:84%}
+ .prefs .prefTitle .swatch3{margin-left:-.08em;width:2.95rem}
+ .prefitem:nth-child(2),.prefitem:nth-child(5){margin-left:2.8%}
+ .prefitem:nth-child(3),.prefitem:nth-child(4){margin-left:5.3%}
+ .prefitem.chosen .prefTitle{translate:.51rem 0}
+ .prefs .prefTitle b{font-size:1.07rem}
+ .prefs .prefTitle b em{display:none}
+ .prefTitle .ico:last-child,.prefitem.chosen .prefTitle .ico{margin-right:1rem;width:1.46em;height:1.46em}
+ .prefs .prefrow{padding:.63rem .06rem}
+ .prefs .prefrow p{font-size:1rem;line-height:1.47}
+ .prefs .railChoice{padding:.29em .83em;min-width:3.45rem}
+ .prefs .railSet{grid-template-columns:repeat(var(--total),minmax(3.48rem,1fr));font-size:1rem}
+ .touch .prefs .railChoice{min-width:44px}
+ .touch .scrollMore,.touch .prefs .nudge{height:44px}
+ .prefs .gauge{width:64%}
+ .prefs .pref-quality .optionName{display:none}
+ .prefs .levelCard{height:5.4rem}
+ .prefs .prefrow .optionName{font-size:1.03rem}
+ .scrollMore{gap:.23rem}
+ .prefs .prefactions button{font-size:1rem}
+ .prefs .prefactions .mainbtn{min-width:7rem;padding:0 1.12rem}
+ .prefTitle .ico:last-child{opacity:.3}
+}
+
+@media(max-aspect-ratio:1059/1000){
+ .launchpad{--lu:clamp(5.88px,min(2.16vw,1.056vh),17px);background:#0c1a3b}
+ .launchpad.ldDay{background:#87b5df}
+ .launchpad .scene{height:49%;mask-image:linear-gradient(black 76%,transparent)}
+ .launchpad .scene img{object-position:29% center}
+ .launchpad .padaura{background:linear-gradient(180deg,#0b16394a,transparent 13%,transparent 32%,#101d430b 60%,#06132fb0),radial-gradient(ellipse at 71% 60%,#2547808c,transparent 70%)}
+ .launchpad.ldDay .padaura{background:linear-gradient(180deg,#18335d61,transparent 17%,transparent 62%,#3869ad77)}
+ .dashboard{top:46.2%;left:50%;margin-top:0}
+ .launchpad .badgeCity{font-size:max(.82em,8px);top:max(3%,env(safe-area-inset-top));left:4.48%}
+ .launchpad .utilityRow{top:max(env(safe-area-inset-top),1.84%);right:3.9%;gap:.61em;font-size:max(11px,1.03em)}
+ .launchpad .utilityRow .navcap,.launchpad .utilityRow .langKey{height:44px;width:44px}
+ .launchpad .navcap kbd,.launchpad .clockDial+.ico{display:none}
+ .launchpad .utilityRow .coins3,.launchpad .utilityRow .skyClock{min-width:0;padding:0 .76em 0 .41em;gap:.42em}
+ .launchpad .utilityRow .coins3{position:absolute;top:132%;right:0}
+ .launchpad .skyDial{font-size:.89em}
+ .launchpad .identityTab{left:4.9%;bottom:auto;top:31.4%;font-size:max(10px,1em)}
+ .launchpad .portraitLabel{gap:.54em}
+ .launchpad .portraitLabel>span{font-size:1.98em;line-height:1.23}
+ .launchpad .portraitLabel small{font-size:1.14em}
+ .identityPlate{display:flex;flex-direction:column;align-items:flex-start;gap:.74em}
+ .identityPlate .closetTag{font-size:1.12em;height:2.53em}
+ .identityPlate .closetTag .swatch3{width:2.93em;height:2.93em}
+ .sampleAccess{left:0;bottom:max(env(safe-area-inset-bottom),1.14%);width:100%;justify-content:center;gap:2.51em}
+ .sampleAccess .sampleAction{font-size:clamp(11px,1.32em,17px)}
+ .sampleAccess kbd,.launchpad .hull kbd,.takeoff kbd{display:none}
+ .launchpad .headliner,.launchpad.en .headliner{font-size:max(10px,1.1em);top:.88em;gap:.35em;padding:.32em .85em .32em .43em}
+ .headlineText{top:42.1%;gap:.27em}
+ .headlineText strong{font-size:2.31em}
+ .headlineText span,.en .headlineText span{font-size:max(11.5px,1.29em)}
+ .launchpad .chunkLabel{font-size:max(13px,1.78em);bottom:.43em;left:.61em}
+ .launchpad .node-air .chunkLabel{left:0}
+ .launchpad .node-map .propLift{width:72%}
+ .launchpad .node-garage .propLift{top:-24%;width:77%}
+ .quickTile .quickLabel,.launchpad .toAll b{font-size:max(12.1px,1.52em)}
+ .en .quickTile .quickLabel{letter-spacing:0}
+ .launchpad .enterCity span{font-size:max(13px,1.84em);letter-spacing:.064em}
+ .takeoff{top:90.2%;height:12.4%}
+ .ldDay .fieldAura b{opacity:.19}
+ .gloss:before{display:none}
+ .observatory{font-size:clamp(10.4px,1.4vh,16.4px)}
+ .observatory .toptools,.campaign .toptools{gap:.62em}
+ .observatory .coins3,.campaign .coins3{padding:0 .57em;min-height:44px;font-size:11.8px;min-width:0;gap:.42em}
+ .observatory .coins3>.ico,.campaign .coins3>.ico{display:none}
+ .observatory header,.campaign header{height:44px;top:max(2%,env(safe-area-inset-top));left:4.41%;right:4.41%}
+ .observatory .strip,.campaign .strip{font-size:12px}
+ .rotaryPad{position:absolute;width:min(83vw,46vh);height:min(83vw,46vh);left:50%;top:35.7%;margin:0;translate:-50% -50%}
+ .spindle .centerCTA{font-size:max(12px,2.78cqw);padding:.5em .94em}
+ .orbitShell b{font-size:max(11px,2.56cqw);letter-spacing:0;bottom:-.06em;padding:.13em .51em .19em}
+ .en .orbitShell b{font-size:max(10.5px,2.36cqw);padding-left:.43em;padding-right:.43em}
+ .orbitItem[aria-pressed=true] .orbFoot{background:linear-gradient(#fff,var(--toneItem))}
+ .dialPost{width:90%;left:5%;top:64.38%;align-items:center}
+ .dialPost h1,.en .dialPost h1{font-size:2.48em;margin:.1em 0 .18em;line-height:1.17}
+ .issueNumber{font-size:1em}
+ .issueNumber b{font-size:1.37em}
+ .dialLead{font-size:1.06em;padding:.13em .6em .2em;background:transparent;border:0}
+ .dialItemName{font-size:1.3em;margin-top:.08em;text-align:center;line-height:1.22}
+ .rotorFoot{margin-top:1.33em;gap:.94em}
+ .rotorFoot .mainbtn,.rotorFoot .outline{font-size:1.18em;min-width:0;padding:0 1.04em;height:3.43em}
+ .rotorFoot kbd{display:none}
+ .rotaryHelp{left:50%;top:59.44%;gap:1.83em}
+ .rotaryHelp b{font-size:1.11em}
+ .rotMove{min-width:44px;min-height:44px}
+ body #stage[data-page=overview] #switcher{left:50%;bottom:max(env(safe-area-inset-bottom),1.17%);transform:translateX(-50%)}
+ .arenaFilm{background:linear-gradient(180deg,#08183aa8,#06163233 26%,#0a152e63 42%,#102349eb 71%,#0a142ffb)}
+ .observatory .billboard img{object-position:62% 0;height:85%}
+ .campaign{font-size:clamp(12px,min(3.4vw,1.55vh),17px)}
+ .campaign .campaignArt,.current.campaign .campaignArt,.relay.campaign .campaignArt{inset:0 0 auto;height:48%;mask-image:none}
+ .campaignArt img{object-position:78% 38%}
+ .current.campaign .campaignArt img,.relay.campaign .campaignArt img{object-position:50% 45%}
+ .campaign .storyShade{background:linear-gradient(180deg,#0714339c,transparent 18%,transparent 24%,#12234daf 36%,#101d3e 47%,#0b1937 91%,#071332)}
+ .campaign .storyText{left:6.36%;width:87.3%;max-width:87.3%;top:32%;height:38.65%;display:flex;flex-direction:column}
+ .storyText h1,.en .storyText h1{font-size:2.32em;margin:.13em 0 .24em;line-height:1.25}
+ .storySource{gap:.64em;height:2em}
+ .authorNote{font-size:1.09em}
+ .issueCode{font-size:1.04em}
+ .storyPitch,.en .storyPitch,.large .storyPitch{width:100%;font-size:1.1em;line-height:1.51;margin-top:.71em}
+ .scoreboard{margin:1em 0 .42em;gap:.71em}
+ .scoreboard>span{min-height:2.52em}
+ .ruleLine{font-size:1.04em;line-height:1.47}
+ .actionsJob{width:100%;gap:.92em}
+ .actionsJob button{height:3.31em;flex:1;min-width:0;font-size:1.12em;padding:0 .76em}
+ .en .actionsJob button{font-size:1.04em;padding:0 .39em;letter-spacing:0;gap:.34em}
+ .storyStamp{top:27%;height:3.64em;bottom:auto;right:4.43%;font-size:.92em}
+ .storyStamp em{display:none}
+ .storyTray{height:11.56%;bottom:12.06%;left:5.03%;right:5.03%;gap:.68em}
+ .storyTab{border-radius:1.13em}
+ .tabToy{width:86%;bottom:31%;left:7%;max-height:90%}
+ .tabCopy{left:0;right:0;top:auto;bottom:.71em;transform:none;text-align:center}
+ .tabCopy small{font-size:1em;letter-spacing:-.03em;color:white}
+ .en .tabCopy small{font-size:.89em}
+ .tabCopy strong{display:none}
+ .tabHull>u{top:-.87em;right:-.38em}
+ .storyTab.selected .tabHull{transform:rotate(-2.5deg) translateY(-.38em) scale(1.03)}
+ .storyTab.selected .tabHighlight{bottom:-1.07em;left:40%}
+ .trayHelp{right:6%;font-size:1em;bottom:6.28%}
+ .recordKey{left:6%;font-size:1em;bottom:4.06%;gap:.58em}
+ .touch .recordKey .swatch3{width:1.95em;height:1.95em}
+ .prefs .prefGrid{left:4.57%;right:4.57%;gap:.81rem}
+ .prefs .prefnav{padding:0 .22rem .51rem;margin:0 -.3rem;gap:.19rem;overflow:visible;flex-direction:row}
+ .prefs .prefitem{width:auto;flex:1;height:5.19rem;min-width:0;min-height:44px;padding:0;margin:0}
+ .prefs .prefTitle{height:100%;align-items:center;justify-content:center;flex-direction:column;gap:.1rem;padding:0 .17rem .35rem;border-radius:1rem;border-color:#c5d8ff52;transform:none}
+ .prefs .prefitem.chosen .prefTitle{translate:0 -.18rem}
+ .prefs .prefTitle .swatch3{width:2.87rem;margin:0;transform:none}
+ .prefs .prefTitle b{font-weight:650;transform:none;font-size:1rem;text-align:center}
+ .en .prefs .prefTitle b{font-size:.83rem;letter-spacing:-.02em}
+ .prefs .prefTitle em,.prefs .prefTitle .ico{display:none}
+ .prefs .prefview{padding:.82rem 1.25rem 1.17rem}
+ .prefs .prefbar{margin-bottom:.16rem}
+ .prefs .prefbar h2{font-size:1.28rem}
+ .prefs .prefsScroll .prefrows{margin-left:0;padding:0 .5rem 1rem .12rem}
+ .prefs .prefrow{padding:.89rem 0}
+ .prefs .prefrow p,.large .prefs .prefrow p{font-size:1rem}
+ .prefs .prefrow .optionName{font-size:1.055rem}
+ .prefs .prefrow .railChoice{padding:.34em .83em;font-size:1rem}
+ .prefs .railSet{grid-template-columns:repeat(var(--total),minmax(3.43rem,1fr));max-width:100%}
+ .prefs .gauge{width:100%;gap:.33rem}
+ .prefs .toggleKit .switchText,.large .prefs .switchText{font-size:1em}
+ .touch .prefs .scrollGauge{right:-1.43rem;width:2rem}
+ .prefs .optics{gap:.4rem}
+ .prefs .levelCard{height:5.44rem}
+ .optCard>u{top:.36rem;right:.42rem;width:1.33rem;height:1.33rem}
+ .optCard>span{font-size:1rem;gap:.39rem}
+ .optCard>span i{gap:.08rem}
+ .optCard>span b{width:.25rem}
+ .prefs .prefactions{gap:.25em}
+ .prefs .prefactions button{font-size:1rem;gap:.33rem}
+ .prefs .scrollMore{position:relative;left:auto;transform:none;padding:0 .19rem}
+ #stage .prefs .scrollMore:active:not(:disabled){transform:none!important}
+ .prefs .prefactions .mainbtn{justify-content:center;gap:.44rem;min-width:6.37em;padding:0 1rem}
+ .en .prefactions .reset{font-size:.86rem}
+ .en .prefs .prefactions .scrollMore b{display:none}
+ .prefs .consoleArc{display:none}
+ .prefs .prefrows .blocked{font-size:.96rem}
+}

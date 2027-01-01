@@ -1,0 +1,32 @@
+{
+  "name": "@arcforge2/cli",
+  "version": "2.1.0",
+  "description": "ArcForge 2.1 unified CLI (doctor, create, build, check, list) with extensible command registry for Stage 2C Authoring SDKs and --json machine-readable output.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "bin": {
+    "arcforge2": "./bin/arcforge2.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
+  "types": "./src/index.d.ts",
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "examples"
+  ],
+  "dependencies": {
+    "@arcforge2/bundler": "^2.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}

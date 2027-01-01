@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcforge2.dev/schemas/camera/shake.schema.json",
+  "title": "Camera Shake Preset",
+  "type": "object",
+  "required": ["id", "axes", "duration"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "duration": { "type": "number", "minimum": 0.01 },
+    "decay": { "type": "number", "minimum": 0 },
+    "axes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "upward": { "$ref": "#/$defs/springAxis" },
+        "lateral": { "$ref": "#/$defs/springAxis" },
+        "roll": { "$ref": "#/$defs/springAxis" },
+        "pull": { "$ref": "#/$defs/springAxis" },
+        "vertical": { "$ref": "#/$defs/springAxis" }
+      }
+    },
+    "seed": { "type": "integer", "minimum": 0 },
+    "tags": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "springAxis": {
+      "type": "object",
+      "required": ["frequency", "damping", "impulse"],
+      "additionalProperties": false,
+      "properties": {
+        "frequency": { "type": "number", "minimum": 0.1 },
+        "damping": { "type": "number", "minimum": 0 },
+        "impulse": { "type": "number" }
+      }
+    }
+  }
+}

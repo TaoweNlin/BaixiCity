@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcforge2.dev/schemas/camera/sequence.schema.json",
+  "title": "Camera Choreography Sequence",
+  "type": "object",
+  "required": ["version", "id", "duration", "tracks", "transitions", "shakes", "shots"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "type": "string", "minLength": 1 },
+    "id": { "type": "string", "minLength": 1 },
+    "seed": { "type": "integer", "minimum": 0 },
+    "duration": { "type": "number", "minimum": 0 },
+    "tracks": { "type": "array", "items": { "type": "object", "required": ["id", "spline", "keys"] } },
+    "transitions": { "type": "array", "items": { "type": "object", "required": ["id", "from", "to", "duration", "ease"] } },
+    "shakes": { "type": "array", "items": { "type": "object", "required": ["id", "axes", "duration"] } },
+    "rigs": { "type": "array", "items": { "type": "object", "required": ["id", "mode"] } },
+    "shots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "trackId", "start", "end"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "trackId": { "type": "string", "minLength": 1 },
+          "start": { "type": "number", "minimum": 0 },
+          "end": { "type": "number", "minimum": 0 },
+          "rigId": { "type": "string" },
+          "shakeEvents": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["shakeId", "time"],
+              "additionalProperties": false,
+              "properties": {
+                "shakeId": { "type": "string", "minLength": 1 },
+                "time": { "type": "number", "minimum": 0 },
+                "intensity": { "type": "number", "minimum": 0 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "time", "type"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "time": { "type": "number", "minimum": 0 },
+          "type": { "type": "string", "minLength": 1 },
+          "payload": {}
+        }
+      }
+    },
+    "locks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["targetId"],
+        "properties": {
+          "targetId": { "type": "string", "minLength": 1 },
+          "fields": { "type": "array", "items": { "type": "string" } },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "overrides": { "type": "object" },
+    "meta": { "type": "object" }
+  }
+}

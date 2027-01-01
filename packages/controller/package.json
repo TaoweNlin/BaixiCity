@@ -1,0 +1,30 @@
+{
+  "name": "@arcforge2/controller",
+  "version": "2.1.0",
+  "description": "Multi-device bitmask Input controller (allowPointerLock: false default), abstract CollisionProbe ChaseCamera & ShoulderCamera with obstacle avoidance, data-driven combat move library/timeline/parry/ComboPlayer, and scoped DOM UI helpers.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "dependencies": {
+    "@arcforge2/core": "*",
+    "@arcforge2/types": "*"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "examples"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "license": "MIT"
+}

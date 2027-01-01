@@ -1,0 +1,18 @@
+{
+  "name": "@arcforge2/core",
+  "version": "2.1.0",
+  "type": "module",
+  "description": "Zero-coupling core runtime utilities: FixedClock, Events, Scope, createStore, orderSystems, createGame, math, Spring, SceneDocument",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    },
+    "./scene": "./src/scene/index.js"
+  },
+  "types": "./src/index.d.ts",
+  "files": ["src", "README.md"],
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}

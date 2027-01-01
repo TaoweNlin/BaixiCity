@@ -1,0 +1,9 @@
+{
+  "id": "baixi.city",
+  "title": "白汐市 19.6 · 杏花里",
+  "entry": "main.js",
+  "scene": "scene.json",
+  "engine": "2.1.0",
+  "output": "BaixiCity-19.6.html",
+  "strictWebGPU": true
+}

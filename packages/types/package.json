@@ -1,0 +1,17 @@
+{
+  "name": "@arcforge2/types",
+  "version": "2.1.0",
+  "type": "module",
+  "description": "Shared IoC/DI contracts, state types, constants, and runtime validators for ArcForge 2.1",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "types": "./src/index.d.ts",
+  "files": ["src", "README.md"],
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}

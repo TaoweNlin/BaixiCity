@@ -1,0 +1,76 @@
+.snapshot #play{background:#0b1421}
+.snapshot #city{inset:auto}
+.snapshot #shade{display:none}
+#play #photo{
+  position:fixed;inset:0;pointer-events:none;transform:none;
+  font:590 14px/1.3 "Segoe UI","Microsoft YaHei",sans-serif;text-shadow:none;z-index:5;
+  --panel:#101f33ed;--ink:#f0f8fd;--sun:#ffda73;--sea:#6de6d5;
+  --gap:clamp(14px,2.38vw,45px);color:var(--ink)
+}
+#photo header{position:absolute;top:clamp(13px,3vh,34px);left:var(--gap);right:var(--gap);display:flex;align-items:center;justify-content:space-between;gap:9px}
+#photo .p-badge,#photo nav,#photo footer,#photo footer div,#photo button{display:flex;align-items:center;justify-content:center;gap:10px}
+#photo .p-badge{background:var(--panel);padding:13px 22px 13px 16px;clip-path:polygon(0 0,100% 0,calc(100% - 11px) 100%,0 100%);letter-spacing:.05em}
+#photo .p-badge b{font-size:16px}
+#photo .p-badge i{display:block;width:11px;height:18px;background:linear-gradient(to right,var(--sun) 40%,transparent 40% 60%,var(--sun) 60%);transform:skew(-23deg)}
+#photo .p-badge em{height:15px;width:1px;background:#9bc6ea6b}
+#photo .p-badge span{color:#c3eae8;max-width:32vw;overflow:hidden;text-overflow:ellipsis}
+#photo button,#photo input,#photo .p-panel{pointer-events:auto}
+#photo button{gap:6px;min-width:42px;height:42px;background:var(--panel);border:1px solid #d5f2fa24;border-radius:13px;box-shadow:1px 3px 14px #02102632}
+#photo nav button:first-child,#photo footer #pc-crop{padding:0 16px}
+#photo button:hover{background:#2e485c}
+#photo button[aria-pressed=true]{color:#152239;background:var(--sun)}
+#photo #composition{position:absolute;inset:auto;box-shadow:inset 0 0 0 1px #fff9;background:linear-gradient(90deg,transparent 33.28%,#ffffff87 33.31%,#ffffff87 33.36%,transparent 33.41%,transparent 66.59%,#ffffff87 66.64%,#ffffff87 66.69%,transparent 66.72%),linear-gradient(transparent 33.21%,#ffffff8a 33.32%,#ffffff8a 33.37%,transparent 33.46%,transparent 66.54%,#ffffff8a 66.64%,#ffffff8a 66.7%,transparent 66.79%)}
+#photo .p-panel{position:absolute;right:var(--gap);top:calc(clamp(13px,3vh,34px) + 63px);width:276px;background:var(--panel);max-height:calc(100vh - 121px);overflow-y:auto;scrollbar-width:thin;touch-action:pan-y;backdrop-filter:blur(17px);border-radius:18px;border:1px solid #edf7ff2a;padding:18px 18px 14px;box-shadow:0 12px 44px #08162141}
+#photo .p-panel div{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#photo .p-panel div strong{font-size:16px;font-weight:850}
+#photo .p-panel button{background:#a8d6f111;border:none;box-shadow:none;height:32px;font-size:13px;flex:1;border-radius:8px}
+#photo .p-panel #pc-default{background:none;color:var(--sea);height:auto;flex:0}
+#photo .p-panel button:hover,#photo .p-panel button.chosen{background:#9bccc52a;color:var(--sun)}
+#photo .p-presets{margin:15px 0 18px}
+#photo label{display:grid;align-items:center;grid-template-columns:1fr auto;row-gap:2px;margin-bottom:9px;color:#d4e5ef;font-size:12px}
+#photo label b{font-weight:650}
+#photo output{font:700 12px Consolas,monospace;color:var(--sun)}
+#photo input[type=range]{grid-column:1/-1;width:100%;height:20px;margin:0;appearance:none;outline-offset:0;cursor:pointer;background:none;touch-action:none}
+#photo input::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,var(--sea) var(--range),#7894ab69 var(--range));border-radius:3px}
+#photo input::-webkit-slider-thumb{appearance:none;width:13px;height:13px;margin-top:-4.5px;border:2px solid #effffd;background:#1b5860;box-shadow:0 0 0 3px #8ae4ce21;border-radius:50%}
+#photo .p-film{padding-top:10px;border-top:1px solid #e0ffff1f}
+#photo .p-film button{height:48px;font-size:11px;display:flex;flex-direction:column;gap:4px}
+#photo .p-film i{width:27px;height:16px;background:linear-gradient(137deg,#9bd1f0,#493e68 56%,#ff7e53);border-radius:4px}
+#photo .p-film button:nth-child(2) i{background:linear-gradient(135deg,#ffde99,#e48565 64%,#3c5556)}
+#photo .p-film button:nth-child(3) i{background:linear-gradient(135deg,#84f6ee,#255391 61%,#e186cd)}
+#photo .p-film button:nth-child(4) i{background:linear-gradient(135deg,#f8f7f1,#202632)}
+#photo footer{position:absolute;bottom:clamp(26px,5.8vh,66px);left:50%;transform:translateX(-50%);gap:22px}
+#photo footer>div{width:160px;justify-content:flex-start}
+#photo footer>div:first-child{justify-content:flex-end}
+#photo #pc-take{width:71px;height:71px;border:3px solid #fff;background:#fff8e8;color:#202d3f;border-radius:50%;box-shadow:inset 0 0 0 4px #182639,0 3px 14px #0f233685}
+#photo #pc-take:hover{background:var(--sun)}
+#photo.busy #pc-take{animation:opening .6s ease-in-out infinite alternate}
+#photo.busy{cursor:progress}
+#photo.busy button,#photo.busy input{pointer-events:none}
+@keyframes opening{to{transform:scale(.94);background:var(--sea)}}
+#photo .p-hint,#photo .p-toast{position:absolute;bottom:1.7vh;left:50%;transform:translateX(-50%);color:#fff;text-shadow:1px 2px 6px #080a13,1px 1px 3px #080a13;font-size:13px}
+#photo .p-toast{bottom:auto;top:12%;padding:12px 20px;border-radius:10px;text-shadow:none;background:#101e32e8;color:var(--sun);z-index:1}
+@media (max-width:875px),(max-height:635px){
+ #play #photo .p-hint{display:none}
+ #play #photo footer{bottom:16px;gap:13px}
+ #play #photo footer>div{width:119px;gap:6px}
+ #play #photo footer #pc-crop{padding:0 8px}
+ #play #photo nav button:first-child{padding:0 11px}
+ #play #photo button{min-width:36px;height:36px;border-radius:11px}
+ #play #photo .p-panel{right:14px;top:72px;max-height:calc(100dvh - 157px);width:233px;padding:15px}
+ #play #photo label{margin-bottom:6px}
+ #play #photo .p-presets{margin:10px 0}
+ #play #photo #pc-take{width:62px;height:62px}
+ #play #photo .p-badge{padding:9px 19px 9px 13px;gap:8px;font-size:12px}
+}
+@media (max-height:485px) and (min-width:660px){#play #photo .p-panel{max-height:calc(100dvh - 87px);top:68px}#play #photo footer{left:38%}}
+@media (max-width:390px){#play #photo .p-badge b,#play #photo .p-badge em,#play #photo footer #pc-crop svg{display:none}#play #photo footer>div{width:103px}}
+@media (max-width:333px){#play #photo footer{gap:6px}#play #photo nav span{display:none}#play #photo footer>div{width:91px}}
+
+#play #photo #pc-take{border-radius:50%}
+@media(max-width:635px) and (min-height:645px){
+ #play #photo .p-panel:not([hidden]){top:auto;bottom:96px;right:4vw;width:92vw;max-height:29dvh;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 15px;padding:11px 13px}
+ #play #photo .p-panel>div{grid-column:1/-1}
+ #play #photo .p-panel .p-presets{margin:2px 0 4px}
+ #play #photo label{margin:0}
+}

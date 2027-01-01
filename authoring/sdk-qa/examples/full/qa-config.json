@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "2.0.0",
+  "label": "full-headless-qa",
+  "target": "examples/full",
+  "seed": 1001,
+  "collisions": {
+    "scenePath": "./scene.json",
+    "rules": {
+      "maxMountedPenetration": 0.3,
+      "doorClearanceRadius": 0.45
+    }
+  },
+  "footSlide": {
+    "clipPath": "./clip.json",
+    "spec": {
+      "rigProfile": "default-170",
+      "frameRates": [30, 60, 120],
+      "duration": 0.5,
+      "maxMeanSlipMM": 2.0,
+      "maxP95SlipMM": 5.0,
+      "maxPeakSlipMM": 10.0,
+      "maxPlantedPeakSlipMM": 3.0,
+      "maxPenetrationMM": 6.0
+    }
+  },
+  "clipping": {
+    "primitivesPath": "./primitives.json",
+    "options": {
+      "maxAllowedDepth": 0.005
+    }
+  },
+  "reachability": {
+    "navGridPath": "./nav.json",
+    "queries": [
+      { "id": "plaza-to-counter", "from": { "x": 0, "z": 6 }, "to": { "x": 0, "z": -5 }, "mode": "free" }
+    ]
+  }
+}

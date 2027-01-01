@@ -1,0 +1,46 @@
+{
+  "version": "2.0",
+  "projectId": "harbor-market-demo",
+  "title": "Harbor Market District",
+  "prompt": "Create a compact commercial street block with a corner plaza, three streetfront shops (one walk-in cafe), clear sidewalks, and interactive doors/counters.",
+  "seed": 202604,
+  "style": "coastal-modern",
+  "districts": [
+    {
+      "id": "market-west",
+      "name": "Market West Block",
+      "purpose": "commercial",
+      "density": "medium",
+      "style": "coastal-modern",
+      "targetShops": 3,
+      "walkInShops": 1,
+      "targetBuildings": 4,
+      "hasPlaza": true,
+      "connectors": ["road", "sidewalk", "crosswalk"],
+      "interactions": ["door", "counter", "seat"],
+      "locked": false
+    }
+  ],
+  "actions": [
+    {
+      "id": "slash_a",
+      "name": "Slash A",
+      "kind": "attack",
+      "durationSec": 0.55,
+      "rootMotion": true,
+      "cancelWindows": [
+        { "id": "chain", "start": 0.25, "end": 0.45, "tags": ["combo", "dodge"] }
+      ]
+    }
+  ],
+  "interactions": [
+    { "id": "cafe_door", "kind": "door", "label": "Cafe Entrance", "prompt": "Enter cafe" },
+    { "id": "cafe_counter", "kind": "counter", "label": "Order Counter", "prompt": "Order drink" }
+  ],
+  "constraints": {
+    "offlineSingleHtml": true,
+    "noEngineCodeEdits": true,
+    "maxFootprintM": [160, 120],
+    "requiredQaChecks": ["collision", "clearance", "reachability"]
+  }
+}

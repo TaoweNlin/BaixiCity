@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "target": "wasm32-freestanding",
+  "compiler": "zig c++ 0.14.1",
+  "kernels": {
+    "stream": {
+      "source": "kernels/stream.cpp",
+      "headers": ["kernels/subd.h"],
+      "binary": "kernels/stream.wasm",
+      "bytes": 8682,
+      "sha256": "7264aa4445d6bf90ef0d59964e919ac82dc3667229779e3653c9522ba244d0bc",
+      "imports": 0,
+      "exports": ["base", "pack", "streams", "visibility", "instances", "panels", "expand", "subd", "fuse", "compact", "corners"],
+      "extraFlags": []
+    },
+    "route": {
+      "source": "kernels/route.cpp",
+      "headers": [],
+      "binary": "kernels/route.wasm",
+      "bytes": 1648,
+      "sha256": "7b8672f6410b4e0c6b93dc55baf31b034aee9243443b9f95ba4409a78027043b",
+      "imports": 0,
+      "exports": ["base", "result", "required", "solve", "expansions"],
+      "extraFlags": ["-mbulk-memory"]
+    },
+    "mesh-compiler": {
+      "source": "kernels/mesh-compiler.cpp",
+      "headers": ["kernels/subd.h"],
+      "binary": "kernels/mesh-compiler.wasm",
+      "bytes": 10700,
+      "sha256": "ca37859e26835019f60d07f12c0943878a84e5085bd1d2a904761c7f790d8a40",
+      "imports": 0,
+      "exports": ["lanes", "base", "required", "begin", "reduce", "snapshot", "frames"],
+      "extraFlags": ["-mbulk-memory", "-ffp-contract=off", "-Wl,-z,stack-size=32768"]
+    },
+    "bake-tree": {
+      "source": "kernels/bake-tree.cpp",
+      "headers": [],
+      "binary": "kernels/bake-tree.wasm",
+      "bytes": 2495,
+      "sha256": "d5da996fbca411d88289e303094930d373049190e8c231776130993d5af8ef5a",
+      "imports": 0,
+      "exports": ["base", "lanes", "construct"],
+      "extraFlags": ["-mbulk-memory", "-ffp-contract=off", "-Wl,-z,stack-size=32768"]
+    },
+    "contact": {
+      "source": "kernels/contact.cpp",
+      "headers": [],
+      "binary": "kernels/contact.wasm",
+      "bytes": 1534,
+      "sha256": "d5c684873122831158a736006e34dcfa7efc1d6833516094fe8797f2a1f2bd41",
+      "imports": 0,
+      "exports": ["base", "deform", "contacts"],
+      "extraFlags": ["-mbulk-memory", "-ffp-contract=off", "-Wl,-z,stack-size=4096"]
+    }
+  }
+}

@@ -1,0 +1,133 @@
+[
+ {
+  "kind": "mart",
+  "x": -8.25,
+  "z": 14.25,
+  "yaw": 90,
+  "skin": 1,
+  "levels": 5,
+  "flag": "pier",
+  "ad": 1
+ },
+ {
+  "kind": "pharmacy",
+  "x": -8.25,
+  "z": 26.25,
+  "yaw": 90,
+  "skin": 3,
+  "levels": 4,
+  "flag": "milk"
+ },
+ {
+  "kind": "record",
+  "x": 8.25,
+  "z": 14.25,
+  "yaw": -90,
+  "skin": 2,
+  "levels": 6,
+  "flag": "wave",
+  "ad": 2
+ },
+ {
+  "kind": "noodle",
+  "x": 8.25,
+  "z": 26.25,
+  "yaw": -90,
+  "skin": 4,
+  "levels": 4,
+  "flag": "brass"
+ },
+ {
+  "kind": "cafe",
+  "x": 14.25,
+  "z": -8.25,
+  "yaw": 0,
+  "skin": 0,
+  "levels": 4,
+  "flag": "iris",
+  "ad": 0
+ },
+ {
+  "kind": "arcade",
+  "x": 26.25,
+  "z": -8.25,
+  "yaw": 0,
+  "skin": 2,
+  "levels": 5,
+  "flag": "club"
+ },
+ {
+  "kind": "record",
+  "x": 38.25,
+  "z": -8.25,
+  "yaw": 0,
+  "skin": 4,
+  "levels": 3,
+  "flag": "spa"
+ },
+ {
+  "kind": "sneaker",
+  "x": -14.25,
+  "z": -8.25,
+  "yaw": 0,
+  "skin": 2,
+  "levels": 5,
+  "flag": "arcade",
+  "ad": 1
+ },
+ {
+  "kind": "noodle",
+  "x": -26.25,
+  "z": -8.25,
+  "yaw": 0,
+  "skin": 1,
+  "levels": 4,
+  "flag": "sushi"
+ },
+ {
+  "kind": "pharmacy",
+  "x": -38.25,
+  "z": -8.25,
+  "yaw": 0,
+  "skin": 0,
+  "levels": 6,
+  "flag": "habit"
+ },
+ {
+  "kind": "arcade",
+  "x": -23.25,
+  "z": 8.25,
+  "yaw": 180,
+  "skin": 2,
+  "levels": 4,
+  "flag": "sun"
+ },
+ {
+  "kind": "record",
+  "x": 23.25,
+  "z": 8.25,
+  "yaw": 180,
+  "skin": 3,
+  "levels": 5,
+  "flag": "wave"
+ },
+ {
+  "kind": "sneaker",
+  "x": -35.25,
+  "z": 8.25,
+  "yaw": 180,
+  "skin": 4,
+  "levels": 6,
+  "flag": "denim"
+ },
+ {
+  "kind": "cafe",
+  "x": 35.25,
+  "z": 8.25,
+  "yaw": 180,
+  "skin": 0,
+  "levels": 4,
+  "flag": "iris",
+  "ad": 1
+ }
+]

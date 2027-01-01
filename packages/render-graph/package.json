@@ -1,0 +1,29 @@
+{
+  "name": "@arcforge2/render-graph",
+  "version": "2.1.0",
+  "description": "Declarative RenderGraph DAG with topological sort, cycle detection, dead-pass culling, transient texture aliasing pool, decoupled FrameState, and DebugInspector.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "dependencies": {
+    "@arcforge2/gpu": "*"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "examples"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "license": "MIT"
+}

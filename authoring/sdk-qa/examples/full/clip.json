@@ -1,0 +1,43 @@
+{
+  "id": "grounded-idle",
+  "duration": 0.5,
+  "loop": true,
+  "keys": [
+    {
+      "t": 0.0,
+      "pose": {
+        "pelvis": { "height": 99, "yaw": 0 },
+        "chest": { "yaw": 0, "pitch": 1, "roll": 0 },
+        "head": { "gaze": 0, "nod": 0 },
+        "footR": { "pos": [-16, 0, 0], "toeYaw": -6, "toePitch": 0, "kneeYaw": -6 },
+        "footL": { "pos": [16, 0, 0], "toeYaw": 6, "toePitch": 0, "kneeYaw": 6 },
+        "handR": { "pos": [-28, -42, 12], "strokeAz": 95, "strokeEl": -4, "elbowPole": 0 },
+        "handL": { "pos": [28, -42, 12], "elbowPole": 0 }
+      }
+    },
+    {
+      "t": 0.25,
+      "pose": {
+        "pelvis": { "height": 97, "yaw": 0 },
+        "chest": { "yaw": 0, "pitch": 2, "roll": 0 },
+        "head": { "gaze": 0, "nod": 0 },
+        "footR": { "pos": [-16, 0, 0], "toeYaw": -6, "toePitch": 0, "kneeYaw": -6 },
+        "footL": { "pos": [16, 0, 0], "toeYaw": 6, "toePitch": 0, "kneeYaw": 6 },
+        "handR": { "pos": [-28, -41, 13], "strokeAz": 95, "strokeEl": -4, "elbowPole": 0 },
+        "handL": { "pos": [28, -41, 13], "elbowPole": 0 }
+      }
+    },
+    {
+      "t": 0.5,
+      "pose": {
+        "pelvis": { "height": 99, "yaw": 0 },
+        "chest": { "yaw": 0, "pitch": 1, "roll": 0 },
+        "head": { "gaze": 0, "nod": 0 },
+        "footR": { "pos": [-16, 0, 0], "toeYaw": -6, "toePitch": 0, "kneeYaw": -6 },
+        "footL": { "pos": [16, 0, 0], "toeYaw": 6, "toePitch": 0, "kneeYaw": 6 },
+        "handR": { "pos": [-28, -42, 12], "strokeAz": 95, "strokeEl": -4, "elbowPole": 0 },
+        "handL": { "pos": [28, -42, 12], "elbowPole": 0 }
+      }
+    }
+  ]
+}

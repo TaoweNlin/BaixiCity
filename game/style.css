@@ -1,0 +1,8 @@
+/* World canvas and optical view. Screen typography is shared with Blue Hour. */
+#play,#city,#curtain,#shade{position:fixed;inset:0;width:100%;height:100%;display:block}
+#play{touch-action:none;--orange:#ffa254;--mint:#71f8e4;--dark:#0c1724e8;--line:#d2f4ff25}
+#city{cursor:grab;touch-action:none}#city:active{cursor:grabbing}
+#curtain,#shade{pointer-events:none}
+#curtain{background:#0c1421;opacity:0}
+#optic{position:absolute;inset:0;color:#fffde5;pointer-events:none;display:grid;place-items:center;background:radial-gradient(ellipse 62% 70%,transparent 44%,rgba(10,22,35,.76) 99%);text-shadow:0 1px 4px #092129}
+#optic[hidden]{display:none}#optic div{width:24vmin;height:24vmin;position:relative;border:1px solid #fff9;border-radius:50%}#optic i{position:absolute;width:40%;top:50%;height:1px;background:currentColor;right:60%;box-shadow:0 1px 1px #10284080}#optic i:nth-child(2){left:60%}#optic i:nth-child(3),#optic i:nth-child(4){height:40%;width:1px;left:50%;bottom:60%;top:auto}#optic i:nth-child(4){top:60%}#optic b,#optic small{position:absolute;top:67%;font:700 19px/1 system-ui;letter-spacing:.09em}#optic small{top:72%;font:700 13px/1 Consolas,monospace}

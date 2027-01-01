@@ -1,0 +1,36 @@
+{
+  "name": "@arcforge2/sdk-camera",
+  "version": "2.1.0",
+  "description": "Tier 2 Authoring SDK for Camera choreography: Catmull-Rom/cubic spline tracks, transition blending, damped-spring shake presets, follow/obstacle-avoidance rigs, focal length/FOV/aperture/DoF LensState curves, and timeline sequences built on @arcforge2/controller and @arcforge2/types.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    },
+    "./cli": "./src/cli.js"
+  },
+  "dependencies": {
+    "@arcforge2/controller": "*",
+    "@arcforge2/core": "*",
+    "@arcforge2/sdk-core": "*",
+    "@arcforge2/types": "*"
+  },
+  "files": [
+    "src",
+    "schemas",
+    "examples",
+    "API.md",
+    "verify.mjs"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "verify": "node verify.mjs --json"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "license": "MIT"
+}

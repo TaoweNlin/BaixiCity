@@ -1,0 +1,53 @@
+def snap(name):
+    shot(name,ui=True,jpg=False)
+def run(code):
+    return e('async()=>{'+code+'}')
+def log(state):
+    data=run("return js19()")
+    report(state,json.dumps(data,ensure_ascii=False)[:570])
+def key(code):
+    p.keyboard.press(code)
+    e('()=>qa.show()')
+def choose(command):
+    run("qa.jobs.press("+json.dumps(command)+");qa.show()")
+    time.sleep(.24)
+def locate(x,z,yaw=0):
+    show(e('async arg=>await pose(arg)',[x,z,yaw,0,.06,3.71,12]))
+    e('()=>qa.show()')
+run("""const {model:m}=qa.jobs, cc=m.campaign
+Object.assign(window,{m,cc,js19:()=>({status:cc.status,id:cc.run?.id,stage:cc.stage?.id,points:cc.points,photo:qa.state.photo,panel:qa.jobs.getPage(),nav:m.nav.goal?.id,contact:g.context?.title,score:cc.run?.metrics,eye:c.position.toArray(),p:[g.a.x,g.a.y,g.a.z],log:n.errors.slice(-2)})})""")
+snap('boot')
+key('F2');time.sleep(.42);snap('board')
+choose('pick.frames');snap('frameBoard')
+choose('pick.current');snap('circuitBoard')
+choose('pick.parcel');choose('travel');e('async()=>await walk(19)');log('issued')
+snap('outside')
+locate(462.26,-35.68,1.57);snap('desk');key('e');log('desk')
+snap('talk');key('Enter');run("await walk(6)");log('pickup')
+key('e');run("await walk(115)");log('parcel');snap('parcel')
+locate(850.6,36.1,0);log('terminal');snap('docks');key('e');run('await walk(127)');log('reward')
+snap('finish')
+if run('return cc.status')!='idle':
+    run("cc.abandon();qa.command('close');qa.command('jobs');qa.show()")
+else: choose('board')
+choose('pick.frames');choose('travel');run('await walk(17)')
+for k,x,z,yaw in [('pages',451.61,-37.11,1.571),('clock',510.03,-64.99,.131),('wheel',117.5,16,0)]:
+    locate(x,z,yaw)
+    log(k)
+    key('e')
+    run("await walk(3,{},1,0);for(let i=0;i<15;i++){qa.show();if(i%4===0)await n.device.queue.onSubmittedWorkDone()}")
+    log('photo')
+    snap(k)
+    show(run('return m.sim.framing()'))
+    show(run("const ok=await m.sim.capture();qa.show();return {ok,probe:m.probe,issue:m.issue}"))
+    log('after')
+    if run('return qa.state.photo'):key('Escape')
+    else:run('await walk(12)');snap(k+'-print')
+locate(462.33,-35.78,1.57);key('e');run('await walk(135)');log('submission');snap('album')
+run("""if(cc.run)cc.abandon();qa.jobs.open('board','current');qa.jobs.press('travel');await walk(21)""")
+log('launch');snap('fly')
+key('e');run('await walk(58)');snap('count')
+run('await walk(135)');log('flying')
+run('await walk(49,{fwd:1})');snap('gate')
+run('await walk(83,{fwd:1})');log('first pass');snap('second')
+report('native-errors',run('return n.errors.slice(-3)'))

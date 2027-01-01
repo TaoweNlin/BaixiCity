@@ -1,0 +1,36 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "allowJs": true,
+    "checkJs": false,
+    "noEmit": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable", "WebWorker"],
+    "paths": {
+      "@arcforge2/types": ["./packages/types/src/index.d.ts"],
+      "@arcforge2/core": ["./packages/core/src/index.d.ts"],
+      "@arcforge2/wasm": ["./packages/wasm/src/index.d.ts"],
+      "@arcforge2/workers": ["./packages/workers/src/index.d.ts"],
+      "@arcforge2/gpu": ["./packages/gpu/src/index.d.ts"],
+      "@arcforge2/render-graph": ["./packages/render-graph/src/index.d.ts"],
+      "@arcforge2/compiler": ["./packages/compiler/src/index.d.ts"],
+      "@arcforge2/baker": ["./packages/baker/src/index.d.ts"],
+      "@arcforge2/bundler": ["./packages/bundler/src/index.d.ts"],
+      "@arcforge2/cli": ["./packages/cli/src/index.d.ts"]
+    }
+  },
+  "include": [
+    "packages/*/src/**/*",
+    "authoring/*/src/**/*"
+  ],
+  "exclude": [
+    "node_modules",
+    "tmp",
+    "dist"
+  ]
+}

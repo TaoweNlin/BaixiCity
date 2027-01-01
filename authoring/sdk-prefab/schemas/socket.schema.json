@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcforge2.local/schemas/prefab/socket.schema.json",
+  "title": "Prefab Socket",
+  "description": "Typed attachment socket on a prefab for rigid, prop, VFX, lighting, or skeletal bone attachment.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "kind", "localTransform"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_.-]{1,63}$"
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["prop", "light", "vfx", "sign", "furniture", "door", "garment", "weapon", "seat", "camera", "audio", "custom"]
+    },
+    "slotType": {
+      "type": "string",
+      "maxLength": 64
+    },
+    "bone": {
+      "type": "string",
+      "maxLength": 64
+    },
+    "allowedTags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 48
+      }
+    },
+    "localTransform": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["position"],
+      "properties": {
+        "position": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "rotation": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "scale": {
+          "type": "array",
+          "items": { "type": "number", "minimum": 0.001 },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      }
+    },
+    "meta": {
+      "type": "object"
+    }
+  }
+}

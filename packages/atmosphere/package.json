@@ -1,0 +1,30 @@
+{
+  "name": "@arcforge2/atmosphere",
+  "version": "2.1.0",
+  "description": "WebGPU-only compute sky, atmospheric scattering, 3D volumetric clouds, cloud shadows, GGX prefiltered IBL, froxel volumetric air, analytic light-shaft cones, world-space precipitation, and generic WeatherController.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "dependencies": {
+    "@arcforge2/gpu": "*",
+    "@arcforge2/render-graph": "*"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "examples"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "license": "MIT"
+}

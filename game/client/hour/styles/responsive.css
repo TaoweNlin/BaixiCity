@@ -1,0 +1,820 @@
+/* The compass is a review aid. Play controls never share its event scope. */
+.guidestrip,.tourheader,.tourmodes,.recordrow,.confirm>div,.earnings,.original{display:flex;gap:.7rem;align-items:center}
+.guidestrip{gap:.43rem}
+#switcher button span{padding:0 .5rem 0 0;border:0;border-right:1px solid #ffffff58}
+#switcher .nxtstep{background:#112451e8}
+#switcher .cases{padding:.5rem;border-radius:50%;aspect-ratio:1/1}
+#modal,#old{position:absolute;z-index:31;inset:0;display:grid;place-items:center;background:#04102b88;backdrop-filter:blur(.54rem);padding:max(1rem,env(safe-area-inset-top)) max(1rem,env(safe-area-inset-right)) max(1rem,env(safe-area-inset-bottom)) max(1rem,env(safe-area-inset-left))}
+#modal{overflow:auto}
+#old{background:#081229;padding:0}
+#old>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.original{position:absolute;bottom:3.4%;left:50%;transform:translateX(-50%);border-radius:3rem;padding:.39rem .39rem .39rem 1.3rem;white-space:nowrap;border:1px solid #d9f1ff87;background:#0d1b3cef;box-shadow:0 .1rem 1.3rem #0005;font-weight:600}
+.original>.ico{color:var(--blue)}
+.original button{height:2.53rem;min-width:0;font-size:.95rem;padding:0 1.2rem}
+.panelbody{position:relative;width:min(100%,56rem);border:var(--rim);border-radius:1.88rem;padding:2.4rem 2.66rem 1.81rem;overflow:auto;max-height:100%;background:radial-gradient(ellipse at 95% 0,#57c5ff3b,transparent 63%),radial-gradient(ellipse at 0 100%,#7a7bf238,transparent 62%),#0d1b3ff7;box-shadow:0 1.1rem 5.78rem #040c2f85,var(--shine)}
+.tourheader{justify-content:space-between;margin-bottom:1.08rem}
+.tourheader .round{width:2.61rem;height:2.61rem}
+.panelbody p{line-height:1.66;font-size:var(--label);color:#cad9f2}
+.tourgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.61rem;flex:1;margin:1.7rem 0 2rem}
+.tourpick{height:4.12rem;gap:.81rem;justify-content:flex-start;font-size:var(--text);font-weight:580;padding:0 1rem 0 1.1rem;background:#91bcff12;border:1px solid #d6f4ff2b;border-radius:.89rem}
+.tourpick small{font-size:.73rem;letter-spacing:.03em;color:#a2b6d6;margin-left:auto}
+.tourpick .ico,.recordrow .ico{width:1.6rem;height:1.6rem;stroke-width:1.76;color:#98f8ed}
+.tourpick:nth-child(3n+2) .ico{color:#c7c7ff}
+.tourpick:nth-child(3n) .ico{color:#ffda95}
+.tourmodes{justify-content:space-between;border-top:var(--rim);padding-top:1.35rem}
+.tourmodes .outline{font-size:.97rem;min-width:0;flex:auto;height:2.97rem;padding:0 .84rem;gap:.46rem}
+.tourbox .legal,.recordbody p:last-child{font-size:.92rem;margin-top:1.46rem;color:#bccbe5}
+.recordbody{width:min(100%,39rem)}
+.recordbody .earnings{font-size:1.35rem;color:#ffe4a6;margin-bottom:.67rem}
+.recordrow{min-height:3.71rem;gap:.94rem;border-bottom:1px solid #dfedff26}
+.recordrow strong{font-size:var(--text);font-weight:600;flex:1;line-height:1.34}
+.recordrow span,.recordrow b{color:#afeff7;white-space:pre;font-size:var(--label);font-weight:600}
+.showshot{position:relative;width:min(86vw,144vh);overflow:hidden;border:1px solid #e2f5ff66;border-radius:1.6rem;box-shadow:0 1rem 5rem #02112a9c}
+.showshot img{width:100%}.showshot :is(.round,b){position:absolute;top:1.33rem;right:1.33rem;background:#08183dcc}
+.showshot b{top:auto;right:auto;bottom:1.33rem;left:1.33rem;padding:.55rem 1.38rem;border-radius:3rem;font-size:1.12rem}
+.confirm{width:min(100%,33.6rem);padding:2.68rem}
+.confirm h2{font-size:1.55rem;letter-spacing:.04em}
+.confirm .confirmMark{margin-bottom:1rem;color:var(--blue);font-size:1.92rem}
+.confirm p{font-size:1.06rem;margin:1rem 0 2.2rem;line-height:1.76}
+.confirm>div:last-child{gap:1rem;justify-content:space-between}
+.confirm>div:last-child button{flex:1;min-width:0;height:3.3rem;font-size:var(--label);padding:0 .52rem}
+.warningBtn{border-radius:2.1rem;background:#ffb3a9;color:#371a30;font-weight:700}
+.flash{pointer-events:none;position:absolute;inset:0;background:white;animation:snap .21s var(--move) both;z-index:14}.reduce .flash{display:none}
+@keyframes snap{from{opacity:.72}to{opacity:0}}
+@media(prefers-reduced-motion:reduce){.flash{display:none}}
+@media(hover:hover){
+.tourpick:hover{transform:translateY(-.11rem);background:#9fe9ff24;border-color:#a2f5f889}
+.tourpick:hover .ico{transform:scale(1.08)}
+.warningBtn:hover{filter:brightness(1.12)}
+}
+.high :is(.gameplay .orb,.hand,.hudtip kbd,.trailbox,.actPrompt,.airdata,.land,.orderpanel,.wings,.mapinfo,.dialoguebox,.phbody,.weather,.lensnotice,.routecue,.panelbody){background:#091431f7;border-color:#e9f5ffab}
+.high :is(.hint,.ticketstate,.subtrack,.bonus,.prefrow p,.listcopy small,.dim p,.phwho p){opacity:1;color:#f6f8ff}
+.high .widget:before{background:linear-gradient(90deg,#0a173ae6,#122247d9 54%,#08122a1f)}
+.large .goal-name,.large .actPrompt,.large .dialoguebox p,.large .jtmain p{font-size:1.23rem}
+.large .prefrow p,.large .subtrack,.large .bonus,.large .hint,.large .prefrow .choice,.large .orderpanel p,.large .routecue{font-size:1.05rem}
+.large .apptile>span{font-size:1.09em}
+.touch .joystick{position:absolute;bottom:7.4%;left:6.34%;width:clamp(94px,16.3vh,178px);aspect-ratio:1;touch-action:none;isolation:isolate;background:#13204245;border:1px solid #ffffff7d;border-radius:50%;box-shadow:inset 0 0 1rem #d3ffff49,0 0 .47rem #03103252}
+.joystick b,.joystick i{position:absolute;inset:27%;border-radius:inherit;background:radial-gradient(circle at 44% 37%,#fff9,#c6f9ff35);border:2px solid #fff9;box-shadow:var(--soft)}
+.joystick b{inset:9%;background:transparent;border:1px dashed #ffffff6b;box-shadow:none;z-index:-1}
+.touchActions{position:absolute;right:4.46%;bottom:5.4%;display:flex;align-items:flex-end;gap:1.04rem}
+.actBtn{width:max(51px,4.39rem);height:max(51px,4.39rem);position:relative;display:flex;flex-direction:column;border-radius:50%;background:#0c1a419b;backdrop-filter:blur(.35rem);border:1px solid #e4ffffbc;box-shadow:inset 0 0 .82rem #90b6ff38,0 .12rem .7rem #0004;gap:.02rem;font-size:max(11px,.86rem);font-weight:600;line-height:1.1}
+.actBtn .ico{width:1.97em;height:1.97em;stroke-width:1.8}
+.actBtn.big{width:max(60px,5.26rem);height:max(60px,5.26rem);margin-bottom:1.35rem;border-color:#efffffdb;background:linear-gradient(159deg,#223c68bb,#122047af);color:#e6ffff}
+.actBtn.down .ico{transform:rotate(180deg)}
+.touch .handgroup{bottom:calc(8.2% + max(69px,6.52rem));right:4.9%}
+.touch .bybike .handgroup{right:4.6%}
+.touch .bybike .velocity{right:16.5%;bottom:calc(10% + max(68px,6.52rem))}
+.touch .flying .velocity{right:auto;left:5%;bottom:calc(9% + clamp(94px,16.3vh,178px))}
+.touch .land{right:var(--side);top:calc(4.2% + max(52px,4.3rem));bottom:auto}
+.touch .wings{bottom:9%}
+.touch .edgemark{top:34%}
+.touch .orb,.touch .round,.touch .photoSide,.touch .loc,.touch .movePoi,.touch .hand,.touch .quitHome{min-width:44px;min-height:44px}
+.touch .weather,.touch .routecue,.touch .back,.touch .mainbtn,.touch .outline,.touch .choice,.touch .bare,.touch .primaryhome,.touch .prefitem,.touch .song,.touch .records,.touch .actPrompt,.touch .flightkey,.touch .land,.touch .tourpick,.touch .warningBtn,.touch .reset{min-height:44px}
+.touch .hand kbd,.touch .hint kbd{display:none}
+.touch .touchActions .actBtn .ico{color:#baf7ff}
+:root{--safeX:max(2vw,env(safe-area-inset-left),env(safe-area-inset-right));--safeY:max(1.6vh,env(safe-area-inset-top),env(safe-area-inset-bottom))}
+
+@media(min-aspect-ratio:205/100){
+ .home .scene{background:#0e2241}
+ .home .scene:before{content:"";position:absolute;inset:-1.6rem;background:var(--avatar) center center/cover;filter:blur(1.5rem)}
+ .home .scene img{position:relative;width:auto;height:100%;left:5%;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 80%,transparent 100%)}
+ .phone{right:13.4%}
+ .jktphoto img{object-position:50% 47%}
+}
+@media(min-aspect-ratio:274/100){
+ .home .scene img{left:14%}.phone{right:18%}
+ .boardbody{inset:15% auto 10% 50%;margin-left:-44rem;width:88rem}
+}
+@media(max-aspect-ratio:150/100) and (min-aspect-ratio:106/100){
+ .phone{font-size:min(1.32vw,1.84vh);height:min(87.7%,60.6vw);top:50%;margin-top:max(-43.85vh,-30.3vw);right:5.2%}
+ .quitHome{right:2.7%;top:1.1%}
+ .home .scene img{object-position:46% center}
+ .boardbody{left:4%;right:4%;grid-template-columns:31% 65%;gap:4%}
+ .boardbody .ticketactions .dest{display:none}
+ .prefGrid{left:5%;right:5%}
+}
+@media(max-width:1230px),(max-height:720px){
+ :root{font-size:clamp(11.75px,min(1.17vw,1.96vh),13.5px)}
+ .full:not(.home){--pad:1.56rem}
+ .boardbody{left:4%;right:4%;grid-template-columns:30% 66%;gap:4%}
+ .prefGrid{left:6%;right:6%}.playerGrid{left:9%;right:9%}
+ .jobrow{padding-left:.94rem;gap:.91rem}
+ .jktdetail{padding:.56rem var(--pad) .75rem}
+ .jtmain h1{font-size:2.04rem;margin:.24rem 0 .31rem}
+ .ticketactions{padding:1.04rem var(--pad) 1.19rem;gap:.75rem}
+ .ticketactions button{padding:0 1.25rem;min-width:7.9rem}
+ .en .ticketactions .dest{display:none}
+ .tourpick{height:3.66rem}
+}
+@media(max-width:1020px),(max-height:606px){
+ header{left:max(3.36%,var(--safeX));right:max(3.36%,var(--safeX));top:max(var(--safeY),3.5%)}
+ .toptools{gap:1.01rem}
+ .strip>span{font-size:1.64rem}
+ .strip small{font-size:.82rem}
+ .points{font-size:1rem}
+ .phone{font-size:clamp(10.7px,min(1.34vw,2.26vh),13.5px);width:min(26.5em,38vw);top:5%;height:90%;margin-top:0;right:8%;border-radius:2.56em;--radius:2.36em}
+ .phbody{padding:1em 1.39em}
+ .phprofile{min-height:5.54em}.avatar{height:3.91em;width:3.91em}
+ .phdock{padding-top:.79em}.homebar{margin-top:.8em}
+ .widget{min-height:5.96em;height:22%;padding:.65em 1em}
+ .feedCopy strong{font-size:1.34em}.feedCopy small{font-size:.94em}.feedCopy>span{font-size:1em}
+ .apps{padding:.63em 0;gap:.09em}
+ .apptile{gap:.16em}.apptile i{height:3.22em;width:3.22em}
+ .apptile>span{font-size:1.04em}
+ .apptile .apArt{height:2.91em;width:2.91em}
+ .phdock .round,.phdock .primaryhome{min-height:3.39em}
+ .phdock .round{width:3.39em;min-width:3.39em}
+ .quitHome{top:4.4%;right:1.35%}
+ .reviewlinks{bottom:2.26%;left:2%;gap:.55rem}
+ .reviewlinks .bare{font-size:1rem}
+ .boardbody,.prefGrid{left:3.4%;right:3.4%;grid-template-columns:30% 67.4%;gap:2.6%;bottom:max(47px,10%)}
+ .prefGrid{grid-template-columns:23% 74.4%}
+ .boardbody .ticketactions .dest{display:none}
+ .queue{gap:.66rem;padding:.2rem 0}
+ .jtmain h1{font-size:1.78rem}.jtmain p{line-height:1.49}
+ .jktdetail{gap:.78rem}
+ .rewardbase b{font-size:1.7rem}
+ .listcopy b{font-size:1.2rem}
+ .jobrow .listicon{height:2.82rem;width:2.82rem;border-radius:.8rem;flex-shrink:0}
+ .listarrow{width:1.1rem}
+ .jobrow{padding-right:.77rem}
+ .jacket{border-radius:1.33rem}
+ .ticketactions{padding:.88rem var(--pad) 1rem}
+ .ticketactions button,.billActions button,.dialogactions button{font-size:1.06rem;height:3.19rem}
+ .bonus{padding:.66rem .8rem}
+ .queuebottom .hint{display:none}
+ .boardbody .queuetitle{font-size:1.03rem}
+ .prefview{padding:1rem 1.72rem}.prefbar{padding-bottom:.7rem}.prefactions{padding-top:.68rem}
+ .prefrow p{font-size:1rem}
+ .prefrow .choice{padding-left:.71rem;padding-right:.71rem}
+ .dialoguebox{width:77%;left:11.5%;bottom:max(53px,10%);padding:1.2rem 1.55rem}
+ .playerGrid{left:5%;right:5%}
+ .gameplay{--side:max(3.15%,var(--safeX));--topY:max(4.92%,var(--safeY))}
+ .touch .orb{width:44px;height:44px}
+ .hudtools{gap:.72rem}
+ .touch .wings{left:50%;width:max-content;right:auto;transform:translateX(-50%);bottom:calc(44px + var(--safeY))}
+ .touch .flightkey{font-size:1rem}
+ .touch .handgroup{gap:.83rem}
+ .touch .hand{width:4.29rem;height:4.29rem}
+ .touch .hand small{font-size:.9rem}
+ .touch .actPrompt{left:58%;padding:0 1.02rem}
+ .touch .bybike .velocity{right:14%;bottom:calc(10% + max(70px,6.53rem))}
+ .touch .flying .velocity{left:5.38%;bottom:calc(10% + clamp(94px,16.3vh,178px))}
+ .locality{gap:.87rem}
+ .miniMap{width:7.63rem;height:7.63rem}
+ .trail{top:calc(var(--topY) + 9.16rem)}
+ .trailbox{padding:.68rem 1.12rem;min-width:15.88rem;gap:.31rem}
+ .trail-title,.subtrack{font-size:1rem}
+ .mapinfo{top:20%;left:3.41%;width:max(30%,21rem);gap:1.02rem;padding:1.29rem}
+ .mapkm{margin:-.4rem 0}.mapinfo h2{font-size:1.35rem}
+ .mapbuttons{right:3.56%}
+ .mapcaption{left:3.55%}
+ .en .mapcaption{max-width:29%}
+ .lenscontrols{bottom:max(69px,12.9%)}
+ .touch .focal button{width:44px;height:44px}
+ .lensnotice{bottom:32%}
+ .focal{right:3.51%}
+ .panelbody{padding:1.86rem 2.18rem}
+ .tourgrid{margin:1.19rem 0}
+ .tourbox .legal{font-size:1rem}
+ .tourpick{font-size:1.06rem}
+ .touch #switcher{bottom:max(.74rem,env(safe-area-inset-bottom))}
+ #switcher button{font-size:.93rem}
+ .touch #switcher button{min-height:34px}
+}
+@media(max-height:540px) and (min-aspect-ratio:106/100){
+ :root{font-size:12px}
+ .phone{font-size:clamp(10.6px,2.8vh,12.2px);height:94%;top:3%;width:min(35.62vw,26em);right:8.8%}
+ .phbar,.homebar{display:none}
+ .phbody{padding:.61em 1.05em .88em}
+ .phprofile{min-height:4.88em;padding:0 .1em}
+ .phwho h1{font-size:1.45em}
+ .phwho p{margin-top:.11em;font-size:1.01em}
+ .avatar{width:3.42em;height:3.42em}
+ .pointsmini{min-width:44px}
+ .pointsmini small{font-size:.9em}
+ .widget{height:20%;min-height:4.26em}
+ .feedCopy strong{font-size:1.27em;margin:.05em 0 .01em}.feedCopy>span{font-size:.96em}
+ .widget>.ico{height:1.8em;width:1.8em}
+ .apps{margin:0 -.11em;gap:.3em 0;padding:.42em 0 .5em}
+ .apptile>span{font-size:1.09em}
+ .apptile .apArt{width:2.84em;height:2.84em}
+ .phdock{padding-top:.46em;gap:.9em}
+ .phdock .round,.phdock .primaryhome{min-height:44px}
+ .phdock .round{min-width:44px}
+ .hcname{left:3%;top:6%}.hcname .markStar{width:2.9rem;height:2.9rem}.hcname b{font-size:1.34rem}
+ .home .scene img{object-position:45% 33%}
+ .quitHome{top:2%;right:1.39%}
+ .reviewlinks{left:2.1%;bottom:1.1%;gap:.33rem}
+ .reviewlinks .bare{font-size:.95rem}
+ .reviewlinks .bare+.bare:before{left:-.24rem}
+ .full:not(.home){--pad:1.08rem}
+ header{height:44px;top:1.7%}
+ .back{height:3rem}
+ .toptools .points{padding:.44rem .94rem}
+ .strip>.ico{width:1.59rem;height:1.59rem}.strip>span{font-size:1.46rem}
+ .boardbody,.prefGrid,.playerGrid{top:calc(1.8% + 49px);bottom:max(47px,11.5%);left:3%;right:3%;gap:1.7%;grid-template-columns:29% 69.3%}
+ .queue{gap:.47rem;padding:.07rem 0}
+ .queuetitle{display:none}.queuebottom{margin:0;min-height:1px}
+ .queuebottom .records{min-height:31px;font-size:1rem}
+ .joblist{gap:.44rem}
+ .jobrow{gap:.76rem;padding:.09rem .7rem;border-radius:.79rem}
+ .jobrow .listicon{height:2.39rem;width:2.39rem;flex-shrink:0}
+ .jobrow .listcopy small{font-size:.81rem}
+ .jobrow .listicon .ico{width:1.45rem;height:1.45rem}
+ .jobrow .state{font-size:.86rem;margin-top:.05rem}
+ .listcopy b{margin:.05rem 0;line-height:1.29;font-size:1.1rem}
+ .jobrow.locked .listcopy small{display:none}
+ .jktdetail{padding:.32rem var(--pad) .51rem}
+ .jtmain h1{font-size:1.49rem;margin:.12rem 0}
+ .jtmain p,.large .jtmain p{font-size:1.06rem;line-height:1.41}
+ .from{font-size:.94rem}
+ .ticketid,.ticketstate{top:.69rem;font-size:.89rem}
+ .ticketid b{font-size:1.41rem}
+ .ticketstate{right:1rem}
+ .ticketid{left:1rem}
+ .bonus,.large .bonus{font-size:.98rem;line-height:1.38;padding:.39rem .68rem;gap:.62rem}
+ .ticketactions{padding:.51rem var(--pad) .66rem}
+ .ticketactions button{flex:1;padding:0 .51rem}
+ .prefGrid{grid-template-columns:21.7% 76.6%}
+ .prefnav{padding:0;gap:.19rem;overflow:auto}
+ .prefitem{padding:0 .91rem;height:16%;min-height:36px;gap:.69rem;flex-shrink:0}
+ .prefitem b{font-size:1.09rem}
+ .prefbar{display:none}.prefactions{padding-top:.29rem}
+ .prefview{padding:.39rem 1.57rem .49rem}
+ .prefrows{padding-top:0}
+ .prefrow{padding:.52rem 0}.prefrow p{margin-top:.23rem}
+ .prefrow .choice{min-width:3.76rem;padding:0 .62rem}
+ .prefactions .mainbtn{height:3.18rem}
+ .playerGrid{grid-template-columns:43% 55.3%}
+ .discArt{width:36vh}
+ .diskarea h1{font-size:1.46rem;margin-top:.85rem}
+ .diskarea p{font-size:1rem;margin-top:.13rem}
+ .diskarea .playerUI{margin-top:.83rem}
+ .song{gap:1.04rem}
+ .photowall{top:60px;bottom:54px}
+ .mapinfo{top:50%;left:3%;transform:translateY(-50%);gap:.54rem;width:min(32%,24rem);min-width:18.8rem;padding:.86rem;border-radius:1.19rem}
+ .mapinfo.enter{animation:none}
+ .mapkm{margin:0}.mapkm b{font-size:1.38rem}
+ .mapinfo h2{font-size:1.19rem}
+ .mapinfo .mainbtn{height:3.04rem}
+ .mapbuttons{bottom:10%;right:3%;gap:.39rem}
+ .mapcaption{bottom:3%;left:3%;font-size:.95rem}
+ .miniMap{height:5.98rem;width:5.98rem}
+ .locality{top:5%;gap:.92rem}
+ .weather{font-size:1rem}
+ .touch .weather{min-height:36px}
+ .trail{top:calc(5% + 6.89rem);gap:.33rem}
+ .trailbox{padding:.5rem .9rem;min-width:14rem;gap:.16rem}
+ .trail-title,.subtrack,.routecue,.large .routecue,.large .subtrack{font-size:.94rem}
+ .routecue,.touch .routecue{height:2.53rem;min-height:31px;padding:.1rem .83rem}
+ .goal-name,.large .goal-name{font-size:1.05rem}
+ .hudtip{font-size:.9rem;gap:.17rem;bottom:12%}
+ .hudtools{top:4.25%}
+ .handgroup{gap:.8rem}
+ .touch .handgroup{right:3.2%;bottom:calc(5% + 78px);gap:.73rem}
+ .touchActions{right:3.5%;gap:.82rem}
+ .touch .joystick{bottom:7%;left:5%;width:24vh}
+ .touch .bybike .velocity{right:14.6%;bottom:calc(5.3% + 93px)}
+ .touch .actPrompt,.actPrompt{left:auto;right:22%;top:56.6%;font-size:1.05rem}
+ .touch .actPrompt .ico{width:1.12em;height:1.12em}
+ .touch .wings{bottom:calc(44px + var(--safeY));padding:.21rem}
+ .wings{bottom:13%;right:3.1%;padding:.21rem}
+ .flightkey{padding:0 .78rem;gap:.34rem;font-size:.99rem}
+ .velocity{bottom:29%}
+ .touch .flying .velocity{bottom:37%;left:4.2%}
+ .gateAim{right:27%}
+ .touch .land{top:calc(4.5% + 48px);right:3.2%}
+ .airdata,.orderpanel{gap:.29rem}
+ .gateCount b{font-size:2.03rem}
+ .orderpanel{padding:.74rem .91rem}
+ .orderlist{gap:.38rem}.orderpanel p{font-size:1rem}
+ .orderbadge{height:2.28rem;width:2.28rem;font-size:1.2rem}
+ .guideB{font-size:1.09rem}
+ .touch .edgemark{top:32%}
+ .dialoguebox{bottom:47px;left:11%;width:78%;padding:.91rem 1.32rem}
+ .dialoguebox p{font-size:1.1rem;line-height:1.44;margin:.48rem 0 .65rem}
+ .receipt{align-items:start;padding-top:3.7vh}
+ .receiptBody{width:min(43rem,74vw);max-height:calc(96vh - 48px);overflow:auto}
+ .billtop{padding:.51rem 1.36rem;line-height:1.1}
+ .billsheet figure img{height:18vh}
+ .summary,.sums,.billActions,.unlocked{margin:0 1.36rem}
+ .summary{padding:.45rem 0}.summary h1{font-size:1.63rem;margin:.08rem 0}
+ .sums{padding:.42rem 0;gap:1.31rem}
+ .sums strong{font-size:1.7rem}
+ .unlocked{padding-top:.49rem}
+ .billActions{padding:.52rem 0 .77rem}
+ .subjects{gap:.62rem;left:3.4%;top:52.5%}
+ .target img{width:5.86rem;height:3.57rem}
+ .target span{font-size:.9rem}
+ .lensnotice{bottom:35%}
+ .lenscontrols{bottom:max(49px,12%);gap:2rem}
+ .lenscontrols>div{display:none}
+ .shutter{height:4.89rem;width:4.89rem}
+ .focframe{inset:19% 26% 34%}
+ .focal{right:3.99%;top:52%}
+ .panelbody{padding:1.05rem 1.67rem}
+ .recordbody{padding:1.21rem 1.68rem}
+ .recordrow{min-height:2.8rem}
+ .confirm{padding:1.91rem 2.6rem}
+ .tourheader{margin-bottom:.57rem}
+ .tourgrid{gap:.39rem;grid-template-columns:repeat(4,minmax(0,1fr));margin:.78rem 0}
+ .tourpick{height:3.35rem;gap:.61rem;padding:0 .8rem;font-size:1rem}
+ .tourpick small{display:none}
+ .tourmodes{padding-top:.57rem}
+ .tourbox .legal{margin-top:.57rem;font-size:.89rem}
+ .tourbox p{font-size:.97rem}
+ #switcher{bottom:1.8%}
+ #toast{bottom:auto;top:16.2%;font-size:1.04rem}
+}
+
+@media(max-width:710px) and (min-aspect-ratio:106/100){
+ .phone{right:7%;width:39vw;top:2.7%;height:94.6%}
+ .quitHome{right:.29%;top:.8%}
+ .reviewlinks .bare{padding:0 .35rem;font-size:.9rem}
+ .reviewlinks .bare+.bare:before,.reviewlinks .bare kbd,.hcname em{display:none}
+ .hcname{left:2.1%;top:3.7%}
+ .hcname b{font-size:1.14rem}.hcname .markStar{height:2.31rem;width:2.31rem}
+ .from,.ticketid,.ticketstate,.listarrow,.strip small,.queuetitle{display:none}
+ .jktdetail{padding:.42rem .82rem .41rem;gap:.45rem}
+ .listcopy b{letter-spacing:0;font-size:1rem}
+ .listcopy small{font-size:.82rem}
+ .jobrow .listicon{display:none}
+ .jobrow{padding-left:1rem}
+ .jtmain h1{font-size:1.31rem}
+ .jtmain p,.large .jtmain p{font-size:1rem}
+ .bonus,.large .bonus{line-height:1.32}
+ .ticketactions{gap:.41rem}
+ .ticketactions button{font-size:.98rem}
+ .prefitem{gap:.56rem;padding:0 .56rem}
+ .en .prefitem>.ico:last-child{display:none}.en .prefitem b{font-size:1rem}
+ .prefrow .choice{min-width:3rem;padding:0 .5rem;font-size:.91rem}
+ .prefrow b{font-size:1.02rem}
+ .prefrow>div{gap:.3rem}
+ .song{padding:.5rem .46rem}
+ .en .song i{display:none}
+ .en .mapinfo{width:34%;min-width:18rem}
+ .mapinfo{min-width:15rem;padding:.68rem;gap:.37rem}
+ .mapinfo h2{font-size:1.04rem}
+ .mapkm{display:none}
+ .maphead small{display:none}
+ .mapcaption{display:none}
+ .mapinfo .choice{min-width:0;padding:.21rem .54rem}
+ .en .mapinfo .maphead{display:none}
+ .touch .actPrompt{top:51%;right:24%}
+ .touch .handgroup{bottom:calc(5% + 72px)}
+ .touch .wings{left:44%}
+ .touch .flightkey{padding:0 .46rem;font-size:.95rem}
+ .touch .flightkey .ico{display:none}
+ .touch .bybike .velocity{right:17%;bottom:calc(7% + 86px)}
+ .touch .edgemark{top:29%}
+ .tourpick{padding:0 .51rem;gap:.54rem;font-size:.91rem}
+ .tourpick .ico{width:1.28rem;height:1.28rem}
+ .tourmodes .outline{font-size:.91rem;padding:0 .46rem}
+}
+@media(max-height:360px) and (min-aspect-ratio:106/100){
+ .phone{top:1.6%;height:96.8%}
+ .phbody{padding:.26em .83em .54em}
+ .phprofile{min-height:4.57em}
+ .widget{height:4.78em;min-height:0}
+ .feedCopy>span{display:none}
+ .apptile i{width:2.76em;height:2.76em}
+ .apptile .apArt{width:2.56em;height:2.56em}
+ .miniMap{width:5.15rem;height:5.15rem}
+ .address{margin-top:0}
+ .trail{top:calc(5% + 6.04rem)}
+ .trailbox{padding:.32rem .68rem}.trail-title{font-size:.91rem}
+ .routecue,.touch .routecue{min-height:27px;height:2.22rem}
+ .touch .joystick{bottom:4.7%}
+ .touch .flying .velocity{bottom:30.4%}
+ .velocity b{font-size:2.42rem}
+ .touch .bybike .velocity{right:16.2%;bottom:calc(5% + 86px)}
+ .hudtip{display:none}
+ .gateAim.side{left:23%}
+ .receipt{padding-top:.76rem}
+ .billsheet figure img{height:14vh}
+ .summary{padding:.35rem 0}
+ .summary .kicker{display:none}
+ .summary h1{font-size:1.32rem}
+ .sums{padding:.22rem 0}
+ .billActions{padding:.45rem 0 .6rem}.billtop{padding:.34rem 1.36rem}
+ .from,.ticketid,.ticketstate{display:none}
+ .boardbody .queuetitle,.jobrow .listcopy small,.jobrow .state{display:none}
+ .jktdetail{padding:.25rem .71rem .36rem}
+ .jtmain p{line-height:1.36}
+ .bonus{padding:.34rem .65rem}
+ .ticketactions{padding:.43rem .7rem .45rem}
+ .ticketactions button{min-width:0}
+ .tourbox .legal{display:none}
+ .tourpick{min-height:39px!important}
+ .tourmodes{gap:.5rem;padding-top:.48rem}
+ .tourgrid{margin:.48rem 0}
+ .lensnotice{bottom:38%}
+ .subjects{top:51%;gap:.39rem}
+ .target img{width:5.36rem;height:3.1rem}
+ .dialoguebox{bottom:43px;padding:.59rem 1.3rem}
+ .dialoguebox p{font-size:1.03rem;line-height:1.37}
+}
+@media(max-aspect-ratio:1059/1000){
+ :root{font-size:clamp(13px,2.1vw,17px)}
+ .home .scene{height:65%;isolation:isolate}
+ .home .scene img{object-position:29% 28%}
+ .home .scene:after{content:"";position:absolute;inset:57% 0 -1% 0;background:linear-gradient(transparent,#0b1430)}
+ .home .skyglass{background:linear-gradient(0deg,#07123280,transparent 64%)}
+ .hcname{top:max(3.4%,var(--safeY));left:4.6%;gap:0 .48rem}
+ .hcname .markStar{height:2.21rem;width:2.21rem}
+ .hcname b{font-size:1.06rem;letter-spacing:.13rem}
+ .hcname em{font-size:.52rem;letter-spacing:.18rem}
+ .quitHome{top:max(2.58%,var(--safeY));right:4.1%}
+ .phone{top:auto;right:auto;left:50%;bottom:calc(50px + env(safe-area-inset-bottom));margin-left:max(-46.25vw,-20.6em);font-size:clamp(12px,min(3.29vw,1.573vh),17px);width:min(92.5%,41.2em);height:54.4%;max-height:43.2em;min-height:0;border-radius:2.23em;--radius:2.07em}
+ .phbar,.homebar{display:none}
+ .phbody{padding:.65em 1.19em 1.07em}
+ .phprofile{min-height:5.24em}
+ .phwho h1{font-size:1.46em}
+ .phwho p{margin-top:.18em}
+ .phprofile .avatar{height:3.53em;width:3.53em;margin-left:.2em}
+ .pointsmini{min-width:44px}
+ .widget{min-height:4.94em;height:23%;border-radius:1.01em}
+ .feedCopy strong{margin:.16em 0 0;font-size:1.25em}
+ .feedCopy small,.feedCopy>span{font-size:.93em}
+ .apps{gap:.27em .12em;padding:.51em 0 .58em}
+ .apptile{gap:.2em}
+ .apptile i{width:3.14em;height:3.14em}
+ .apptile .apArt{width:2.98em;height:2.98em}
+ .phdock{padding-top:.69em}
+ .phone .round{width:3.34em;min-width:44px;height:3.34em;min-height:44px}
+ .primaryhome{min-height:44px}
+ .reviewlinks{bottom:env(safe-area-inset-bottom);left:0;width:100%;height:50px;justify-content:center;gap:1vw}
+ .reviewlinks .bare{padding:0 .73em;font-size:1rem}
+ .reviewlinks .bare+.bare:before,.reviewlinks kbd{display:none}
+ .full:not(.home){--pad:1.18rem}
+ header{top:max(2.21%,var(--safeY));height:44px;left:4.72%;right:4.72%}
+ .strip{gap:.69rem}
+ .strip small,.toptools .points .ico{display:none}
+ .strip>.ico{height:1.69rem;width:1.69rem}
+ .strip>span{font-size:1.55rem;letter-spacing:.04em}
+ .toptools{gap:.59rem}
+ .points{padding:.55rem .68rem;font-size:.89rem;gap:.31rem}
+ .toptools .back{padding:0 .86rem;font-size:1rem;gap:.32rem}
+ .boardbody,.prefGrid,.playerGrid{inset:calc(max(2.21%,var(--safeY)) + 58px) 4.41% calc(52px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:1.28rem}
+ .queue{display:flex;flex-direction:row;gap:.51rem;flex:none;padding:0}
+ .queuetitle,.queuebottom .hint{display:none}
+ .joblist{display:flex;min-width:0;gap:.49rem}
+ .jobrow{justify-content:center;flex:1;flex-direction:column;min-width:0;height:5.12rem;padding:.59rem .15rem;gap:.37rem;border-radius:1.02rem}
+ .jobrow .listicon{width:2rem;height:2rem;background:none;border:none;box-shadow:none}
+ .listicon .ico{width:1.71rem;height:1.71rem}
+ .jobrow .listarrow,.jobrow .state,.listcopy b,.jobrow.selected:before,.queuebottom{display:none}
+ .listcopy small{font-size:.95rem;letter-spacing:0;font-weight:620}
+ .jacket{flex:1;min-height:0}
+ .jktdetail{align-items:flex-start;gap:.21rem;flex-direction:column;padding:.87rem var(--pad)}
+ .jtmain h1{font-size:1.69rem;margin:.36rem 0 .54rem}
+ .jtmain p,.large .jtmain p{font-size:1.1rem;line-height:1.56}
+ .jktphoto{min-height:6.8rem}
+ .ticketid,.ticketstate{top:.95rem}
+ .ticketstate{font-size:.92rem;right:1rem}
+ .ticketid{left:1rem}
+ .ticketid b{font-size:1.66rem}
+ .jacket .rewardbase{display:flex;align-items:center;gap:1rem;margin-top:.34rem}
+ .rewardbase b{font-size:1.31rem;margin:0}
+ .rewardbase span,.from{font-size:.97rem}
+ .jacket .bonus{font-size:1rem;line-height:1.4;padding:.76rem .92rem;gap:.58rem}
+ .ticketactions{padding:1.1rem var(--pad) 1.36rem;gap:.63rem}
+ .ticketactions button{flex:1;min-width:0;gap:.45rem;padding:0 .71rem;font-size:1.04rem}
+ .ticketactions .dest{display:none}
+ .en .ticketactions button{padding:0 .39rem;gap:.23rem;font-size:1rem}
+ .prefnav{flex-direction:row;gap:.23rem;flex:none;align-items:center;padding:0;margin:0 -1.5%}
+ .prefitem{height:4.53rem;padding:0 .12rem;min-width:0;flex:1;gap:.25rem;flex-direction:column;justify-content:center;border-radius:.73rem}
+ .prefitem .ico{height:1.51rem;width:1.51rem}
+ .prefitem .ico:last-child{display:none}
+ .prefitem b{font-size:1rem}
+ .en .prefitem b{font-size:.84rem;letter-spacing:0}
+ .prefview{flex:1;padding:1.05rem 1.22rem 1.13rem}
+ .prefbar h2{font-size:1.28rem}.prefbar span{font-size:.91rem}
+ .prefrow>div{flex-wrap:wrap;gap:.56rem}
+ .prefrow{padding:1.04rem 0}.prefrow p{font-size:1rem}
+ .prefrow .choice{min-width:3.07rem;font-size:1rem;padding:.55rem .91rem}
+ .prefrow .pick{max-width:100%;width:max-content}
+ .prefrows{padding-right:.68rem;margin-right:-.62rem}
+ .rangeOpt{min-width:54%}
+ .prefactions .mainbtn{padding:0 .93rem;min-width:7rem}
+ .playerGrid{gap:1.73rem}
+ .discArt{width:min(44vw,22vh)}
+ .diskarea h1{font-size:1.58rem;margin:1.03rem 0 .27rem}
+ .diskarea p{font-size:.98rem;margin:0}
+ .playerUI{margin-top:1.02rem}
+ .songs{padding:.84rem}
+ .song{gap:.91rem;padding:0 1rem}
+ .photowall{inset:calc(max(2.21%,var(--safeY)) + 58px) 4.5% 9%;grid-template-columns:repeat(2,1fr);gap:.86rem}
+ .showshot{width:94vw}
+ .showshot .round{top:.62rem;right:.62rem}.showshot b{bottom:.62rem;left:.62rem;font-size:.98rem}
+ .dialoguebox{left:4%;width:92%;bottom:max(8.7%,62px);padding:1.26rem 1.48rem}
+ .dialoguebox p,.large .dialoguebox p{font-size:1.12rem}
+ .dialogactions{justify-content:space-between;gap:.67rem}
+ .dialogactions button,.billActions button{padding:0 .81rem;gap:.49rem;font-size:1rem;flex:1;min-width:0}
+ .receiptBody{width:min(91%,36rem)}
+ .billsheet figure img{height:24vh}
+ .billtop{padding:1.16rem 1.35rem}
+ .summary,.sums,.unlocked,.billActions{margin:0 1.22rem}
+ .summary h1{font-size:1.97rem}
+ .finishStar{display:none}
+ .sums{gap:1.22rem}
+ .sums strong{font-size:1.69rem}
+ .billActions{gap:.6rem}
+ .gameplay{--side:max(4.38%,var(--safeX));--topY:max(3.2%,var(--safeY))}
+ .miniMap{height:6.03rem;width:6.03rem}
+ .locality{gap:.82rem}
+ .address>b{font-size:1.19rem}
+ .weather,.touch .weather{min-height:37px;font-size:.95rem}
+ .hudtools{gap:.55rem}
+ .hudtools .orb{width:44px;height:44px}
+ .trail{top:calc(var(--topY) + 7.59rem)}
+ .trailbox{padding:.78rem 1.11rem;gap:.32rem;min-width:14.8rem}
+ .trail-title,.routecue,.subtrack,.large .routecue,.large .subtrack{font-size:.97rem}
+ .touch .routecue{min-height:36px}
+ .touch .actPrompt,.actPrompt{right:5%;top:64%;left:auto;font-size:1.02rem}
+ .touch .handgroup{bottom:calc(11% + 85px);gap:.94rem}
+ .touch .hand{height:4rem;width:4rem}
+ .touch .bybike .velocity{bottom:calc(11% + 96px);right:27%}
+ .touchActions,.touch .joystick{bottom:10.31%}
+ .touch .joystick{width:min(25vw,128px)}
+ .touchActions{gap:.91rem}
+ .touch .wings,.wings{bottom:calc(12.6% + max(70px,7rem));padding:.27rem;left:50%;right:auto;transform:translateX(-50%);width:max-content}
+ .touch .flying .velocity,.flying .velocity{left:6%;bottom:calc(12.7% + 12.4rem);right:auto}
+ .flightkey,.touch .flightkey{padding:0 .81rem;font-size:1rem;gap:.44rem}
+ .touch .edgemark{top:43%;width:44px;height:44px}
+ .orderpanel{gap:.64rem;padding:.83rem 1.05rem}
+ .orderhead{font-size:1.01rem}
+ .orderlist{gap:.42rem}
+ .orderbadge{height:2.55rem;width:2.55rem;font-size:1.23rem}
+ .orderpanel p{font-size:.93rem}
+ .guideB{left:73%}
+ .gateAim{right:10%;top:41%}
+ .gateAim.side{left:8%}
+ .focframe{inset:26.7% 8% 31%}
+ .subjects{top:calc(4% + 58px);left:50%;transform:translateX(-50%);flex-direction:row;gap:1rem}
+ .target img{width:6.41rem;height:3.72rem}
+ .target span{font-size:.92rem}
+ .subjects .target{gap:.29rem}
+ .focal{right:auto;left:50%;top:auto;bottom:23.4%;flex-direction:row;transform:translateX(-50%)}
+ .lensnotice{bottom:32.4%;gap:.47rem;max-width:97%;font-size:1rem}
+ .lenscontrols{bottom:12.33%}
+ .shutter{height:5.14rem;width:5.14rem}
+ .lenscontrols>div{font-size:1rem}
+ .mapinfo,.en .mapinfo{position:absolute;bottom:max(51px,calc(5vh + env(safe-area-inset-bottom)));left:4.1%;right:4.1%;top:auto;width:auto;min-width:0;padding:1.12rem 1.41rem;gap:.71rem;border-radius:1.43rem}
+ .mapinfo h2{font-size:1.35rem}
+ .mapkm{margin:-.14rem 0}
+ .mapkm b{font-size:1.4rem}
+ .mapinfo nav{gap:.49rem}
+ .mapbuttons{right:4.2%;bottom:auto;top:calc(var(--safeY) + 59px);gap:.56rem}
+ .mapcaption{display:none}
+ .rulerm{margin-top:.26rem}
+ .tourgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.51rem;margin:1rem 0 1.2rem}
+ .tourpick{gap:.53rem;height:3.58rem;font-size:1rem;padding:0 .84rem}
+ .tourpick small{display:none}
+ .en .tourpick{font-size:.92rem;gap:.44rem}
+ .tourmodes{display:grid;grid-template-columns:1fr 1fr;padding-top:1rem}
+ .tourheader{margin-bottom:.78rem}
+ .panelbody{padding:1.42rem 1.23rem}
+ .panelbody p{font-size:1rem}
+ .tourbox .legal{margin-top:1rem;font-size:.91rem}
+ .recordrow strong,.recordrow span,.recordrow b{font-size:1rem}
+ .original{gap:.6rem;font-size:.96rem;bottom:5%}
+ .confirm{padding:1.48rem}
+ .confirm h2{font-size:1.42rem}
+ #switcher{bottom:max(.77rem,env(safe-area-inset-bottom))}
+ #toast{bottom:auto;top:24%;font-size:1rem;min-width:15rem}
+ .hudtip{left:5%;bottom:13.5%}
+}
+
+/* Portrait retains the in-world phone and the gloved hand. */
+@media(max-aspect-ratio:1059/1000){
+ .home .scene{height:50%;background:#0b1430}
+ .home .scene img{object-position:28% 34%}
+ .home .scene:after{inset:73% 0 -1%}
+ .home .hcname{filter:drop-shadow(0 .14rem .47rem #05214c)}
+ .guideB{left:auto;right:7%;width:max-content;white-space:nowrap}
+ .en .board .points{display:none}
+ .mapview{background:linear-gradient(#122e4d,#15365b 41%,#0b1e42)}
+ .mapview:before{content:"";position:absolute;inset:0 0 27%;background:linear-gradient(transparent 83%,#152f56),repeating-linear-gradient(90deg,#b4ecff0d 1px,transparent 1px 47px),repeating-linear-gradient(0deg,#b4ecff0d 1px,transparent 1px 47px)}
+ .mapbuttons{top:auto;bottom:calc(4.1% + 24rem);flex-direction:row-reverse;align-items:center}
+ .loc:first-of-type,.rulerm{margin:0}
+ .rulerm{margin-right:1em}
+ .mapinfo .maphead{display:none}
+ .poimark.selected{width:2.87rem;height:2.87rem}
+ .mapview #sheet{box-shadow:0 0 4rem #8ad0ff1c}
+ .mapview #sheet img{mask-image:linear-gradient(180deg,transparent,black 8%,black 85%,transparent)}
+ .mapview .islename{display:none}
+ .mapview .watername{font-size:.89rem}
+ .poimark.selected span{font-size:.92rem;letter-spacing:0;padding:.42rem .69rem}
+ .touch .depot .guideB:after{top:28%;left:103%;transform:rotate(-90deg)}
+ .flying .velocity{filter:drop-shadow(0 1px 3px #142347)}
+}
+@media(max-aspect-ratio:1059/1000) and (max-height:755px){
+ .phprofile{min-height:4.39em}
+ .phprofile .avatar{width:3.03em;height:3.03em}
+ .phone{height:54.2%;font-size:11.95px;max-width:none}
+ .phbody{padding:.47em .96em .71em}
+ .home .scene{height:47%}
+ .widget{height:19%;min-height:4.51em}
+ .feedCopy strong{margin:0}.feedCopy>span{display:none}
+ .apps{gap:.1em;padding:.34em 0}
+ .apptile i{width:2.87em;height:2.87em}
+ .apptile .apArt{width:2.62em;height:2.62em}
+ .phdock{padding-top:.34em}
+ .boardbody,.prefGrid,.playerGrid{gap:.83rem;top:calc(max(1.83%,var(--safeY)) + 50px)}
+ .boardbody .jobrow{height:4.29rem;gap:.17rem}
+ .jktphoto{min-height:5.74rem}
+ .jacket{overflow:auto;--pad:1rem}
+ .jtmain h1{font-size:1.54rem;margin:.17rem 0 .39rem}
+ .jtmain p,.large .jtmain p{font-size:1rem;line-height:1.44}
+ .jktdetail{padding:.61rem var(--pad)}
+ .ticketactions{padding:.76rem var(--pad) .92rem}
+ .jacket .bonus{padding:.47rem .64rem;font-size:.97rem}
+ .lenscontrols{bottom:12.8%}
+ .subjects{top:calc(3.6% + 44px)}
+ .focframe{inset:27.4% 6% 33.3%}
+ .lensnotice{bottom:34.5%;font-size:.95rem}
+ .touch .actPrompt,.actPrompt{top:57%}
+ .touch .wings{bottom:calc(10.5% + 84px)}
+ .touch .flying .velocity{bottom:calc(10.5% + 160px)}
+ .touch .flying .velocity b{font-size:2.31rem}
+ .touch .wings .flightkey{font-size:1rem;gap:.33rem}
+ .mapinfo,.en .mapinfo{gap:.45rem}
+ .mapbuttons{bottom:calc(3% + 21.7rem)}
+ .mapkm b{font-size:1.19rem}
+ .reviewlinks .bare{font-size:.97rem;padding:0 .48rem}
+ .tourpick{min-height:44px;height:3.42rem}
+ .mapinfo{padding:.77rem 1.28rem}
+ .hudtools{gap:.24rem}
+ .address>b{font-size:1.07rem}
+ .touch .actBtn{width:51px;height:51px}
+ .touch .actBtn.big{width:57px;height:57px}
+}
+@media(max-aspect-ratio:1059/1000) and (max-width:379px){
+ .orderpanel{padding:.74rem .88rem}
+ .orderhead{font-size:.92rem}
+ .orderlist{gap:.3rem}
+ .orderbadge{height:2.24rem;width:2.24rem}
+ .touch .flightkey{padding:0 .63rem}
+ .velocity b{font-size:2.28rem}
+ .prefview{padding:.88rem}
+ .strip>span{font-size:1.39rem}
+ .toptools .points{display:none}
+ .en .tourpick{padding:0 .46rem;gap:.36rem;font-size:.91rem}
+ .tourmodes .outline{font-size:.9rem;padding:0 .48rem}
+ .en .ticketactions button{font-size:.94rem;letter-spacing:0}
+ .guideB{right:5%}
+ .touch .hudtools{gap:.3rem}
+ .miniMap{width:5.41rem;height:5.41rem}
+}
+@media(min-aspect-ratio:74/100) and (max-aspect-ratio:1059/1000){
+ .home .scene img{object-fit:contain}
+ .phone{height:54.5%;width:87%;margin-left:-43.5%;max-height:none;left:50%;font-size:clamp(12px,1.7vh,18px)}
+ .phprofile{min-height:4.28em}
+ .widget{height:21%;min-height:4.5em;padding:0 1.12em}
+ .phbody{padding:.51em 1.11em .76em}
+ .apps{padding:.41em 0}
+ .phdock{padding-top:.43em}
+ .home .scene{background:linear-gradient(180deg,#1b3258,#0b1430)}
+ .home .scene img{mask-image:linear-gradient(90deg,transparent,#000 9%,#000 90%,transparent)}
+ .apptile i{width:2.76em;height:2.76em}
+ .jktphoto{min-height:5.9rem}
+ .jacket{overflow:auto}
+}
+
+.startLine:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0a1933f1,#101e40de 17%,#121c3fcc 32%,#1122442e 68%,transparent),linear-gradient(0deg,#050f3677,transparent 33%)}
+.startBrief{position:absolute;left:8.3%;top:0;bottom:0;display:flex;align-items:flex-start;justify-content:center;flex-direction:column;width:min(43%,37rem);gap:1.63rem;text-shadow:0 .1rem .34rem #0f1c3a66}
+.briefTop,.briefStats,.briefStats span,.briefActions,.briefNote{display:flex;align-items:center;gap:.71rem}
+.briefTop{color:#affbed;font-size:1.48rem}
+.startBrief h1{font-size:3.49rem;line-height:1.21;font-weight:680;letter-spacing:.042em}
+.startBrief p{font-size:1.23rem;line-height:1.7}
+.briefStats{padding:1.21rem 0;border-block:1px solid #bfd8ff55;width:100%;gap:2rem}
+.briefStats span{white-space:nowrap;font-size:var(--text);color:#c6f8ff}.briefStats b{font-weight:600}
+.startBrief .briefNote{font-size:var(--text);align-items:flex-start;color:#e2ebff}.briefNote .ico{margin-top:.19rem;color:#a4eaff}
+.briefActions{gap:1rem}
+.startBrief .mainbtn{text-shadow:none}
+@media(max-width:1100px),(max-height:540px){
+ .startBrief{left:5.9%;width:51%;gap:.71rem}
+ .startBrief h1{font-size:2.49rem}
+ .startBrief p{font-size:1.14rem;line-height:1.5}
+ .briefStats{padding:.78rem 0;gap:1.11rem}
+ .briefActions button{min-width:0;padding:0 1.21rem}
+ .startBrief .briefNote{font-size:1rem}
+}
+@media(max-height:540px){.startBrief{bottom:8%}.briefTop{font-size:1.16rem}.startBrief h1{font-size:2.07rem}.startBrief p{font-size:1.01rem}.briefStats{gap:.71rem}.briefStats span{font-size:1rem;gap:.43rem}}
+@media(max-aspect-ratio:1059/1000){
+ .startLine:before{background:linear-gradient(0deg,#081332fa,#122448fa 22%,#091c3ae8 45%,#213b5622 68%,transparent)}
+ .startLine .scene{height:60%}
+ .startBrief{left:8%;bottom:10%;top:auto;width:84%;gap:1.22rem}
+ .startBrief h1{font-size:2.55rem}
+ .startBrief p{font-size:1.15rem}
+ .startBrief .briefNote{font-size:1.05rem}
+ .briefStats{justify-content:space-between;gap:.43rem}
+ .briefStats span{font-size:1rem;gap:.31rem}
+ .briefActions{width:100%;gap:.71rem}
+ .briefActions button{flex:1;min-width:0;font-size:1.04rem;padding:0 .58rem}
+}
+@media(min-aspect-ratio:106/100) and (min-width:1021px) and (min-height:607px){
+ .touch .wings{left:50%;width:max-content;right:auto;transform:translateX(-50%);bottom:calc(44px + var(--safeY))}
+}
+@media(max-height:355px) and (max-width:655px){
+ .touch .edgemark{top:28.5%;width:28px;height:28px}
+ .touch .touchActions{right:2%;bottom:8.6%;gap:.46rem}
+ .touch .flying .touchActions{bottom:13%;right:2.6%}
+ .touch .flying .wings{left:43%}
+ .touch .flying .actBtn{width:44px;height:44px}
+ .touch .handgroup{right:2.9%;bottom:calc(8.6% + 73px)}
+ .touch .hand{width:44px;height:44px}
+ .touch .bybike .velocity{bottom:calc(8% + 82px)}
+ .touch .actPrompt{top:48%;right:24.6%}
+ .briefStats{padding:.4rem 0}
+ .startBrief{width:55%;gap:.38rem}
+ .startBrief .briefNote{font-size:1rem}
+ .startBrief p{font-size:1rem}
+}
+
+/* Two finishes for the same phone. The time button is a direct lighting preview. */
+.turnin .home .phone{animation:phoneIn .27s var(--move) both;transform-origin:42% 77%}
+@keyframes phoneIn{from{opacity:.5;translate:0 .76em;scale:.98}to{opacity:1;translate:0;scale:1}}
+.turnin .apptile i{animation:appIn .22s var(--move) both;animation-delay:calc(12ms * var(--seq))}
+@keyframes appIn{from{opacity:.38;scale:.86}to{opacity:1;scale:1}}
+.apptile:focus-visible i{box-shadow:0 0 0 .11em #9ff8ff99}
+.home .widget:focus-visible,.jobrow:focus-visible,.apptile:focus-visible{border-radius:1em}
+.noon{--avatar:var(--sunny)}
+.noon .skyglass{background:linear-gradient(0deg,#152a507d,transparent 14%),linear-gradient(107deg,transparent 53%,#2766b311)}
+.noon .phone{color:#0d274a;background:linear-gradient(132deg,#fff,#d8e5ffa4 28%,#fff 39%,#7da9ceaf 71%,#dbf5fe);box-shadow:0 1.65em 3.93em #00154537,0 .01em .42em #0225454d,0 0 0 .045em #7594c399}
+.noon .phbody{background:radial-gradient(ellipse at 85% 89%,#a9e1fd94,transparent 66%),radial-gradient(ellipse at 10% 62%,#ffffffb9,transparent 58%),linear-gradient(126deg,#e1f5ffda,#ebf0ffc7 56%,#d2e8ffbc);border-color:#4e80b459;box-shadow:inset 0 1px 0 white}
+.noon .phbody:before{border-color:#f7ffff5e;box-shadow:inset 0 0 7em #79a4fb22,0 -1em 3em #c6f2ff8c}
+.noon .phbar,.noon .phwho p,.noon .pointsmini small{color:#244066}
+.noon .phwho .stars{color:#028a97}
+.noon .pointsmini .stars{color:#e88a20}
+.noon .widget{color:#fcffff}
+.noon .apptile{color:#0e3056;text-shadow:0 .1em .29em white}
+.noon .apptile>span{font-weight:630}
+.noon .apptile i:before{box-shadow:inset 0 .1em .13em #fff,inset 0 -.11em .32em #3b72ae18,0 .14em .51em #326da614;background:#ffffff54}
+.noon .phdock{border-color:#19287526}
+.noon .phdock .round{background:#ffffff67;border-color:#eeffff9c;color:#183b68}
+.noon .primaryhome{color:white;background:linear-gradient(118deg,#1e3b72,#162e54 88%);box-shadow:inset 0 .1em .13em #f4ffff49,0 .4em 1em #082d5b2a}
+.noon .primaryhome .ico{color:#90fff2}
+.noon .homebar{background:#123667c4}
+.noon .widget:focus-visible,.noon .apptile:focus-visible,.noon .phone button:focus-visible{outline-color:#005ab1}
+.high .noon .phbody{background:#edf9ff}
+@media(hover:hover){.noon .apptile:hover,.noon .pointsmini:hover{color:#026786}.noon .apptile:hover i{background:#79ddfa63;box-shadow:0 0 0 .095em #1481a876}}
+.gateAim{background:#102443bf;border:1px solid #e3faff97;box-shadow:0 .1rem .39rem #030f2a38;border-radius:2.7rem;padding:.38rem .86rem;font-size:1.05rem;text-shadow:none;white-space:nowrap;filter:none;gap:.42rem}
+.gateAim .ico{color:#a4fff7;width:1.17rem;height:1.17rem}
+.gateAim.aim-jet,.gateAim.aim-launch{right:auto;left:60%;top:53.4%}
+.gateAim.aim-through,.gateAim.aim-flight{right:auto;left:65%;top:47%}
+.gateAim.aim-sail{top:42%;left:71%;right:auto}
+.gateAim.aim-swing{right:7%;left:auto;top:41%}
+@media(max-aspect-ratio:1059/1000){.gateAim:is(.aim-jet,.aim-launch,.aim-flight,.aim-through,.aim-sail,.aim-swing){left:auto;right:6%;top:41%}}
+@media(max-width:756px) and (orientation:landscape){.gateAim.aim-jet,.gateAim.aim-launch{top:43%}.gateAim.aim-swing{top:46%}}
+
+/* Keep the visual accents separate from the full touch hit areas. */
+.edgemark i{right:-.16rem;width:.28rem;height:.63rem}
+.touch .phdock .primaryhome,.touch .trailbox{min-height:44px}
+.touch .edgemark,.touch .focal button{width:44px;height:44px}
+.touch .prefrow .choice,.touch .flightkey{min-width:44px}
+.touch .tourpick{min-height:44px!important}
+.touch .routecue{min-height:44px;height:44px}
+.touch .outline,.touch .mainbtn,.touch .pointsmini,.touch .blocked{min-height:44px;min-width:44px}
+.touch .phone .pointsmini{min-width:44px}
+.touch .focal button{font-size:max(.92rem,12px)}
+.touch .guideB{white-space:nowrap}
+@media(max-height:430px) and (orientation:landscape){
+ .touch .edgemark{right:11.5%;top:26.1%}
+ .touch .bybike .edgemark{right:4.9%;top:27.2%}
+ .touch .routecue{background:radial-gradient(ellipse closest-side,#102443c7,#102443ad);font-size:1rem}
+}
+@media(max-height:370px) and (orientation:landscape){
+ .touch .trailbox{padding:.27rem .83rem}
+ .touch .emptyset .apArt{width:4rem;height:4rem}
+ .touch .joblist{gap:.18rem}
+ .touch .queue{padding:0;gap:.09rem}
+ .touch .jobrow{min-height:44px}
+ .touch .boardbody{bottom:44px}
+ .touch .prefrow .choice{padding-left:.39rem;padding-right:.39rem}
+ .touch .trail{gap:0}
+ .touch .routecue{background:#0d1d3cbd;padding-bottom:0}
+ .touch .joystick{width:23.5vh;bottom:3.4%}
+ .touch .wings{gap:.19rem;padding:.19rem}
+ .touch .flightkey{min-width:44px}
+ .touch .tourbox{padding:.71rem 1.16rem}
+ .touch .tourbox p{font-size:.91rem}
+ .touch .tourheader{margin-bottom:.36rem}
+ .touch .edgemark{top:23%;right:14%}
+ .touch .bybike .edgemark{top:23.4%;right:5.41%}
+}
+@media(max-height:334px) and (orientation:landscape){
+ .touch .boardbody{top:50px;bottom:43px}
+ .touch .queuebottom .records{min-height:25px}
+ .touch .tourgrid{gap:.25rem}
+ .touch .trailbox{gap:.08rem}.touch .subtrack{font-size:.92rem}
+ .touch .bybike .edgemark{top:25%}
+}
+@media(max-aspect-ratio:1059/1000) and (min-height:560px){
+ .touch .prefitem{min-width:44px}
+ .touch .weather{min-height:44px}
+ .touch .flying .touchActions{bottom:10.1%}
+ .touch .receiptBody{max-height:calc(100% - 102px);overflow:auto}
+}
+.noon .skyglass{background:linear-gradient(0deg,#1226499e,transparent 14%),linear-gradient(107deg,transparent 53%,#2766b311)}

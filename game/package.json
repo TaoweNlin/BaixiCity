@@ -1,0 +1,9 @@
+{
+  "name": "baixi-city",
+  "private": true,
+  "version": "19.4.0",
+  "type": "module",
+  "scripts": {
+    "build": "node ../tools/build.mjs"
+  }
+}

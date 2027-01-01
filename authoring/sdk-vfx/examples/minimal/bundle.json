@@ -1,0 +1,45 @@
+{
+  "version": "2.0.0",
+  "id": "vfx-minimal",
+  "seed": 42,
+  "emitters": [
+    {
+      "id": "sparks-basic",
+      "kind": 0,
+      "burst": 16,
+      "rate": 8,
+      "life": [0.2, 0.45],
+      "size": [0.05, 0.1],
+      "speed": [2.0, 5.0],
+      "color": [2.1, 1.05, 0.24],
+      "alpha": 1.0,
+      "gravity": 9.81,
+      "drag": 1.9
+    }
+  ],
+  "trails": [
+    {
+      "id": "slash-arc",
+      "fromDeg": -60,
+      "toDeg": 60,
+      "radius": 1.35,
+      "width": 0.24,
+      "duration": 0.22,
+      "tailLag": 0.08,
+      "release": 0.12
+    }
+  ],
+  "forceFields": [],
+  "timelines": [
+    {
+      "id": "tl-sparks",
+      "kind": "emitter",
+      "targetId": "sparks-basic",
+      "clips": [
+        { "id": "c-hit", "start": 0.0, "end": 0.4 }
+      ]
+    }
+  ],
+  "locks": [],
+  "overrides": {}
+}

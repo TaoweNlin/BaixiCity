@@ -1,0 +1,10 @@
+{
+  "capsules": [
+    { "id": "actor-left-leg", "ownerId": "hero", "a": [-0.15, 0.1, 0], "b": [-0.15, 0.9, 0], "radius": 0.08 },
+    { "id": "actor-right-leg", "ownerId": "hero", "a": [0.15, 0.1, 0], "b": [0.15, 0.9, 0], "radius": 0.08 },
+    { "id": "companion-torso", "ownerId": "npc", "a": [1.8, 0.9, 0], "b": [1.8, 1.6, 0], "radius": 0.22 }
+  ],
+  "boxes": [
+    { "id": "crate-east", "x": 3.5, "y": 0, "z": 0, "w": 1.0, "h": 1.0, "d": 1.0 }
+  ]
+}

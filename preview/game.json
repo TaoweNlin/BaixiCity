@@ -1,0 +1,10 @@
+{
+  "id": "arcforge.urban.library",
+  "title": "城市资产库 · 三维预览",
+  "engine": "2.0.0",
+  "entry": "main.js",
+  "scene": "scene.json",
+  "css": "style.css",
+  "strictWebGPU": true,
+  "output": "ArcForge2_城市资产库_预览.html"
+}

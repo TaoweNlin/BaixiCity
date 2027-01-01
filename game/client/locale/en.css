@@ -1,0 +1,120 @@
+/* Keep the original type and sign artwork in the world. Give longer Latin
+   labels enough space without resizing any of the game render targets. */
+#settings .optBody>.optRow:first-child{margin-top:10px}
+#settings [data-do^="pref.language."]{letter-spacing:.02em}
+#settings button:focus-visible{outline:2px solid #ffdf9f;outline-offset:1px}
+html:lang(en) body{font-family:"Segoe UI",Arial,sans-serif}
+html:lang(en) #settings aside{width:min(478px,100%)}
+html:lang(en) #settings h2{letter-spacing:.005em}
+html:lang(en) #settings h3{letter-spacing:.1em;text-transform:uppercase}
+html:lang(en) #settings .optRail{max-width:288px;flex-basis:67%}
+html:lang(en) #settings .optRail button{white-space:nowrap;padding:0 4px}
+html:lang(en) #settings .optRail button[data-do="pref.reach.13980"]{flex-grow:1.4}
+html:lang(en) #boarding .b-name h1{font:1000 min(7.12vw,13.4vh)/1.12 "Arial Black",Arial,sans-serif;letter-spacing:-.033em;-webkit-text-stroke:.012em var(--bay);text-transform:uppercase;margin:.06em 0 .08em}
+html:lang(en) #boarding .b-name b{display:none}
+html:lang(en) #boarding .b-name strong{display:inline-block;margin:.18em 0 0 .08em;vertical-align:top;letter-spacing:.15em;font:900 min(1.54vw,3.13vh)/1.16 Arial,sans-serif;padding:.28em .64em;background:var(--bay);color:var(--paper)}
+html:lang(en) #boarding .b-head span{text-transform:uppercase}
+html:lang(en) #boarding header b{letter-spacing:.01em}
+html:lang(en) #boarding header small,html:lang(en) #boarding footer{letter-spacing:.037em}
+html:lang(en) #district b{letter-spacing:0;line-height:1.12}
+html:lang(en) #district small{letter-spacing:.095em}
+html:lang(en) #context{max-width:38vw;text-align:left}
+html:lang(en) #note{max-width:min(78vw,680px);line-height:1.4;white-space:normal}
+html:lang(en) #window{width:min(1110px,95vw)}
+html:lang(en) #help p{line-height:1.26;padding:3px 0}
+html:lang(en) #help p kbd{white-space:nowrap}
+html:lang(en) #help section{min-width:0}
+html:lang(en) #prefs button{line-height:1.22;text-align:left}
+html:lang(en) #controls{max-width:94vw;flex-wrap:wrap;line-height:1.32}
+html:lang(en) #atlas-kinds{gap:2px}
+html:lang(en) #atlas-kinds button{font-size:11px;padding:6px 4px}
+html:lang(en) #atlas #guide-card .chartTitle strong{white-space:normal;font-size:16px;line-height:1.25}
+html:lang(en) #atlas #points button b{white-space:normal;line-height:1.17;font-size:13px}
+html:lang(en) #atlas #points button small{white-space:nowrap}
+html:lang(en) #atlas #trip-view{letter-spacing:0}
+html:lang(en) #atlas #trip-view b{white-space:nowrap}
+html:lang(en) #atlas .atlasBrand strong{letter-spacing:-.03em}
+html:lang(en) #zx-hint{letter-spacing:0;font-size:11px;white-space:pre-wrap;line-height:1.32}
+@media(min-width:780px){
+ html:lang(en) #atlas #guide-index:not(.mini){width:min(302px,36vw)}
+ html:lang(en) #atlas #guide-card{width:min(378px,45vw)}
+}
+@media(max-width:1000px){
+ html:lang(en) #help p,html:lang(en) #prefs button{font-size:12px;gap:7px}
+ html:lang(en) #help{gap:12px}
+ html:lang(en) #controls kbd:not(:first-child){margin-left:5px}
+}
+@media(max-aspect-ratio:1/1){
+ html:lang(en) #boarding .b-name h1{font-size:14.45vw}
+ html:lang(en) #boarding .b-name strong{font-size:3.04vw}
+ html:lang(en) #boarding header{display:grid;grid-template-columns:1fr auto;gap:4px}
+ html:lang(en) #boarding header small{grid-column:1;grid-row:2;font-size:12px}
+ html:lang(en) #boarding header i{grid-column:2;grid-row:1/3}
+ html:lang(en) #boarding footer{letter-spacing:0;gap:7px;flex-wrap:wrap}
+}
+@media(max-width:660px){
+ html:lang(en) #boarding .b-head i{font-size:9px;letter-spacing:.06em}
+ html:lang(en) #district{max-width:37vw}
+ html:lang(en) #district b{font-size:15px}
+ html:lang(en) #district small{font-size:9px;letter-spacing:.025em}
+ html:lang(en) #settings .optRow{gap:4px;font-size:12px}
+ html:lang(en) #settings .optRail{gap:2px}
+ html:lang(en) #settings .optRail button{font-size:11px;padding:0 2px}
+ html:lang(en) #settings header small{letter-spacing:.05em}
+ html:lang(en) #settings footer button{font-size:13px;padding:0 8px}
+ html:lang(en) #help{grid-template-columns:1fr}
+ html:lang(en) #help p{min-height:30px}
+ html:lang(en) #prefs{grid-column:1}
+ html:lang(en) #atlas .atlasBrand b{display:none}
+ html:lang(en) #atlas-kinds button{padding:6px 3px;font-size:10px}
+ html:lang(en) #atlas #points button{gap:6px}
+ html:lang(en) #atlas #guide-index:not(.mini){min-width:216px}
+}
+@media(max-width:390px){
+ html:lang(en) #settings .optRow{align-items:stretch;flex-direction:column;padding-top:7px}
+ html:lang(en) #settings .optRail{flex:auto;max-width:none}
+ html:lang(en) #settings .optRail button{font-size:12px}
+}
+
+@media(min-width:660px) and (min-height:520px) and (max-height:800px){
+ #settings header{padding-block:13px}
+ #settings footer{padding-block:10px}
+ #settings .optRow{min-height:44px}
+ #settings h3{margin-top:11px}
+ #settings #viewHint{margin:8px 0 4px}
+ #settings .optBody>.optRow:first-child{margin-top:6px}
+}
+
+/* 17.1 adds the seven-district filter. Leave space for the list toggle and
+   keep the map toolbar and settings usable on short laptop screens. */
+html:lang(en) #atlas #guide-index.mini{width:168px}
+html:lang(en) #guide-index.mini #guide-tab{gap:6px;padding:13px 12px}
+html:lang(en) #guide-index.mini #guide-tab strong{font-size:14px;letter-spacing:.02em}
+html:lang(en) #guide-index.mini #guide-tab button{flex-shrink:0}
+@media(max-width:466px){
+ html:lang(en) #atlas .atlasBrand{gap:7px;padding:11px 13px 11px 10px}
+ html:lang(en) #atlas .atlasBrand strong{white-space:nowrap;font-size:15px}
+ html:lang(en) #atlas #guide-inlet{font-size:12px;gap:4px;padding-inline:9px}
+}
+@media(max-width:390px){
+ html:lang(en) #atlas .atlasBrand i,html:lang(en) #guide-inlet svg{display:none}
+ html:lang(en) #atlas .atlasHead{gap:5px}
+ html:lang(en) #atlas .atlasHead nav{gap:4px}
+}
+@media(max-width:350px){
+ html:lang(en) #atlas .atlasBrand strong{font-size:13px}
+ html:lang(en) #atlas #guide-inlet{font-size:11px;padding-inline:6px}
+ html:lang(en) #atlas .atlasHead nav button{min-width:35px;height:35px}
+}
+@media(min-width:600px) and (min-height:535px) and (max-height:669px){
+ #settings header{padding-block:8px}
+ #settings footer{padding-block:8px}
+ #settings footer button{height:34px}
+ #settings .optRow{min-height:38px}
+ #settings .optRail button{height:28px}
+ #settings h3{margin-block:7px 3px;letter-spacing:.075em}
+ #settings .optLens{padding-top:3px}
+ #settings input{margin-top:1px}
+ #settings #viewHint{font-size:11px;line-height:1.35;margin:5px 0}
+ #settings .optBody>.optRow:first-child{margin-top:4px}
+}

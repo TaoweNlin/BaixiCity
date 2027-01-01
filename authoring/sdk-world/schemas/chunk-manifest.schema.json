@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcforge2.local/schemas/chunk-manifest.schema.json",
+  "title": "ArcForge 2.0 Streaming Sector & Bake Manifest",
+  "type": "object",
+  "required": ["version", "worldId", "sectorSize", "lodDistances", "sectors", "bakeTasks"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": "2.0" },
+    "worldId": { "type": "string" },
+    "sectorSize": { "type": "number", "exclusiveMinimum": 0 },
+    "lodDistances": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": { "type": "number", "exclusiveMinimum": 0 }
+    },
+    "sectors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "cx", "cz", "bounds", "radius", "blendPad", "entities", "lods"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "cx": { "type": "number" },
+          "cz": { "type": "number" },
+          "bounds": { "type": "object" },
+          "radius": { "type": "number", "minimum": 0 },
+          "blendPad": { "type": "number", "minimum": 0 },
+          "entities": { "type": "array", "items": { "type": "string" } },
+          "lods": { "type": "array", "items": { "type": "object" } },
+          "hash": { "type": "string" }
+        }
+      }
+    },
+    "bakeTasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "deps", "inputHash", "output"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "kind": { "type": "string" },
+          "sectorId": { "type": "string" },
+          "deps": { "type": "array", "items": { "type": "string" } },
+          "inputHash": { "type": "string" },
+          "output": { "type": "string" },
+          "status": { "type": "string", "enum": ["pending", "cached", "built"] }
+        }
+      }
+    }
+  }
+}

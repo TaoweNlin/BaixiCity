@@ -1,0 +1,28 @@
+{
+  "name": "@arcforge2/sdk-prefab",
+  "version": "2.1.0",
+  "description": "ArcForge 2.1 Tier 1 Headless Prefab Editor SDK: AssetRegistry v2, parametric recipes, inheritance, variants, typed sockets, collision/interaction anchors, and deterministic .arcasset packing.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "bin": {
+    "arcforge2-prefab": "./src/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    },
+    "./cli": {
+      "import": "./src/cli.js"
+    }
+  },
+  "dependencies": {
+    "@arcforge2/core": "*",
+    "@arcforge2/sdk-core": "*"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "private": true
+}

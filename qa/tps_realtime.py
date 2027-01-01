@@ -1,0 +1,56 @@
+from tps_live import *
+import statistics
+results={}
+with menu(dist,(1440,810),suffix='') as p:
+ start=time.monotonic()
+ until(p,"document.body.dataset.ready==='yes'")
+ results['afterLoadReadySeconds']=round(time.monotonic()-start,2)
+ results['runtime']=p.evaluate('({api:document.body.dataset.api,test:!!window.qa,armed:document.body.dataset.tps,lang:document.documentElement.lang})')
+ assert results['runtime']['api']=='webgpu' and not results['runtime']['test'] and results['runtime']['armed']=='on'
+ until(p,"!document.querySelector('.tps-dot').hidden")
+ p.mouse.move(788,426)
+ p.mouse.down(button='right');p.wait_for_timeout(320)
+ p.mouse.down(button='left');p.wait_for_timeout(340)
+ p.mouse.up(button='left')
+ p.screenshot(path=out/'real-ads.jpg',type='jpeg',quality=93)
+ p.mouse.up(button='right')
+ results['realShot']=p.locator('.tps-count strong').text_content()
+ assert int(results['realShot'])<30
+ p.keyboard.press('r');until(p,"document.querySelector('.tps-count strong').textContent==='30'",12)
+ p.keyboard.down('f');p.wait_for_timeout(540)
+ p.screenshot(path=out/'real-side.jpg',type='jpeg',quality=93)
+ p.keyboard.up('f')
+ p.keyboard.press('F4')
+ until(p,"document.querySelector('.tps-task strong').textContent.includes('货场')")
+ until(p,"!document.querySelector('.tps-dot').hidden")
+ p.mouse.down(button='right')
+ p.wait_for_timeout(350)
+ p.evaluate("""()=>{window.meter=[];const f=t=>{if(meter.length<400){meter.push(t);requestAnimationFrame(f)}};requestAnimationFrame(f)}""")
+ p.keyboard.down('a');p.wait_for_timeout(535);p.keyboard.up('a')
+ p.mouse.down();p.wait_for_timeout(475);p.mouse.up()
+ p.keyboard.down('d');p.wait_for_timeout(700);p.keyboard.up('d')
+ p.mouse.move(761,437,steps=7)
+ p.mouse.down();p.wait_for_timeout(413);p.mouse.up()
+ p.mouse.up(button='right');p.wait_for_timeout(420)
+ times=p.evaluate('meter')
+ if len(times)>3:
+    dt=sorted(b-a for a,b in zip(times,times[1:]))
+    results['raf']={'samples':len(dt),'elapsed':round((times[-1]-times[0])/1000,3),'fps':round(len(dt)*1000/(times[-1]-times[0]),1),'median':round(statistics.median(dt),2),'p95':round(dt[round(.95*(len(dt)-1))],2)}
+ p.keyboard.press('4');until(p,"document.querySelector('.tps-id b').textContent==='雪脊'")
+ p.mouse.down(button='right');until(p,"document.querySelector('#tpsUi').classList.contains('scoped')");p.wait_for_timeout(110)
+ p.screenshot(path=out/'real-zoom.jpg',type='jpeg',quality=92)
+ p.mouse.up(button='right');p.keyboard.press('F2')
+ until(p,"!document.body.dataset.tps")
+ p.wait_for_timeout(380);p.screenshot(path=out/'real-city.jpg',type='jpeg',quality=93)
+ p.mouse.click(744,401,button='middle');until(p,"document.body.dataset.tps==='on'")
+ p.keyboard.press('5')
+ until(p,"document.querySelector('.tps-id b').textContent==='夜泊'")
+ p.wait_for_timeout(580);p.keyboard.press('c');p.wait_for_timeout(250)
+ p.mouse.down(button='right');p.wait_for_timeout(220);p.mouse.click(744,401);p.wait_for_timeout(150)
+ p.screenshot(path=out/'real-outfit.jpg',type='jpeg',quality=94)
+ p.mouse.up(button='right')
+ results['cosmetic']=p.locator('.tps-count strong').text_content()
+ assert int(results['cosmetic'])<15
+ print(results,flush=True)
+ (out/'realtime.json').write_text(json.dumps(results,indent=2),encoding='utf8')
+

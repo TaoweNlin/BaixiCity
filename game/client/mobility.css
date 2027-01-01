@@ -1,0 +1,30 @@
+/* Keep takeoff and the personal vehicle side by side at every aspect. */
+#zx-call[hidden],#zx-dock[hidden]{display:none!important}
+#zx-call kbd{width:auto;padding:0 6px}
+#mobility{position:absolute;display:flex;justify-content:flex-end;align-items:stretch;gap:8px;right:2.19vw;top:calc(3.27vh + 49px);pointer-events:none}
+#mobility #zx-call,#mobility #launchKey{position:static;pointer-events:auto;border:1px solid #e2f8ff38;background:#0a1b2ae0;padding:7px 9px 7px 11px;gap:7px;border-radius:12px;box-shadow:0 4px 22px #08192a29;backdrop-filter:blur(13px);display:flex;align-items:center;justify-content:center}
+#mobility #zx-call:hover,#mobility #launchKey:hover{background:#20445e}
+#mobility #launchKey[hidden],#mobility #zx-call[hidden]{display:none}
+#zx-call svg{width:20px;fill:none;stroke:#ffbf72;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#zx-call kbd{font-size:11px;font-weight:700;letter-spacing:.01em}
+#prefs button[data-do=tideView]::before,#prefs button[data-do^="zx."]::before{content:"";display:inline-block;flex:none;width:28px;height:23px;border:1px solid #ffcb8166;border-radius:5px;background-color:#ffc27b09;background-size:19px auto;background-repeat:no-repeat;background-position:center}
+#prefs button[data-do="zx.trial0"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffcb81' stroke-width='1.8' stroke-linejoin='round'%3E%3Ccircle cx='5' cy='16' r='3.4'/%3E%3Ccircle cx='19' cy='16' r='3.4'/%3E%3Cpath d='M19 16 15 5h-4m5 4h-6l-5 7h8l3-7M2 9h8'/%3E%3C/svg%3E")}
+#prefs button[data-do="zx.trial1"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffcb81' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='m3 13 18-3-5 6H7zm6-1-2-5h5l3 4M3 19q2 2 4 0 3 2 5 0 3 2 5 0 2 2 4 0'/%3E%3C/svg%3E")}
+#prefs button[data-do=tideView]::before{border-color:#77e6db70;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%2377e6db' stroke-width='1.72' stroke-linecap='round' viewBox='0 0 24 24'%3E%3Cpath d='M7 13a5 5 0 0 1 10 0M12 3v2m-9 7h2m14 0h2M5 5l2 2m12-2-2 2M2 16q2.5-2.5 5 0t5 0 5 0 5 0M2 20q2.5-2.5 5 0t5 0 5 0 5 0'/%3E%3C/svg%3E")}
+#prefs button[data-do="zx.trial2"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffcb81' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M12 3 2 18l10-4 10 4zM12 11v10'/%3E%3C/svg%3E")}
+@media(max-width:710px),(pointer:coarse){
+ #mobility{top:calc(3.27vh + 41px);right:2.19vw;gap:5px}
+ #mobility #launchKey,#mobility #zx-call{padding:6px 10px;font-size:13px;gap:5px}
+ #mobility #zx-call kbd{display:none}
+ #hud:has(#way:not([hidden])) #mobility{top:calc(3.27vh + 43px)}
+}
+@media(orientation:portrait) and (max-width:710px){
+ #mobility{right:3vw;top:calc(3.27vh + 42px)}
+ #hud:has(#way:not([hidden])) #mobility{top:calc(4vh + 133px)}
+}
+@media(max-width:940px){
+ #prefs button[data-do=tideView]::before, #prefs button[data-do^="zx."]::before{width:21px;background-size:16px auto}
+}
+@media(max-width:660px){
+ body[data-zx=on] #note{top:calc(4vh + 215px)}
+}

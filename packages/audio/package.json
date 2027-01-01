@@ -1,0 +1,57 @@
+{
+  "name": "@arcforge2/audio",
+  "version": "2.1.0",
+  "description": "100% offline procedural Web Audio synthesis, impulse responses, slew-smoothed signal graphs, generic AudioEmitterState transport audio with Doppler passers, and world ambience for ArcForge 2.1.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    },
+    "./impulse": {
+      "types": "./src/index.d.ts",
+      "import": "./src/impulse.js"
+    },
+    "./synth": {
+      "types": "./src/index.d.ts",
+      "import": "./src/synth.js"
+    },
+    "./bank": {
+      "types": "./src/index.d.ts",
+      "import": "./src/bank.js"
+    },
+    "./graph": {
+      "types": "./src/index.d.ts",
+      "import": "./src/graph.js"
+    },
+    "./passers": {
+      "types": "./src/index.d.ts",
+      "import": "./src/passers.js"
+    },
+    "./transport": {
+      "types": "./src/index.d.ts",
+      "import": "./src/transport.js"
+    },
+    "./ambience": {
+      "types": "./src/index.d.ts",
+      "import": "./src/ambience.js"
+    }
+  },
+  "dependencies": {
+    "@arcforge2/core": "*"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "examples"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "license": "MIT"
+}

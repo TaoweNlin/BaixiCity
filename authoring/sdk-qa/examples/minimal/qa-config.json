@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "2.0.0",
+  "label": "minimal-qa",
+  "target": "examples/minimal",
+  "seed": 42,
+  "collisions": {
+    "scenePath": "./scene.json",
+    "rules": {
+      "maxMountedPenetration": 0.25,
+      "doorClearanceRadius": 0.45
+    }
+  }
+}

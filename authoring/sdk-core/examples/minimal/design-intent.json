@@ -1,0 +1,11 @@
+{
+  "version": "2.0",
+  "title": "Minimal Corner Plaza",
+  "districts": [
+    {
+      "purpose": "commercial",
+      "targetShops": 3,
+      "walkInShops": 1
+    }
+  ]
+}

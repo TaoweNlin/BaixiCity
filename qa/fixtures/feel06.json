@@ -1,0 +1,45 @@
+{
+  "source": "06",
+  "tap": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "first": 6,
+  "distance": 2.7450999999999937,
+  "sole": [
+    {
+      "medianMM": 127.09576469754074,
+      "count": 85
+    },
+    {
+      "medianMM": 129.11657162171045,
+      "count": 85
+    },
+    {
+      "medianMM": 129.04594205709563,
+      "count": 85
+    }
+  ],
+  "ads": [
+    14.481118439913214,
+    21.182538692682776,
+    22.08717763269537
+  ],
+  "files": {
+    "weapons.json": "e11747931f2a695d6504e28141149d60e112ae932aaafb003e185ad734555ea3",
+    "highSwap1.json": "7c5f73ef152fa78a4de09b0b098734edac3be25da2e5f96800609384b3dd05db",
+    "highSwap2.json": "6c9fd90b54069a8b39649e93931f3ccdeb26d432b02d6e1fc07bd0ee064d6b3a",
+    "soleCheck0.json": "e0a09a5ebecf319b8d1a2d8d8214d2eaba9d0941791bd1d4987466d2a15a6af5",
+    "soleCheck1.json": "1879a36292e9c905ee1d422f748099bf3a368faaf2bb72d02afd41f4f1b17732",
+    "soleCheck2.json": "90704e5b31f8f2eced86d275509b0d00dd5181fba67ea163caf81b628f403946",
+    "aimCheck.json": "8bd552547a6f3ed5b3858a996eb00e801d46b6905e7bce2e69ddb07ac6de5043"
+  }
+}

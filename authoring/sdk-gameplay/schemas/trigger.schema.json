@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcforge2.dev/schemas/gameplay/trigger.schema.json",
+  "title": "Gameplay Volume Trigger",
+  "type": "object",
+  "required": ["id", "shape", "events"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "shape": {
+      "type": "object",
+      "required": ["kind", "center"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "enum": ["box", "sphere", "cylinder", "capsule"] },
+        "center": { "$ref": "#/$defs/vec3" },
+        "halfExtents": { "$ref": "#/$defs/vec3" },
+        "radius": { "type": "number", "minimum": 0.001 },
+        "height": { "type": "number", "minimum": 0.001 }
+      }
+    },
+    "events": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "enum": ["onEnter", "onExit", "onStay", "onInteract"] }
+    },
+    "conditions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["key", "op", "value"],
+        "additionalProperties": false,
+        "properties": {
+          "key": { "type": "string", "minLength": 1 },
+          "op": { "enum": ["eq", "neq", "gt", "gte", "lt", "lte", "truthy", "falsy"] },
+          "value": {}
+        }
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type"],
+        "additionalProperties": false,
+        "properties": {
+          "type": { "type": "string", "minLength": 1 },
+          "target": { "type": "string" },
+          "payload": {}
+        }
+      }
+    },
+    "cooldown": { "type": "number", "minimum": 0 },
+    "once": { "type": "boolean" },
+    "enabled": { "type": "boolean" },
+    "tags": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "vec3": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 3,
+      "maxItems": 3
+    }
+  }
+}

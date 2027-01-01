@@ -1,0 +1,26 @@
+{
+  "name": "@arcforge2/gpu",
+  "version": "2.1.0",
+  "description": "WebGPU-only device management, resource lifecycle tracking, async timestamp profiling, pipeline cache, G-buffer targets, texture bank, and typed frame ABI.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "files": [
+    "src",
+    "README.md",
+    "examples"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,193 @@
+{
+  "version": "2.0.0",
+  "id": "gameplay-full-arena",
+  "seed": 4096,
+  "triggers": [
+    {
+      "id": "arena-gate",
+      "shape": { "kind": "box", "center": [0, 1, 0], "halfExtents": [4, 2, 4] },
+      "events": ["onEnter", "onExit"],
+      "conditions": [{ "key": "hasKey", "op": "truthy", "value": true }],
+      "actions": [{ "type": "quest.emit", "target": "q-courtyard", "payload": { "event": "gate.entered" } }],
+      "once": true,
+      "enabled": true,
+      "tags": ["progression"]
+    },
+    {
+      "id": "beacon-zone",
+      "shape": { "kind": "cylinder", "center": [6, 0, -4], "radius": 2.5, "height": 3.0 },
+      "events": ["onEnter", "onInteract"],
+      "actions": [{ "type": "vfx.spawn", "target": "vfx-beacon" }]
+    }
+  ],
+  "interactables": [
+    {
+      "id": "shop-door",
+      "kind": "door",
+      "prompt": "Enter Workshop",
+      "position": [0, 0, 4],
+      "yawDeg": 0,
+      "radius": 2.0,
+      "walkIn": true,
+      "triggerId": "arena-gate",
+      "questEvent": "door.opened",
+      "sfxRef": "door_open"
+    },
+    {
+      "id": "beacon-terminal",
+      "kind": "terminal",
+      "prompt": "Activate Relay",
+      "position": [6, 0, -4],
+      "radius": 1.8,
+      "triggerId": "beacon-zone",
+      "questEvent": "relay.activated",
+      "vfxRef": "relay-pulse",
+      "statePatch": { "relayOnline": true }
+    }
+  ],
+  "behaviorTrees": [
+    {
+      "id": "bt-sentinel",
+      "version": "1.0.0",
+      "description": "Selector/sequence/parallel/inverter sentinel AI tree",
+      "root": {
+        "id": "root",
+        "type": "selector",
+        "children": [
+          {
+            "id": "retreat-seq",
+            "type": "sequence",
+            "children": [
+              {
+                "id": "low-hp",
+                "type": "condition",
+                "key": "hp",
+                "op": "lt",
+                "value": 25
+              },
+              {
+                "id": "not-shielded",
+                "type": "inverter",
+                "child": { "id": "cond-shield", "type": "condition", "key": "shielded", "op": "truthy" }
+              },
+              { "id": "act-retreat", "type": "action", "action": "retreat", "setKey": "mode", "setValue": "retreat" }
+            ]
+          },
+          {
+            "id": "engage-par",
+            "type": "parallel",
+            "successPolicy": "all",
+            "failurePolicy": "any",
+            "children": [
+              { "id": "cond-in-range", "type": "condition", "key": "targetDist", "op": "lte", "value": 4.0 },
+              { "id": "act-aim", "type": "action", "action": "aim", "setKey": "aiming", "setValue": true },
+              { "id": "act-charge", "type": "action", "action": "charge", "duration": 0.25, "setKey": "charged", "setValue": true }
+            ]
+          },
+          { "id": "act-patrol", "type": "action", "action": "patrol", "setKey": "mode", "setValue": "patrol" }
+        ]
+      }
+    }
+  ],
+  "skills": [
+    {
+      "id": "slash-1",
+      "title": "Opening Slash",
+      "anim": "atk_slash_1",
+      "ticks": 28,
+      "frames": [[0, 0], [8, 10], [16, 20], [28, 30]],
+      "drive": [[4, 14, 1.0]],
+      "hitWindows": [
+        { "startTick": 8, "endTick": 14, "radius": 2.6, "arcDeg": 120, "power": 28, "breakPower": 12, "push": 1.2, "fly": 0, "kind": "cut", "direction": 1, "offsetDeg": 0 }
+      ],
+      "cancelWindows": [
+        { "name": "chain", "start": 14, "end": 26 },
+        { "name": "evade", "start": 10, "end": 27 }
+      ],
+      "cooldown": 0.35,
+      "cost": { "resource": "stamina", "amount": 15 },
+      "hitstopFrames": 3,
+      "link": "slash-2",
+      "inputBufferFrames": 12,
+      "vfxRef": "heavy-sweep",
+      "sfxRef": "slash_light",
+      "cameraShakeRef": "impact-kick",
+      "tags": ["melee", "combo"]
+    },
+    {
+      "id": "slash-2",
+      "title": "Rising Cleave",
+      "anim": "atk_slash_2",
+      "ticks": 34,
+      "frames": [[0, 0], [10, 12], [22, 26], [34, 36]],
+      "drive": [[5, 16, 1.3]],
+      "hitWindows": [
+        { "startTick": 9, "endTick": 16, "radius": 2.9, "arcDeg": 150, "power": 42, "breakPower": 24, "push": 2.0, "fly": 1.1, "kind": "rise", "direction": -1, "offsetDeg": 0 }
+      ],
+      "cancelWindows": [
+        { "name": "evade", "start": 18, "end": 33 }
+      ],
+      "cooldown": 0.6,
+      "cost": { "resource": "stamina", "amount": 22 },
+      "hitstopFrames": 4,
+      "vfxRef": "heavy-sweep",
+      "sfxRef": "slash_heavy",
+      "cameraShakeRef": "impact-kick",
+      "tags": ["melee", "finisher"]
+    }
+  ],
+  "spawners": [
+    {
+      "id": "courtyard-waves",
+      "region": { "center": [0, 0, 0], "radius": 12.0, "minRadius": 4.0 },
+      "avoidRadius": 2.5,
+      "maxAlive": 8,
+      "seed": 101,
+      "waves": [
+        {
+          "id": "wave-1",
+          "delay": 0.5,
+          "interval": 0.25,
+          "entries": [
+            { "archetype": "sentinel", "count": 3, "btId": "bt-sentinel" }
+          ]
+        },
+        {
+          "id": "wave-2",
+          "delay": 2.0,
+          "interval": 0.5,
+          "entries": [
+            { "archetype": "sentinel", "count": 2, "btId": "bt-sentinel" },
+            { "archetype": "vanguard", "count": 1, "btId": "bt-sentinel" }
+          ]
+        }
+      ]
+    }
+  ],
+  "quests": [
+    {
+      "id": "q-courtyard",
+      "title": "Restore the Relay",
+      "initialNode": "start",
+      "nodes": [
+        { "id": "start", "type": "start", "label": "Enter Courtyard" },
+        { "id": "clear-guards", "type": "objective", "label": "Defeat Sentinels" },
+        { "id": "activate-relay", "type": "checkpoint", "label": "Activate Relay", "rewards": { "xp": 50 } },
+        { "id": "complete", "type": "complete", "label": "Relay Restored", "rewards": { "credits": 200 } },
+        { "id": "failed", "type": "fail", "label": "Mission Failed" }
+      ],
+      "transitions": [
+        { "from": "start", "to": "clear-guards", "event": "gate.entered" },
+        { "from": "clear-guards", "to": "activate-relay", "event": "enemy.defeated", "requiredCount": 2 },
+        { "from": "activate-relay", "to": "complete", "event": "relay.activated" },
+        { "from": "clear-guards", "to": "failed", "event": "player.down" }
+      ],
+      "rewards": { "badge": "relay-keeper" }
+    }
+  ],
+  "locks": [],
+  "overrides": {},
+  "meta": {
+    "description": "Full gameplay bundle exercising triggers, interactables, BT, skill combos, wave spawner, and quest state graph."
+  }
+}

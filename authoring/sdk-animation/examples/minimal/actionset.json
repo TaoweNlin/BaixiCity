@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "id": "minimal-actionset",
+  "name": "Minimal Idle ActionSet",
+  "seed": 1,
+  "rigs": {
+    "rig-default": {
+      "id": "rig-default",
+      "name": "Neutral 1.70m",
+      "height": 1.7
+    }
+  },
+  "poses": {
+    "stand": {
+      "pelvis": { "height": 99, "yaw": 0 },
+      "chest": { "yaw": 0, "pitch": 0, "roll": 0 },
+      "head": { "gaze": 0, "nod": 0 },
+      "footR": { "pos": [-16, 0, 0], "toeYaw": -8, "toePitch": 0, "kneeYaw": -8 },
+      "footL": { "pos": [16, 0, 0], "toeYaw": 8, "toePitch": 0, "kneeYaw": 8 },
+      "handR": { "pos": [-26, -44, 8], "strokeAz": 0, "strokeEl": 0, "elbowPole": 0 },
+      "handL": { "pos": [26, -44, 8], "elbowPole": 0 }
+    }
+  },
+  "clips": {
+    "idle": {
+      "id": "idle",
+      "name": "Neutral Idle",
+      "type": "cycle",
+      "duration": 1.2,
+      "loop": true,
+      "fps": 60,
+      "curveMode": "monotone-cubic",
+      "keys": [
+        { "t": 0.0, "pose": { "pelvis": { "height": 99 }, "chest": { "pitch": 0 } } },
+        { "t": 0.6, "pose": { "pelvis": { "height": 97.5 }, "chest": { "pitch": 2 } } },
+        { "t": 1.2, "pose": { "pelvis": { "height": 99 }, "chest": { "pitch": 0 } } }
+      ]
+    }
+  },
+  "blendTrees": {},
+  "stateMachines": {},
+  "locks": [],
+  "overrides": {}
+}

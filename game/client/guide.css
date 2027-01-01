@@ -1,0 +1,121 @@
+#play #atlas {
+ position:fixed;inset:0;overflow:hidden;z-index:11;color:#f5f9fc;
+ --aPad:clamp(16px,3vw,58px);--deep:#122236;--cream:#fff9ef;
+ --topY:clamp(22px,4vh,46px);--mint:#5be3ca;--gold:#ffe078;
+ background:#172d43;pointer-events:auto;isolation:isolate
+}
+#atlas #streets{position:absolute;width:100%;height:100%;inset:0;aspect-ratio:auto;touch-action:none;cursor:grab;border-radius:0}
+#atlas #streets:active{cursor:grabbing}
+#atlas .atlasShading{position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,#18334f24,transparent 38%),linear-gradient(#051e3840,transparent 26%,transparent 76%,#0823452d)}
+.atlasHead{position:absolute;display:flex;align-items:center;justify-content:space-between;top:var(--topY);left:var(--aPad);right:var(--aPad);pointer-events:none}
+.atlasHead nav,.atlasBrand{display:flex;align-items:center;gap:11px;pointer-events:auto}
+.atlasBrand{gap:15px;filter:drop-shadow(1px 4px 8px #1d365a4f);color:#fff;background:var(--deep);padding:12px 25px 12px 18px;clip-path:polygon(0 0,100% 0,95% 100%,0 100%)}
+.atlasBrand i{display:block;width:14px;height:22px;background:linear-gradient(to right,var(--gold) 40%,transparent 40% 60%,var(--gold) 60%);transform:skew(-22deg)}
+.atlasBrand strong{font-size:21px;line-height:1.16;font-weight:920;letter-spacing:.08em}
+.atlasBrand b{font-size:13px;color:#a2d9e9;letter-spacing:.18em;margin-right:3px}
+.atlasHead nav button,.atlasTools button{display:grid;place-items:center;height:46px;min-width:46px;border-radius:50%;background:#132337f5;box-shadow:0 4px 19px #152a452b}
+.atlasHead nav button:hover,.atlasTools button:hover{color:var(--deep);background:var(--gold)}
+#atlas #guide-center{display:flex;gap:8px;border-radius:24px;padding:0 17px;font-size:14px}
+#guide-index,#guide-card,.atlasTools{position:absolute}
+#guide-index{display:flex;flex-direction:column;top:calc(var(--topY) + 72px);max-height:min(610px,calc(100% - 2 * var(--topY) - 84px));width:259px;left:var(--aPad);
+ background:#122235ef;border:1px solid #c9eff32a;border-radius:18px;box-shadow:0 16px 55px #06183238;backdrop-filter:blur(16px);overflow:hidden}
+#guide-tab{display:flex;padding:14px 18px 14px 19px;align-items:center;gap:9px;cursor:pointer;border-bottom:1px solid #808f9e45}
+#guide-tab strong{font-size:16px;font-weight:850;letter-spacing:.09em}
+#guide-tab span{font:700 14px Consolas,monospace;color:var(--mint)}
+#guide-tab button{margin-left:auto;color:#bfdaeb}
+#guide-index.mini{width:148px}
+#guide-index.mini #guide-tab{border:none}
+#guide-index.mini #points{display:none}
+#guide-index.mini #guide-clear{border-top:1px solid #d4f2f334}
+#atlas #points{overflow-y:auto;padding:8px 8px 10px;scrollbar-width:thin;scrollbar-color:#8197a973 transparent;overscroll-behavior:contain;touch-action:pan-y}
+#atlas #points button{padding:9px 9px;height:48px;border-radius:10px;display:flex;gap:11px;background:none;text-align:left;justify-content:flex-start;position:relative;margin:0;color:#f3f5fa;align-items:center;width:100%}
+#atlas #points button:hover{background:#d7ffe717}
+#atlas #points button.active{background:#ffe09e;color:var(--deep)}
+#atlas #points button small{font-size:12px;font-weight:560;margin-left:auto;font-family:Consolas,monospace;letter-spacing:.008em;color:#a7b9cd}
+#atlas #points button b{font-size:14px;font-weight:720;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#atlas #points button.active small{color:#424952}
+#atlas .chartIcon{display:grid;place-items:center;height:29px;width:29px;flex:none;color:var(--c);border-radius:8px;background:color-mix(in srgb,var(--c) 14%,transparent)}
+#atlas #points .active .chartIcon{background:#17263b;color:var(--gold)}
+#atlas .chartClear{display:flex;justify-content:center;gap:7px;padding:13px 16px;font-size:13px;color:#ffddb1;border-top:1px solid #808f9e35}
+#guide-card{right:var(--aPad);bottom:var(--topY);width:min(348px,42vw);overflow:hidden;box-shadow:0 11px 36px #19284636;border-radius:17px;
+ background:var(--cream);color:#152539;padding:19px 19px 17px;pointer-events:auto}
+#guide-card .chartTitle{display:flex;gap:9px;align-items:center}
+#guide-card .chartTitle .chartIcon{color:#fff3cd;background:var(--deep)}
+#guide-card .chartTitle strong{font-size:17px;font-weight:920;letter-spacing:.014em}
+#guide-card .chartTitle small{font:700 12px Consolas,monospace;color:#5b6b76;margin-left:auto;white-space:nowrap}
+#guide-card .chartInfo{font-size:13px;font-weight:500;color:#415669;line-height:1.6;margin:13px 2px 17px}
+#guide-card .chartAction{display:flex;gap:10px}
+#guide-card .chartAction button{flex:1;display:flex;justify-content:center;align-items:center;gap:6px;color:#13243d;background:#e8e6da;border-radius:24px;padding:11px 8px;font-size:14px}
+#guide-card #guide-go{background:#192940;color:var(--gold)}
+#guide-card .chartAction button:hover{background:#b8efd8}
+#guide-card #guide-go:hover{background:#284660}
+.atlasTools{right:var(--aPad);top:calc(80px + var(--topY));display:grid;gap:6px}
+.atlasTools button{border-radius:14px}
+#atlas-scale{position:absolute;left:50%;bottom:var(--topY);transform:translateX(-50%);display:flex;gap:11px;align-items:center;padding:8px 14px;font:750 12px Consolas,monospace;background:#152841db;border-radius:8px}
+#atlas-scale i{border:solid #f5f8ff;border-width:0 2px 2px;height:6px;margin-top:-3px}
+@media (max-width:738px){
+ #play #atlas{--aPad:14px;--topY:18px}
+ #atlas .atlasHead{gap:10px}
+ #atlas .atlasBrand{gap:9px;padding:11px 17px 11px 15px}
+ #atlas .atlasBrand strong{font-size:17px}
+ #atlas .atlasBrand b{font-size:12px}
+ #atlas .atlasBrand i{height:17px;width:11px}
+ #atlas #guide-center{padding:0;justify-content:center}
+ #atlas #guide-center span{display:none}
+ #atlas #guide-index{top:77px;max-height:min(505px,calc(100% - 215px));z-index:2}
+ #atlas #guide-card{left:14px;right:14px;bottom:16px;width:auto;padding:14px 16px}
+ #atlas .atlasHead nav button,#atlas .atlasTools button{min-width:40px;height:40px}
+ #atlas .atlasTools{top:76px}
+ #atlas-scale{bottom:22px}
+ #atlas:has(#guide-card:not([hidden])) #atlas-scale{display:none}
+}
+@media (max-height:480px){
+ #atlas #guide-index{top:70px;max-height:calc(100% - 81px)}
+ #atlas #guide-card{left:auto;right:12px;bottom:12px;width:305px;padding:12px 14px}
+ #atlas .chartInfo{margin:6px 0 9px}
+ #atlas-scale{display:none}
+}
+
+#atlas #guide-all{display:flex;gap:7px;padding:0 16px;border-radius:24px;font-size:14px}
+#atlas-kinds{display:flex;gap:3px;flex-shrink:0;padding:7px 10px 4px;justify-content:space-between}
+#atlas-kinds button{padding:6px 9px 7px;font-weight:700;font-size:12px;color:#bdcdd8;border-radius:7px;white-space:nowrap;background:none}
+#atlas-kinds button:hover{color:white;background:#7294bc4a}
+#atlas-kinds button.on{background:#37576b;color:#80fce0}
+#guide-index.mini #atlas-kinds{display:none}
+#atlas #trip-view{width:100%;margin:-6px 0 14px;display:flex;align-items:center;justify-content:space-between;gap:6px;background:#f7eadd;color:#953916;border-radius:9px;padding:9px 12px;font-size:12px;font-weight:750;letter-spacing:.03em}
+#atlas #trip-view b{color:#373d4a}
+#atlas #trip-view:hover{background:#fcedc5}
+#atlas #trip-view[hidden]{display:none}
+#atlas #guide-card .chartTitle strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:738px){
+ #atlas #guide-all{justify-content:center;padding:0}
+ #atlas #guide-all span{display:none}
+ #atlas .atlasHead nav{gap:6px}
+ #atlas #guide-card .chartInfo{margin:7px 2px 12px}
+ #atlas #trip-view{margin-bottom:9px}
+ #atlas .atlasBrand b{letter-spacing:.09em;margin:0}
+}
+@media(max-width:362px){#atlas .atlasBrand b{display:none}}
+@media(max-height:480px){
+ #atlas .atlasHead{top:12px}
+ #atlas #guide-card{max-height:calc(100% - 76px);overflow-y:auto;touch-action:pan-y}
+ #atlas #trip-view{margin:0 0 7px;padding:6px 10px}
+ #atlas #guide-card .chartAction button{padding:9px 6px}
+}
+
+#atlas-kinds{gap:2px;padding-inline:7px}#atlas-kinds button{padding-inline:5px}
+#atlas #guide-inlet{display:flex;gap:7px;padding:0 16px;border-radius:24px;font-size:14px;white-space:nowrap;color:#90ffed}
+#atlas #guide-inlet b{font-weight:inherit}
+#atlas #guide-inlet:hover,#atlas #guide-inlet[aria-pressed=true]{background:var(--gold);color:var(--deep)}
+@media(max-width:738px){
+ #atlas #guide-inlet{padding:0 14px;justify-content:center}
+ #atlas #guide-inlet b{display:none}
+}
+@media(max-width:430px){
+ #atlas .atlasBrand b{display:none}
+ #atlas #guide-inlet{padding:0 10px}
+}
+@media(max-width:363px){
+ #atlas #guide-inlet svg{display:none}
+ #atlas .atlasBrand{gap:5px;padding-left:10px;padding-right:12px}
+}

@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcforge2.local/schemas/animation/pose.schema.json",
+  "title": "Semantic 29-Channel Pose",
+  "description": "Named semantic rig pose or raw 29-channel array (cm and degrees) compatible with @arcforge2/animation.",
+  "oneOf": [
+    {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 29,
+      "maxItems": 32
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9_.-]{1,63}$" },
+        "name": { "type": "string", "maxLength": 120 },
+        "pelvis": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "height": { "type": "number", "minimum": 10, "maximum": 260 },
+            "yaw": { "type": "number" }
+          }
+        },
+        "chest": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "yaw": { "type": "number" },
+            "pitch": { "type": "number" },
+            "roll": { "type": "number" }
+          }
+        },
+        "head": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "gaze": { "type": "number" },
+            "nod": { "type": "number" }
+          }
+        },
+        "footR": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "pos": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 3 },
+            "toeYaw": { "type": "number" },
+            "toePitch": { "type": "number" },
+            "kneeYaw": { "type": "number" }
+          }
+        },
+        "footL": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "pos": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 3 },
+            "toeYaw": { "type": "number" },
+            "toePitch": { "type": "number" },
+            "kneeYaw": { "type": "number" }
+          }
+        },
+        "handR": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "pos": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+            "strokeAz": { "type": "number" },
+            "strokeEl": { "type": "number" },
+            "elbowPole": { "type": "number" }
+          }
+        },
+        "handL": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "pos": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+            "elbowPole": { "type": "number" }
+          }
+        }
+      }
+    }
+  ]
+}

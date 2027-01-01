@@ -1,0 +1,46 @@
+{
+  "name": "@arcforge2/materials",
+  "version": "2.1.0",
+  "description": "ArcForge 2.1 WebGPU-only MaterialRegistry, WgslAssembler, procedural compute PBR library, standard surface runtime, and opt-in decoupled material plugins.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    },
+    "./procedural": "./src/procedural/index.js",
+    "./registry": "./src/registry.js",
+    "./wgsl-assembler": "./src/wgsl-assembler.js",
+    "./standard": "./src/standard.js",
+    "./mesh-wgsl": "./src/mesh-wgsl.js",
+    "./opaque-depth": "./src/opaque-depth.js",
+    "./detail-pass": "./src/detail-pass.js",
+    "./detail-wgsl": "./src/detail-wgsl.js",
+    "./runoff": "./src/runoff.js",
+    "./matter": "./src/matter.js",
+    "./plugins/arch": "./src/plugins/arch/index.js",
+    "./plugins/character": "./src/plugins/character/index.js",
+    "./plugins/foliage": "./src/plugins/foliage/index.js",
+    "./plugins/ecology": "./src/plugins/ecology/index.js",
+    "./plugins/fountain": "./src/plugins/fountain/index.js",
+    "./plugins/land": "./src/plugins/land/index.js",
+    "./plugins/vehicle": "./src/plugins/vehicle/index.js"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "dependencies": {
+    "@arcforge2/types": "*",
+    "@arcforge2/core": "*",
+    "@arcforge2/gpu": "*",
+    "@arcforge2/baker": "*",
+    "three": "^0.180.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "license": "UNLICENSED"
+}

@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcforge2.dev/schemas/gameplay/spawner.schema.json",
+  "title": "Gameplay Wave Spawner",
+  "type": "object",
+  "required": ["id", "region", "waves"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "region": {
+      "type": "object",
+      "required": ["center", "radius"],
+      "additionalProperties": false,
+      "properties": {
+        "center": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "radius": { "type": "number", "minimum": 0.1 },
+        "minRadius": { "type": "number", "minimum": 0 }
+      }
+    },
+    "avoidRadius": { "type": "number", "minimum": 0 },
+    "maxAlive": { "type": "integer", "minimum": 1 },
+    "seed": { "type": "integer", "minimum": 0 },
+    "waves": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "entries"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "delay": { "type": "number", "minimum": 0 },
+          "interval": { "type": "number", "minimum": 0 },
+          "entries": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["archetype", "count"],
+              "additionalProperties": false,
+              "properties": {
+                "archetype": { "type": "string", "minLength": 1 },
+                "count": { "type": "integer", "minimum": 1 },
+                "btId": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tags": { "type": "array", "items": { "type": "string" } }
+  }
+}

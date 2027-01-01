@@ -1,0 +1,116 @@
+
+/* Retain one canvas and one pointer surface. A hidden overlay never masks a drag. */
+body{touch-action:none;background:#082446}
+#play{isolation:isolate}
+#stage{position:fixed;inset:0;pointer-events:none;z-index:2;background:none}
+#stage #view,#stage #modal,#stage button,#stage .joystick,#stage input,#stage a{pointer-events:auto}
+#stage #view{isolation:isolate;z-index:10;background:none}
+#stage #modal{z-index:20}
+#play #hud{visibility:visible;opacity:1;transition:opacity .16s ease}
+#play #hud.off{visibility:hidden;opacity:0;transition:none}
+#play #hud.off,#play #hud.off *{pointer-events:none}
+#hud :is(button,canvas){-webkit-tap-highlight-color:transparent}
+#hud .orb .ico,#hud .hand .ico,#hud .actBtn *{pointer-events:none}
+#stage:not(.touch) #touch{display:none}
+#touch .actBtn,#touch .joystick,#touch .joystick *{touch-action:none}
+#stick i{pointer-events:none}
+#radar{position:absolute;inset:0;border-radius:50%;width:100%;height:100%;z-index:-2;filter:saturate(1.3) hue-rotate(10deg) brightness(1.11);opacity:.96}
+#clock .ico{display:none}
+#clock:not(.day,.rain) .ico:nth-of-type(2),#clock.day:not(.rain) .ico:nth-of-type(1),#clock.rain .ico:last-of-type{display:block}
+#clock.rain .ico{color:#acfbff}
+#clock b{font-weight:690}
+#unhide{display:flex;align-items:center;position:absolute;right:2%;top:2%;padding:.74rem 1.15rem;gap:.7rem;clip-path:var(--cut);background:#0d2448ca;font-size:.96rem;opacity:0;z-index:9}
+#unhide:is(:hover,:focus-visible),.touch #unhide{opacity:.86}
+#note{position:absolute;left:50%;top:10%;opacity:0;transform:translate(-50%,-10px);max-width:min(66%,44rem);transition:.19s opacity,.22s transform;text-align:center;font-weight:660;color:white;text-shadow:0 1px 4px #071733;padding:.72rem 1.78rem;background:linear-gradient(112deg,#071b33e0,#163650b3);clip-path:var(--form);border-bottom:.13rem solid #8affee}
+#note.on{opacity:1;transform:translateX(-50%)}
+#stage.noHints #controls,#stage.touch #controls{display:none}
+#stage #controls{max-width:76%;flex-wrap:wrap;gap:.39rem;line-height:1.63}
+#controls kbd:not(:first-child){margin-left:.52em}
+#hud .hudtip kbd{padding:.17em .4em}
+#stage #way{gap:.6rem;text-align:left;padding:.55rem 1.28rem .55rem 1rem;max-width:100%}
+#way div{display:grid;gap:.1em;min-width:0}
+#way b,#way small{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#way b{color:#ecffff;font-size:.94em}
+#trail:has(#j-track:not([hidden])) #way b{display:none}
+#way small{font-size:.92em;line-height:1.23}
+#way svg{width:1.31rem;height:1.31rem;transition:transform .13s linear}
+#way strong{font-variant-numeric:tabular-nums;font-size:1.05em;margin-left:.42rem}
+#rev{width:var(--rpm)}
+#gear{font-size:.95rem;letter-spacing:.06em}
+#hud.depot #mobility,#hud.depot #controls,#hud.depot #trail{display:none}
+#hud.depot #fast{display:none}
+#context:disabled{opacity:.81}
+#context:disabled kbd{display:none}
+#stage #context{max-width:39vw;text-align:left}
+#stage #context span{white-space:normal}
+#stage .handgroup{align-items:center}
+#stage .hand kbd{white-space:nowrap}
+#zx-call{display:flex}
+#zx-call kbd{letter-spacing:0;padding-inline:.31em}
+#stage .flying .handgroup{display:none}
+#stage #ropeKey{color:#ffdf9e}
+#stage #ropeKey:before{background:#3f3249db}
+#stage #altimeter{display:contents}
+#stage #kits .flightkey.selected{color:#0c2449}
+#stage .flying .velocity{white-space:nowrap}
+#stage .velocity small{font-family:var(--display);font-variant-numeric:tabular-nums}
+#stage #freeWing>span{display:block;font-weight:620;font-size:1.14em;color:#c9fbff}
+#stage .orb.hot em{top:0;right:0}
+#bx-frame-rate{pointer-events:none;position:absolute;left:50%;top:var(--topY);transform:translateX(-50%);display:inline-flex;gap:.55em;align-items:center;font:600 .89rem/1 var(--display);color:#d5effd;background:linear-gradient(90deg,#0a1f3dbe,#12284999);padding:.51em 1.12em;clip-path:var(--cut)}
+#bx-frame-rate i{display:block;width:1px;height:1.13em;transform:skew(-14deg);background:#c5e9ff80}
+#bx-frame-rate b{font-variant-numeric:tabular-nums;font-size:1.15em;color:#fff}
+#bx-frame-rate[data-active=yes] b:last-child{color:#9bffe9}
+#stage.high .weather,#stage.high .routecue,#stage.high .orb:before,#stage.high .hand:before{background:#091b36ed}
+@media(max-width:960px),(max-height:590px){
+ #stage .hudtools{gap:.39rem}
+ #stage.touch .hudtools .orb{min-width:44px;min-height:44px}
+ #stage .handgroup{gap:.6rem}
+ #stage #way{padding:.43rem .81rem;font-size:11px}
+ #way svg{width:1.03rem;height:1.03rem}
+ #stage .velocity{font-size:11px}
+ #stage #note{top:19%;font-size:12px;max-width:70%}
+}
+@media(orientation:portrait){
+ #stage .hudtools{gap:.12rem}
+ #stage .hudtools #hud-gear{display:none}
+ #stage #bx-frame-rate{top:calc(var(--topY) + 3.71rem);left:auto;right:var(--side);transform:none;font-size:10px}
+ #stage #way{max-width:min(65vw,19rem)}
+ #stage #context{max-width:83vw;font-size:12px}
+ #stage #note{top:38%}
+ #stage.touch .handgroup{gap:.57rem}
+}
+@media(max-width:680px) and (orientation:landscape){
+ #stage #bx-frame-rate{font-size:10px;padding:.5em .74em}
+ #stage #controls{max-width:55%;font-size:10px}
+ #stage .hudtools{gap:.08rem}
+ #stage #hud-gear{display:none}
+ #stage .trail{max-width:43vw}
+}
+
+#play #hud #mobility #zx-call{top:auto;left:auto;right:auto;bottom:auto;inset:auto;position:relative;padding:0;gap:.1rem;font:inherit;letter-spacing:inherit;display:flex}
+#play #hud #mobility #zx-call kbd{width:auto;min-width:1.6em;height:1.55rem;padding:0 .49rem;gap:.16rem}
+#play #stage.touch #hud #mobility #zx-call kbd{display:none}
+#play #hud #mobility #zx-call[hidden]{display:none!important}
+
+/* Compact screens use the free strip below the controls for short notices. */
+@media(max-aspect-ratio:1059/1000){
+ #stage #note{top:auto;bottom:max(1.16%,env(safe-area-inset-bottom));left:50%;max-width:95%;width:max-content;white-space:normal;line-height:1.18;padding:.45em 1.12em}
+ #stage .locality .address{max-width:calc(100vw - 2 * var(--side) - 7.3rem - 140px);min-width:46px;white-space:normal}
+ #stage #district>b{max-width:100%;font-size:clamp(12px,3.65vw,18px);word-break:normal;overflow-wrap:anywhere;line-height:1.15;letter-spacing:.01em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ #stage #district .weather{font-size:11px;min-height:26px;gap:.24rem;padding-inline:.33em}
+ #stage #j-marker[data-type=edge]{translate:0 -19px}
+}
+@media(max-width:380px) and (orientation:portrait){
+ #stage .locality{gap:.55rem}
+ #stage .locality .address{max-width:calc(100vw - 2 * var(--side) - 6.15rem - 136px)}
+ #stage .hudtools{gap:0}
+ #stage .hudtools .orb{width:44px;min-width:44px}
+}
+@media(max-height:450px) and (orientation:landscape){
+ #stage #note{top:calc(var(--topY) + 2.32rem);padding:.41em .72em;max-width:33vw;font-size:11px}
+ #j-hud #j-marker[data-type=edge]{display:flex;transform:translate(-63%,-100%);gap:0}
+ #j-hud #j-marker[data-type=edge] span{order:-1}
+ #j-hud #j-marker[data-side=left][data-type=edge]{transform:translate(-26%,-100%)}
+ #j-hud #j-marker[data-side=left] span{order:1}
+ #j-hud #j-marker[data-type=edge] i{height:22px;width:22px}
+}

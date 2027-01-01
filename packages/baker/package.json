@@ -1,0 +1,44 @@
+{
+  "name": "@arcforge2/baker",
+  "version": "2.1.0",
+  "description": "ArcForge 2.1 WebGPU progressive BVH asset baker, triangle chart packing, dilation/mip filters, and decoupled profile form baker.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    },
+    "./prepare": {
+      "types": "./src/index.d.ts",
+      "import": "./src/prepare.js"
+    },
+    "./prepare-simd": {
+      "types": "./src/index.d.ts",
+      "import": "./src/prepare-simd.js"
+    },
+    "./charts": {
+      "types": "./src/index.d.ts",
+      "import": "./src/charts.js"
+    },
+    "./form-baker": {
+      "types": "./src/index.d.ts",
+      "import": "./src/form-baker.js"
+    }
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "@arcforge2/wasm": "*",
+    "@arcforge2/gpu": "*"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}

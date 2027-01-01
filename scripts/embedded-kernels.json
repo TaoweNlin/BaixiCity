@@ -1,0 +1,32 @@
+[
+  {
+    "source": "animation/src/baked/contact-simd.cpp",
+    "sourceHash": "37a389569665b4847a92490815b328088fcb98069f1b93a9757304603ea8332b",
+    "bytes": 22687,
+    "sha256": "af7f5b95eda231bfc3882b0aedaef67c5b5fc51b3c7b43b07b6e8d0b87da8898"
+  },
+  {
+    "source": "physics/src/human/joint-system.cpp",
+    "sourceHash": "bb1d4e6a409abab9f1334fbc6013b3900881f421889ef0e49f425f6f4817d196",
+    "bytes": 5300,
+    "sha256": "8b86c2be5766d28c24a0a03c8b4733d41756bd5cc3bab5dd1346368443f737cb"
+  },
+  {
+    "source": "wasm/kernels/cloth/elastic-kernel.cpp",
+    "sourceHash": "345e82c34829e593a010de729fe710c20e3ee9da4946c0b94a5196bbb91c33ad",
+    "bytes": 9666,
+    "sha256": "7062d887ac529c3bdbd5790536323a616204ea7dfcda8ba313a1239d56806d8f"
+  },
+  {
+    "source": "vehicles/src/traffic-kernel.cpp",
+    "sourceHash": "ec7d0f6f91ef7763bf5e08a62fcc03bdfd4f9191dc8c1ab9caca773fb3864db8",
+    "bytes": 5473,
+    "sha256": "cf3ad295522a25244fd889f4cda423ed7c38aeed3cbd37cb9619165a2428257b"
+  },
+  {
+    "source": "streaming/src/packet-kernel.cpp",
+    "sourceHash": "30c15475f4713d579a762f0b617932711f144af9c819ce3ec4cd788279a306db",
+    "bytes": 1950,
+    "sha256": "0e788ced8b1dacb7f976c68e4b5d321fdd05a91d1c8e66c119c9988f3dc96137"
+  }
+]

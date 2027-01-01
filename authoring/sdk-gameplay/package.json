@@ -1,0 +1,37 @@
+{
+  "name": "@arcforge2/sdk-gameplay",
+  "version": "2.1.0",
+  "description": "Tier 2 Authoring SDK for Gameplay: triggers, interactables, behavior trees, skills/moves, spawners, quest state graphs, and real headless-tickable evaluators built on @arcforge2/controller.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    },
+    "./cli": "./src/cli.js"
+  },
+  "dependencies": {
+    "@arcforge2/controller": "*",
+    "@arcforge2/core": "*",
+    "@arcforge2/gameplay": "*",
+    "@arcforge2/sdk-core": "*",
+    "@arcforge2/types": "*"
+  },
+  "files": [
+    "src",
+    "schemas",
+    "examples",
+    "API.md",
+    "verify.mjs"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "verify": "node verify.mjs --json"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "license": "MIT"
+}

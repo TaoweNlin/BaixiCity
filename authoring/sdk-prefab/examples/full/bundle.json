@@ -1,0 +1,148 @@
+{
+  "version": 2,
+  "name": "commercial-block-prefabs",
+  "seed": 42,
+  "prefabs": {
+    "shop.base": {
+      "id": "shop.base",
+      "name": "Base Corner Shopfront",
+      "category": "shopfront",
+      "origin": "center-front",
+      "tags": ["building", "commercial", "walk-in"],
+      "levels": 2,
+      "defaults": {
+        "width": 9.2,
+        "depth": 7.6,
+        "baseHeight": 4.4,
+        "levels": 1,
+        "pitch": 3.4,
+        "walkIn": true,
+        "doorWidth": 2.4,
+        "doorHeight": 2.75,
+        "counter": true,
+        "furniture": true,
+        "rooftop": true
+      },
+      "recipe": {
+        "kind": "shopfront",
+        "options": { "style": "commercial" }
+      },
+      "materials": {
+        "wall": { "baseColor": "#e7dfd3", "roughness": 0.82, "metalness": 0.0 },
+        "upperWall": { "baseColor": "#d7cfc2", "roughness": 0.85, "metalness": 0.0 },
+        "glass": { "baseColor": "#9cc3d5", "roughness": 0.08, "metalness": 0.1, "opacity": 0.42 },
+        "fascia": { "baseColor": "#283a4a", "roughness": 0.45, "metalness": 0.35 },
+        "accent": { "baseColor": "#b85c38", "roughness": 0.62, "metalness": 0.05 },
+        "wood": { "baseColor": "#7f5134", "roughness": 0.65, "metalness": 0.0 }
+      }
+    },
+    "shop.bakery": {
+      "id": "shop.bakery",
+      "name": "Neighborhood Bakery",
+      "category": "shopfront",
+      "extends": "shop.base",
+      "tags": ["bakery", "food"],
+      "defaults": {
+        "width": 10.0,
+        "levels": 2,
+        "serviceLabel": "Bakery Counter",
+        "serviceHint": "Inspect fresh loaves and pastries"
+      },
+      "materials": {
+        "accent": { "baseColor": "#c97a3e", "roughness": 0.58, "metalness": 0.04 },
+        "fascia": { "baseColor": "#4c3525", "roughness": 0.5, "metalness": 0.2 }
+      },
+      "sockets": [
+        {
+          "id": "window.display",
+          "kind": "prop",
+          "localTransform": { "position": [-2.6, 1.1, 3.85], "rotation": [0, 0, 0] },
+          "allowedTags": ["display", "pastry"]
+        }
+      ]
+    },
+    "street.lamp": {
+      "id": "street.lamp",
+      "name": "Avenue Street Lamp",
+      "category": "street-prop",
+      "origin": "floor-center",
+      "tags": ["prop", "lighting"],
+      "recipe": {
+        "kind": "street-prop",
+        "options": { "propType": "lamp", "scale": 1 }
+      },
+      "materials": {
+        "metal": { "baseColor": "#2d3942", "roughness": 0.42, "metalness": 0.85 }
+      }
+    },
+    "street.bench": {
+      "id": "street.bench",
+      "name": "Avenue Bench",
+      "category": "street-prop",
+      "origin": "floor-center",
+      "tags": ["prop", "seating"],
+      "recipe": {
+        "kind": "street-prop",
+        "options": { "propType": "bench", "scale": 1 }
+      },
+      "materials": {
+        "wood": { "baseColor": "#86573b", "roughness": 0.7, "metalness": 0.0 }
+      }
+    },
+    "outfit.courier": {
+      "id": "outfit.courier",
+      "name": "Modular Courier Outfit",
+      "category": "character-outfit",
+      "origin": "floor-center",
+      "tags": ["character", "outfit"],
+      "recipe": {
+        "kind": "character-outfit",
+        "options": { "height": 1.72, "layers": ["top", "bottom", "shoes", "outerwear"] }
+      },
+      "palette": {
+        "primary": "#2f5f73",
+        "secondary": "#d8c4a6",
+        "trim": "#d97a41"
+      }
+    },
+    "block.corner_cluster": {
+      "id": "block.corner_cluster",
+      "name": "Corner Shop & Seating Cluster",
+      "category": "composite",
+      "origin": "center",
+      "tags": ["block", "composite"],
+      "composition": [
+        { "path": "bakery", "asset": "shop.bakery", "at": [0, 0, 0], "yaw": 0 },
+        { "path": "lamp.west", "asset": "street.lamp", "at": [-5.8, 0, 5.1], "yaw": 0 },
+        { "path": "bench.front", "asset": "street.bench", "at": [3.2, 0, 5.2], "yaw": 0 }
+      ]
+    }
+  },
+  "variants": {
+    "shop.bakery.night": {
+      "id": "shop.bakery.night",
+      "base": "shop.bakery",
+      "name": "Bakery Night Lighting Variant",
+      "description": "Warm illuminated fascia sign and subtle interior glow for night scenes.",
+      "tags": ["night", "emissive"],
+      "materials": {
+        "fascia": {
+          "baseColor": "#3a291d",
+          "emissive": "#ffbe73",
+          "emissiveIntensity": 1.8
+        },
+        "glass": {
+          "baseColor": "#e7d2a8",
+          "emissive": "#ffd89e",
+          "emissiveIntensity": 0.9,
+          "opacity": 0.52
+        }
+      },
+      "palette": {
+        "mood": "warm-night"
+      }
+    }
+  },
+  "locks": [],
+  "overrides": {}
+}

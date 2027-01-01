@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcforge2.dev/schemas/camera/track.schema.json",
+  "title": "Camera Spline Track",
+  "type": "object",
+  "required": ["id", "spline", "keys"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "spline": { "enum": ["catmullrom", "cubic", "linear"] },
+    "tension": { "type": "number", "minimum": 0, "maximum": 1 },
+    "loop": { "type": "boolean" },
+    "sensorHeightMm": { "type": "number", "minimum": 1 },
+    "keys": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["t", "position", "target"],
+        "additionalProperties": false,
+        "properties": {
+          "t": { "type": "number", "minimum": 0 },
+          "position": { "$ref": "#/$defs/vec3" },
+          "target": { "$ref": "#/$defs/vec3" },
+          "up": { "$ref": "#/$defs/vec3" },
+          "rollDeg": { "type": "number" },
+          "fovDeg": { "type": "number", "minimum": 2, "maximum": 170 },
+          "focalLengthMm": { "type": "number", "minimum": 1, "maximum": 1000 },
+          "aperture": { "type": "number", "minimum": 0.5, "maximum": 64 },
+          "focusDistance": { "type": "number", "minimum": 0.01 },
+          "shutterAngleDeg": { "type": "number", "minimum": 0, "maximum": 360 },
+          "exposureBias": { "type": "number" },
+          "dofEnabled": { "type": "boolean" },
+          "motionBlurEnabled": { "type": "boolean" },
+          "rushAmount": { "type": "number", "minimum": 0, "maximum": 1 },
+          "inTangent": { "$ref": "#/$defs/vec3" },
+          "outTangent": { "$ref": "#/$defs/vec3" }
+        }
+      }
+    },
+    "tags": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "vec3": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 3,
+      "maxItems": 3
+    }
+  }
+}

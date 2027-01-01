@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcforge2.dev/schemas/gameplay/interactable.schema.json",
+  "title": "Gameplay Interactable Descriptor",
+  "type": "object",
+  "required": ["id", "kind", "position", "radius"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "kind": { "enum": ["door", "counter", "seat", "lift", "terminal", "pickup", "switch", "custom"] },
+    "prompt": { "type": "string" },
+    "position": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "yawDeg": { "type": "number" },
+    "radius": { "type": "number", "minimum": 0.1 },
+    "walkIn": { "type": "boolean" },
+    "triggerId": { "type": "string" },
+    "questEvent": { "type": "string" },
+    "vfxRef": { "type": "string" },
+    "sfxRef": { "type": "string" },
+    "statePatch": { "type": "object" },
+    "cooldown": { "type": "number", "minimum": 0 },
+    "enabled": { "type": "boolean" },
+    "tags": { "type": "array", "items": { "type": "string" } }
+  }
+}

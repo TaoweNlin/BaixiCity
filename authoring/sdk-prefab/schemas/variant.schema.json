@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcforge2.local/schemas/prefab/variant.schema.json",
+  "title": "Prefab Variant",
+  "description": "Named override variant derived from a base prefab definition.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "base"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_.-]{1,63}$"
+    },
+    "base": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_.-]{1,63}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 400
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1, "maxLength": 48 }
+    },
+    "params": {
+      "type": "object"
+    },
+    "palette": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "materials": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "baseColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$" },
+          "roughness": { "type": "number", "minimum": 0, "maximum": 1 },
+          "metalness": { "type": "number", "minimum": 0, "maximum": 1 },
+          "emissive": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$" },
+          "emissiveIntensity": { "type": "number", "minimum": 0 },
+          "opacity": { "type": "number", "minimum": 0, "maximum": 1 },
+          "textureRef": { "type": "string", "maxLength": 200 },
+          "family": { "type": "string", "maxLength": 64 }
+        }
+      }
+    },
+    "sockets": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "colliders": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "interactions": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "overrides": {
+      "type": "object"
+    }
+  }
+}

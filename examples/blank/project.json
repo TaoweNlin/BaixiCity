@@ -1,0 +1,8 @@
+{
+  "id": "arcforge2-blank",
+  "title": "ArcForge2 Blank WebGPU Example",
+  "entry": "src/main.js",
+  "engine": "^2.1.0",
+  "output": "arcforge2-blank.html",
+  "strictWebGPU": true
+}

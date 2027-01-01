@@ -1,0 +1,200 @@
+{
+  "version": 1,
+  "id": "combat-actionset-v1",
+  "name": "Cross-Proportion Combat ActionSet",
+  "seed": 108,
+  "rigs": {
+    "rig-a": {
+      "id": "rig-a",
+      "name": "Slim 1.62m",
+      "height": 1.62,
+      "shoulder": 0.138,
+      "hip": 0.071,
+      "thigh": 0.405,
+      "shin": 0.445,
+      "upper": 0.264,
+      "lower": 0.258,
+      "footFloor": 0.078
+    },
+    "rig-b": {
+      "id": "rig-b",
+      "name": "Athletic Broad 1.88m",
+      "height": 1.88,
+      "shoulder": 0.172,
+      "hip": 0.084,
+      "thigh": 0.482,
+      "shin": 0.525,
+      "upper": 0.312,
+      "lower": 0.305,
+      "footFloor": 0.091
+    }
+  },
+  "poses": {
+    "guard": {
+      "pelvis": { "height": 94, "yaw": -8 },
+      "chest": { "yaw": 10, "pitch": 6, "roll": 0 },
+      "head": { "gaze": -4, "nod": 2 },
+      "footR": { "pos": [-19, -10, 0], "toeYaw": -18, "toePitch": 0, "kneeYaw": -12 },
+      "footL": { "pos": [18, 12, 0], "toeYaw": 12, "toePitch": 0, "kneeYaw": 10 },
+      "handR": { "pos": [-28, -26, 26], "strokeAz": 20, "strokeEl": 4, "elbowPole": -10 },
+      "handL": { "pos": [22, -24, 30], "elbowPole": 10 }
+    }
+  },
+  "clips": {
+    "move-idle": {
+      "id": "move-idle",
+      "name": "Idle Guard",
+      "type": "cycle",
+      "duration": 1.0,
+      "loop": true,
+      "fps": 60,
+      "curveMode": "monotone-cubic",
+      "speed": 0,
+      "keys": [
+        { "t": 0.0, "pose": { "pelvis": { "height": 94, "yaw": -4 }, "chest": { "pitch": 4 }, "footR": { "pos": [-17, -6, 0] }, "footL": { "pos": [17, 6, 0] } } },
+        { "t": 0.5, "pose": { "pelvis": { "height": 92.2, "yaw": -4 }, "chest": { "pitch": 6 }, "footR": { "pos": [-17, -6, 0] }, "footL": { "pos": [17, 6, 0] } } },
+        { "t": 1.0, "pose": { "pelvis": { "height": 94, "yaw": -4 }, "chest": { "pitch": 4 }, "footR": { "pos": [-17, -6, 0] }, "footL": { "pos": [17, 6, 0] } } }
+      ],
+      "ikConstraints": [
+        { "effector": "footR", "mode": "plant", "start": 0, "end": 1.0, "weight": 1 },
+        { "effector": "footL", "mode": "plant", "start": 0, "end": 1.0, "weight": 1 }
+      ]
+    },
+    "move-run": {
+      "id": "move-run",
+      "name": "Forward Run Stride",
+      "type": "cycle",
+      "duration": 0.68,
+      "loop": true,
+      "fps": 60,
+      "curveMode": "monotone-cubic",
+      "speed": 4.2,
+      "keys": [
+        { "t": 0.0, "pose": { "pelvis": { "height": 91, "yaw": 6 }, "chest": { "yaw": -6, "pitch": 12 }, "footR": { "pos": [-15, 22, 0] }, "footL": { "pos": [15, -20, 12] }, "handR": { "pos": [-28, -32, -8] }, "handL": { "pos": [28, -28, 28] } } },
+        { "t": 0.17, "pose": { "pelvis": { "height": 95, "yaw": 0 }, "chest": { "yaw": 0, "pitch": 10 }, "footR": { "pos": [-15, 0, 0] }, "footL": { "pos": [15, 4, 16] }, "handR": { "pos": [-28, -34, 6] }, "handL": { "pos": [28, -34, 8] } } },
+        { "t": 0.34, "pose": { "pelvis": { "height": 91, "yaw": -6 }, "chest": { "yaw": 6, "pitch": 12 }, "footR": { "pos": [-15, -20, 12] }, "footL": { "pos": [15, 22, 0] }, "handR": { "pos": [-28, -28, 28] }, "handL": { "pos": [28, -32, -8] } } },
+        { "t": 0.51, "pose": { "pelvis": { "height": 95, "yaw": 0 }, "chest": { "yaw": 0, "pitch": 10 }, "footR": { "pos": [-15, 4, 16] }, "footL": { "pos": [15, 0, 0] }, "handR": { "pos": [-28, -34, 8] }, "handL": { "pos": [28, -34, 6] } } },
+        { "t": 0.68, "pose": { "pelvis": { "height": 91, "yaw": 6 }, "chest": { "yaw": -6, "pitch": 12 }, "footR": { "pos": [-15, 22, 0] }, "footL": { "pos": [15, -20, 12] }, "handR": { "pos": [-28, -32, -8] }, "handL": { "pos": [28, -28, 28] } } }
+      ],
+      "rootMotion": [
+        { "t": 0.34, "dx": 0, "dy": 0, "dz": 1.43, "dyaw": 0 },
+        { "t": 0.68, "dx": 0, "dy": 0, "dz": 1.43, "dyaw": 0 }
+      ],
+      "events": [
+        { "t": 0.0, "type": "footstep", "payload": { "foot": "R" } },
+        { "t": 0.34, "type": "footstep", "payload": { "foot": "L" } }
+      ]
+    },
+    "attack-slash": {
+      "id": "attack-slash",
+      "name": "Horizontal Slash",
+      "type": "action",
+      "duration": 0.72,
+      "loop": false,
+      "fps": 60,
+      "curveMode": "monotone-cubic",
+      "keys": [
+        { "t": 0.0, "pose": { "pelvis": { "height": 93, "yaw": -14 }, "chest": { "yaw": -28, "pitch": 8 }, "footR": { "pos": [-20, -14, 0] }, "footL": { "pos": [18, 14, 0] }, "handR": { "pos": [-38, -20, -10], "strokeAz": -60, "strokeEl": 18 } } },
+        { "t": 0.22, "pose": { "pelvis": { "height": 89, "yaw": 12 }, "chest": { "yaw": 26, "pitch": 14 }, "footR": { "pos": [-18, -8, 0] }, "footL": { "pos": [18, 20, 0] }, "handR": { "pos": [16, -18, 38], "strokeAz": 65, "strokeEl": -4 } } },
+        { "t": 0.45, "pose": { "pelvis": { "height": 90, "yaw": 16 }, "chest": { "yaw": 30, "pitch": 12 }, "footR": { "pos": [-18, -6, 0] }, "footL": { "pos": [18, 18, 0] }, "handR": { "pos": [26, -24, 30], "strokeAz": 85, "strokeEl": -8 } } },
+        { "t": 0.72, "pose": { "pelvis": { "height": 94, "yaw": -4 }, "chest": { "yaw": 0, "pitch": 4 }, "footR": { "pos": [-17, -6, 0] }, "footL": { "pos": [17, 6, 0] }, "handR": { "pos": [-26, -34, 18], "strokeAz": 0, "strokeEl": 0 } } }
+      ],
+      "rootMotion": [
+        { "t": 0.22, "dx": 0, "dy": 0, "dz": 0.48, "dyaw": 0 },
+        { "t": 0.45, "dx": 0, "dy": 0, "dz": 0.14, "dyaw": 0 }
+      ],
+      "events": [
+        { "t": 0.16, "type": "vfx.arc", "payload": { "preset": "slash-wide" } },
+        { "t": 0.22, "type": "hit.active", "payload": { "radius": 1.6, "arc": 110 } },
+        { "t": 0.34, "type": "hit.end", "payload": {} }
+      ],
+      "cancelWindows": [
+        { "id": "dodge-cancel", "start": 0.28, "end": 0.68, "tags": ["dodge", "step"] },
+        { "id": "chain-cancel", "start": 0.38, "end": 0.66, "tags": ["chain", "attack"] }
+      ]
+    },
+    "hit-react": {
+      "id": "hit-react",
+      "name": "Light Stagger Hit React",
+      "type": "reaction",
+      "duration": 0.45,
+      "loop": false,
+      "fps": 60,
+      "curveMode": "monotone-cubic",
+      "keys": [
+        { "t": 0.0, "pose": { "pelvis": { "height": 93 }, "chest": { "pitch": -14, "roll": 6 }, "head": { "nod": -12 } } },
+        { "t": 0.18, "pose": { "pelvis": { "height": 88 }, "chest": { "pitch": -22, "roll": 10 }, "head": { "nod": -18 }, "footR": { "pos": [-19, -16, 0] }, "footL": { "pos": [19, 10, 0] } } },
+        { "t": 0.45, "pose": { "pelvis": { "height": 94 }, "chest": { "pitch": 4, "roll": 0 }, "head": { "nod": 0 } } }
+      ],
+      "rootMotion": [
+        { "t": 0.18, "dx": 0, "dy": 0, "dz": -0.35, "dyaw": 0 }
+      ],
+      "cancelWindows": [
+        { "id": "evade-recovery", "start": 0.3, "end": 0.45, "tags": ["dodge"] }
+      ]
+    },
+    "dodge-step": {
+      "id": "dodge-step",
+      "name": "Quick Side Dodge",
+      "type": "dodge",
+      "duration": 0.42,
+      "loop": false,
+      "fps": 60,
+      "curveMode": "monotone-cubic",
+      "keys": [
+        { "t": 0.0, "pose": { "pelvis": { "height": 90 }, "chest": { "pitch": 18, "roll": -10 }, "footR": { "pos": [-22, -6, 0] }, "footL": { "pos": [14, 4, 8] } } },
+        { "t": 0.2, "pose": { "pelvis": { "height": 82 }, "chest": { "pitch": 26, "roll": -18 }, "footR": { "pos": [-26, 0, 10] }, "footL": { "pos": [22, 0, 6] } } },
+        { "t": 0.42, "pose": { "pelvis": { "height": 94 }, "chest": { "pitch": 4, "roll": 0 }, "footR": { "pos": [-17, -6, 0] }, "footL": { "pos": [17, 6, 0] } } }
+      ],
+      "rootMotion": [
+        { "t": 0.28, "dx": -1.65, "dy": 0, "dz": 0.2, "dyaw": 0 }
+      ],
+      "events": [
+        { "t": 0.02, "type": "invuln.start", "payload": {} },
+        { "t": 0.26, "type": "invuln.end", "payload": {} }
+      ],
+      "cancelWindows": [
+        { "id": "attack-counter", "start": 0.26, "end": 0.42, "tags": ["attack"] }
+      ]
+    }
+  },
+  "blendTrees": {
+    "locomotion-1d": {
+      "id": "locomotion-1d",
+      "name": "Speed 1D Locomotion",
+      "type": "1d",
+      "param": "speed",
+      "nodes": [
+        { "id": "idle", "clipId": "move-idle", "threshold": 0.0 },
+        { "id": "run", "clipId": "move-run", "threshold": 4.2 }
+      ]
+    }
+  },
+  "stateMachines": {
+    "combat-fsm": {
+      "id": "combat-fsm",
+      "name": "Combat State Machine",
+      "initial": "move",
+      "profile": "rig-a",
+      "parameters": { "speed": 0 },
+      "states": {
+        "move": { "type": "blendTree", "blendTreeId": "locomotion-1d", "loop": true },
+        "attack": { "type": "clip", "clipId": "attack-slash", "loop": false },
+        "hit-react": { "type": "clip", "clipId": "hit-react", "loop": false },
+        "dodge": { "type": "clip", "clipId": "dodge-step", "loop": false }
+      },
+      "transitions": [
+        { "id": "move-to-attack", "from": "move", "to": "attack", "trigger": "attack", "duration": 0.1, "priority": 10 },
+        { "id": "attack-to-dodge", "from": "attack", "to": "dodge", "trigger": "dodge", "cancelTag": "dodge", "duration": 0.08, "priority": 20 },
+        { "id": "any-to-hit", "from": "*", "to": "hit-react", "trigger": "hit", "duration": 0.06, "priority": 30 },
+        { "id": "hit-to-dodge", "from": "hit-react", "to": "dodge", "trigger": "dodge", "cancelTag": "dodge", "duration": 0.08, "priority": 25 },
+        { "id": "move-to-dodge", "from": "move", "to": "dodge", "trigger": "dodge", "duration": 0.08, "priority": 15 },
+        { "id": "attack-exit", "from": "attack", "to": "move", "exitTime": 1.0, "duration": 0.14 },
+        { "id": "hit-exit", "from": "hit-react", "to": "move", "exitTime": 1.0, "duration": 0.15 },
+        { "id": "dodge-exit", "from": "dodge", "to": "move", "exitTime": 1.0, "duration": 0.12 }
+      ]
+    }
+  },
+  "locks": [],
+  "overrides": {}
+}

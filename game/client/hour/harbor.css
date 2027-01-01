@@ -1,0 +1,217 @@
+/* B–07 is a separate operation, not a fifth commission. */
+#stage .portTag{isolation:isolate;display:flex;align-items:center;justify-content:center;position:relative;min-width:12.1em;min-height:3.3em;gap:.45em;padding:.28em 1.22em .27em .64em;color:white;text-shadow:0 1px 2px #061639a3;filter:drop-shadow(0 .28em .44em #04132b61);overflow:hidden;clip-path:polygon(.54em 0,100% 0,100% calc(100% - .72em),calc(100% - .72em) 100%,0 100%,0 .54em);background:linear-gradient(115deg,#135064,#133552 57%,#112542);border-top:1px solid #d1f6ff92;border-bottom:.18em solid #6ea7c7;transition:translate .2s ease,filter .2s ease}
+#stage .portTag:before{content:'';position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(123deg,#f9c86f50 0 .16em,transparent .16em .42em) top right/.85em 100% no-repeat,linear-gradient(122deg,transparent 22%,#3dffa722 22.5%,transparent 80%)}
+#stage .portTag svg{width:3.82em;height:2.68em;overflow:visible;filter:drop-shadow(.1em .16em .1em #02142866);transition:scale .31s cubic-bezier(.18,1.3,.33,1),rotate .32s}
+#stage .portTag small,#stage .portTag b{display:block;text-align:left;line-height:1.25}
+#stage .portTag small{font:700 .61em/1.28 var(--display);letter-spacing:.104em;color:#ffcf80}
+#stage .portTag b{font-weight:850;font-size:1.14em;letter-spacing:.08em}
+#stage .portTag kbd{margin-left:.65em;font-size:.8em}
+#stage .portTag:hover,#stage .portTag:focus-visible{filter:brightness(1.22);translate:0 -.21em}
+#stage .portTag:is(:hover,:focus-visible) svg{scale:1.12;rotate:-6deg}
+#stage .portTag>.gloss{pointer-events:none}
+#stage .portTag:hover>.gloss{animation:harbor-sweep .5s ease-out}
+@keyframes harbor-sweep{from{transform:translateX(-140%) skewX(-24deg)}to{transform:translateX(190%) skewX(-24deg)}}
+#fieldTransfer{position:fixed;inset:0;z-index:48;background:linear-gradient(114deg,#061429f5,#0c2235fa 58%,#0e394bfa),#071b35;color:#fff;display:grid;place-items:center;pointer-events:auto}
+#fieldTransfer>div{position:relative;display:grid;gap:.3rem;min-width:min(22rem,77vw);padding-left:1.4rem;border-left:3px solid #82e9e4}
+#fieldTransfer i{position:absolute;background:repeating-linear-gradient(125deg,#86faff 0 .44em,transparent .44em .84em);width:3.06em;height:.64em;right:0;bottom:0;animation:harbor-transfer .73s linear infinite}
+#fieldTransfer em{color:#8cefeb;font:800 .95rem/1.5 var(--display);letter-spacing:.19em}
+#fieldTransfer strong{font-size:2.7rem;line-height:1.22;letter-spacing:.054em;font-weight:900}
+#fieldTransfer small{font-size:1rem;color:#d0dbef;padding-right:4em}
+@keyframes harbor-transfer{to{background-position:1.025em 0}}
+#play #raidUi{z-index:3;--blue:#89f7e5;--amber:#ffbe6c}
+#play #raidUi .r-town{display:none}
+#play #raidUi button{gap:.26em}
+#play #raidUi button:not([class]){gap:.29em}
+#play #tpsUi button{pointer-events:auto}
+body[data-raid] #play #tpsUi .arsenal{display:none!important}
+body[data-raid] #hud #bx-frame-rate{top:auto;bottom:1.1rem;left:1.6rem}
+body[data-tps] #launchKey,body[data-tps] #mobility{display:none!important}
+#stage #hud.depot #tpsUi{display:none}
+#play #tpsUi .arsenal:not(.stop){position:absolute;top:calc(4.5% + 4.55rem);right:3.2%;left:auto;padding:.36em .77em .35em .52em;font-size:clamp(12px,.9rem,18px);letter-spacing:.054em;line-height:1.2;color:#fff;background:linear-gradient(103deg,#113045ec,#0915309f);border-radius:0;border:none;border-right:2px solid #7dfaf2;clip-path:polygon(.42em 0,100% 0,100% 100%,0 100%,0 .44em);gap:.42em;align-items:center}
+#play #tpsUi .arsenal svg{width:2.2em;color:#9cf7e8}
+#play #tpsUi .arsenal kbd{color:#dceaf9;font-size:.82em}
+#play #tpsUi .arsenal:hover{background:#135b6e}
+#play #tpsUi .arsenal.stop{border-radius:0;clip-path:var(--slope);background:#081d35cd}
+#play #tpsUi .tps-slots button{display:grid}
+body[data-raid=play] #play #tpsUi .tps-slots button{pointer-events:none}
+@media(pointer:coarse),(max-width:900px){
+ #play #tpsUi .arsenal kbd,#stage .portTag kbd{display:none}
+ #play #tpsUi .arsenal:not(.stop){top:calc(2.9vh + 55px);padding:.44em .77em;min-height:40px}
+ #stage .portTag{font-size:12px;min-width:auto;min-height:39px;gap:.2em}
+ #stage .portTag svg{width:3em;height:2.52em}
+ #stage .campaign .toptools{gap:.59em}
+ #stage .portTag b{font-size:1em}
+}
+@media(max-width:560px){
+ #stage .portTag{padding:.43em .93em .42em .44em}
+ #stage .portTag small,#stage .portTag kbd,#stage .campaign .coins3 .ico{display:none}
+ #stage .portTag svg{width:2.25em;height:2.1em}
+ #stage .campaign .toptools{gap:.46em}
+ #stage .campaign .portTag b{letter-spacing:0;font-size:11.5px}
+ #stage .campaign header .strip small{display:none}
+ #play #tpsUi .arsenal:not(.stop){top:calc(2.9vh + 48px);min-width:44px;justify-content:center}
+ #play #tpsUi .arsenal span{display:none}
+}
+@media(max-width:390px){#stage .campaign .portTag svg{display:none}#stage .portTag{padding-inline:.66em}}
+@media(prefers-reduced-motion:reduce){#fieldTransfer i,#stage .portTag .gloss{animation:none!important}}
+
+#modal .dualSave .deskLink{font-weight:700;color:#85f0e3;margin-right:auto;min-height:42px;gap:.42rem;padding:0 .45em;border-bottom:1px solid #83f1de5e}
+#modal .dualSave .deskLink:hover{color:#ffd683}
+#modal .recordActions.dualSave{flex-wrap:wrap;gap:.72rem}
+@media(max-width:560px){
+ #modal .dualSave .deskLink{font-size:12px;padding:0 .16em}
+ #modal .recordActions.dualSave .ico{display:none}
+ #modal .recordActions.dualSave{gap:.52rem}
+ #modal .recordActions.dualSave :is(.outline,.mainbtn){padding-inline:.74rem}
+}
+
+/* The briefing, HUD and start buttons share the Blue Hour cut, focus and rhythm. */
+#play #raidUi button:focus-visible{outline:2px solid #ffdf97;outline-offset:3px}
+#play #raidUi :is(.r-text,.r-ghost,.r-select button,.r-section button,.r-heat button){
+ border-radius:0;clip-path:polygon(.38em 0,100% 0,100% calc(100% - .46em),calc(100% - .46em) 100%,0 100%,0 .38em);
+ box-shadow:inset 0 1px #b1e2ee16;transition:filter .16s,translate .22s cubic-bezier(.2,.95,.4,1),color .15s,background .17s}
+#play #raidUi :is(.r-text,.r-ghost,.r-select button,.r-section button,.r-heat button):focus-visible{box-shadow:inset 0 0 0 2px #ffe8ab}
+#play #raidUi .r-select button{background-image:repeating-linear-gradient(119deg,transparent 0 4px,#badbff08 4px 5px),linear-gradient(136deg,#a1e4f513,transparent 65%)}
+#play #raidUi .r-select .r-gun{filter:drop-shadow(1px 3px 1px #020e2390);transition:transform .2s}
+#play #raidUi .r-select button.editing .r-gun{transform:translateY(-3%) rotate(-12deg)}
+#play #raidUi .r-select button.editing{background-image:linear-gradient(136deg,#fac06f36,transparent 80%)}
+#play #raidUi .r-gold{isolation:isolate;overflow:hidden;position:relative}
+#play #raidUi .r-gold:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 42%,#ffffff9a 54%,transparent 68%);transform:translateX(-134%);pointer-events:none}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+ #play #raidUi :is(.r-text,.r-ghost,.r-select button,.r-heat button,.r-section button):hover{translate:0 -.14em;filter:brightness(1.14)}
+ #play #raidUi .r-select button:hover .r-gun{transform:translateY(-5%) rotate(-13deg) scale(1.06)}
+ #play #raidUi .r-gold:hover:before{animation:harbor-sweep .56s ease-in-out}
+}
+@media (prefers-reduced-motion:no-preference){
+ #play #raidUi :is(.r-copy,.r-kit,.r-bottom,.r-dialog,.r-profile,.r-picker){animation:port-dock .35s cubic-bezier(.16,.94,.28,1) backwards}
+ #play #raidUi :is(.r-kit,.r-picker){animation-delay:.045s}
+ #play #raidUi .r-bottom{animation-delay:.085s}
+ @keyframes port-dock{from{opacity:0;translate:-1.2em 0}}
+}
+/* Leave the centre free for sight and aim. Each thumb has a consistent hit region. */
+@media(pointer:coarse),(max-width:810px){
+ body[data-raid=play] #play{--rcell:clamp(44px,11.7vh,55px);--rstep:calc(var(--rcell) + 6px);--rfoot:max(12px,env(safe-area-inset-bottom));--redge:max(12px,env(safe-area-inset-right));--rleft:max(14px,env(safe-area-inset-left));--rhead:max(11px,env(safe-area-inset-top))}
+ body[data-raid=play] #play #tpsUi .tps-ammo{top:var(--rhead);bottom:auto;right:calc(var(--redge) + var(--rstep));transform:scale(.85);transform-origin:right top;min-width:123px;padding:3px 9px;border-radius:0}
+ body[data-raid=play] #play #tpsUi .tps-count small{font-size:16px}
+ body[data-raid=play] #play #tpsUi .tps-touch{width:auto;right:var(--redge);bottom:var(--rfoot);display:grid;grid-template-columns:repeat(2,var(--rcell));gap:6px}
+ body[data-raid=play] #play #raidUi .r-mobile{bottom:calc(var(--rfoot) + 2 * var(--rstep));right:var(--redge);display:grid;grid-template-columns:repeat(3,var(--rcell));gap:6px}
+ body[data-raid=play] #play #raidUi .r-mobile [data-r=pause]{position:fixed;top:var(--rhead);right:var(--redge);font:bold 17px/1 Arial;background-color:#10253ee6}
+ body[data-raid=play] #play #stage.touch #touch .touchActions{display:flex;bottom:var(--rfoot);right:calc(var(--redge) + 2 * var(--rstep))}
+ body[data-raid=play] #play :is(#stage.touch #touch #fast,#raidUi .r-mobile button,#tpsUi .tps-touch button){
+  display:flex!important;justify-content:center;flex-direction:column;align-items:center;width:var(--rcell);height:var(--rcell);min-width:0;min-height:0;gap:2px;padding:0;touch-action:none;pointer-events:auto;
+  text-align:center;line-height:1.1;font-size:12px;font-weight:650;letter-spacing:.03em;color:#fff;background:linear-gradient(150deg,#143650cc,#0c1f36e3 78%);
+  border-radius:0;clip-path:polygon(6px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 6px);border:1px solid #aedbf472;
+  border-bottom:2px solid #93c7df;box-shadow:inset 0 1px #e7faff25}
+ body[data-raid=play] #play #stage.touch #touch #fast{height:calc(var(--rstep) + var(--rcell));background:linear-gradient(162deg,#142e46ba,#155362c9);border-color:#a4f8f4a8}
+ body[data-raid=play] #play #stage.touch #touch #fast .ico{width:20px;height:20px}
+ body[data-raid=play] #play #stage.touch #touch #fast span{font-size:11px}
+ body[data-raid=play] #play #tpsUi .tps-touch [data-press]{background:linear-gradient(135deg,#ffe59c,#ffb75b);color:#1f2432;border-bottom:3px solid #ff9342;font-weight:900;font-size:14px}
+ body[data-raid=play] #play #tpsUi.sighted .tps-touch [data-cmd=aimTap]{background:#1e5b66;border-color:#72f3df}
+ body[data-raid=play] #play :is(#stage.touch #touch #fast,#raidUi .r-mobile button,#tpsUi .tps-touch button):active{filter:brightness(1.53);transform:scale(.94)}
+ body[data-raid=play] #play #hud #stick{bottom:var(--rfoot);left:var(--rleft);width:clamp(90px,24vh,116px)}
+ #play #raidUi .r-vitals{bottom:calc(var(--rfoot) + clamp(90px,24vh,116px) + 9px);left:var(--rleft);transform:scale(.8);min-width:15.7em}
+ #play #raidUi .r-task{top:var(--rhead);left:var(--rleft)}
+ #play #raidUi .r-boss{top:var(--rhead);left:50%;right:auto;transform:translateX(-50%);width:min(34vw,32em)}
+ #play #raidUi .r-comms{bottom:var(--rfoot);left:48%;padding:.35em 1.44em;font-size:12px;line-height:1.4;max-width:calc(100vw - 370px)}
+ #play #raidUi .r-prompt{bottom:21%}
+ body[data-raid] #play #hud #bx-frame-rate{top:30%;left:var(--rleft);bottom:auto}
+ #play #raidUi .r-topright{right:max(3vw,env(safe-area-inset-right));top:max(2.3vh,env(safe-area-inset-top));gap:.45em}
+ #play #raidUi .r-topright button{min-height:34px;padding:.46em .72em}
+ #play #raidUi .r-dialog .r-manual{display:none}
+ #play #raidUi :is(.r-start,.r-choice) button{min-height:41px}
+ #play #raidUi :is(.r-heat,.r-section) button{min-height:28px;padding-inline:.92em}
+ #play #raidUi .r-select button{min-height:68px}
+}
+@media (pointer:coarse) and (max-width:710px),(max-width:590px){
+ body[data-raid=play] #play{--rcell:clamp(44px,12vw,50px);--redge:max(8px,env(safe-area-inset-right));--rleft:max(8px,env(safe-area-inset-left))}
+ #play #raidUi .r-task{font-size:10.5px;min-width:14em;max-width:53vw}
+ #play #raidUi .r-boss{top:calc(var(--rhead) + 74px);width:min(88vw,350px)}
+ #play #raidUi .r-comms{top:calc(var(--rhead) + 150px);left:50%;bottom:auto;max-width:90vw}
+ #play #raidUi .r-vitals{bottom:calc(var(--rfoot) + 130px);font-size:10.5px}
+ #play #raidUi .r-prompt{bottom:calc(var(--rfoot) + 4 * var(--rstep) + 11px)}
+ #play #raidUi .r-sheet{padding-bottom:max(3vh,env(safe-area-inset-bottom));gap:1.26em}
+}
+@media(orientation:landscape) and (max-height:540px){
+ #play #raidUi .r-sheet{left:max(3.6vw,env(safe-area-inset-left));width:min(45vw,38em);padding:3.2vh 0 2.2vh;gap:.47em}
+ #play #raidUi .r-copy :is(.r-slug,.r-path),#play #raidUi .r-sheet .r-series{display:none}
+ #play #raidUi .r-intro .r-copy h1{font-size:2.8em!important}
+ #play #raidUi .r-copy p{margin:.4em 0;line-height:1.48;font-size:1em}
+ #play #raidUi .r-kit{padding:.48em 0}
+ #play #raidUi .r-heat span{letter-spacing:0}
+ #play #raidUi .r-select{margin:.48em 0}
+ #play #raidUi .r-start{margin-top:.55em}
+ #play #raidUi .r-topright{max-width:46vw}
+ #play #raidUi .r-dialog .r-kicker{margin:1em 0 .56em}
+ #play #raidUi .r-dialog p,#play #raidUi .r-check{margin:.78em 0}
+ #play #raidUi .r-dialog{margin:1em 6vw}
+ #play #raidUi .r-choice{margin-top:1em}
+}
+@media(orientation:landscape) and (max-width:710px){
+ #play #raidUi .r-comms{top:auto;bottom:var(--rfoot);left:46%;max-width:calc(100vw - 320px);font-size:11px}
+ #play #raidUi .r-task{max-width:30vw}
+ #play #raidUi .r-boss{width:32vw;top:var(--rhead);font-size:10px}
+ #play #raidUi .r-vitals{bottom:calc(var(--rfoot) + 94px)}
+ #play #raidUi .r-prompt{bottom:25%}
+ #play #raidUi .r-sheet{width:49vw}
+ #play #raidUi .r-sheet .r-copy .r-kicker{display:none}
+ #play #raidUi .r-topright{max-width:42vw}
+}
+
+html:lang(en) #play #raidUi .r-model:after{content:"↔   Drag to rotate　·　Scroll to zoom"}
+html:lang(en) #play #raidUi .r-sidearm b{margin-right:.42em}
+html:lang(en) #play #raidUi .r-identify :is(p,h3){letter-spacing:0}
+@media(max-height:384px) and (orientation:landscape){
+ #play #raidUi .r-sheet{padding-top:1.8vh;gap:.26em}
+ #play #raidUi .r-copy .r-kicker{display:none}
+ #play #raidUi .r-copy p{margin:0 0 .21em}
+ #play #raidUi .r-kit{padding-block:.28em}
+ #play #raidUi .r-select .r-gun{height:2.21em}
+ #play #raidUi .r-select{margin:.35em 0}
+ #play #raidUi .r-intro .r-copy h1{font-size:2.26em!important}
+}
+/* English labels use natural word spacing. Avoid stretching the weapon picker. */
+html:lang(en) #play #raidUi :is(.r-copy h1,.r-dialog h2,.r-profile h1){letter-spacing:-.034em;line-height:1.12}
+html:lang(en) #play #raidUi .r-copy h1{font-size:4.1em}
+html:lang(en) #play #raidUi .r-profile h1{font-size:3.8em}
+html:lang(en) #play #raidUi :is(.r-copy .r-slug,.r-profile .r-slug){letter-spacing:.22em}
+html:lang(en) #play #raidUi :is(.r-text,.r-section,.r-heat,.r-copy p,.r-picker button,.r-id,.r-task,.r-path,.r-sidearm,.r-live .r-prompt,.r-boss strong){letter-spacing:0}
+html:lang(en) #play #raidUi .r-select button span{font-size:.91em;letter-spacing:0}
+html:lang(en) #play #raidUi .r-manual{gap:.76em .92em}
+html:lang(en) #play #raidUi .r-picker button{padding-inline:.55em}
+html:lang(en) #play #raidUi .r-select button small{font-size:.79em}
+html:lang(en) #play #raidUi .r-boss strong{font-size:1.2em}
+html:lang(en) #play #raidUi .r-heat span{white-space:nowrap}
+@media(pointer:coarse),(max-width:810px){
+ #play #raidUi :is(.r-contact kbd,.r-prompt kbd,.r-heal kbd,.r-deploy,.r-start kbd){display:none}
+ html:lang(en) body[data-raid=play] #play :is(#raidUi .r-mobile button,#tpsUi .tps-touch button){font-size:10.5px;letter-spacing:-.025em}
+ html:lang(en) body[data-raid=play] #play #raidUi .r-mobile [data-raid-shoulder]{font-size:10px}
+ html:lang(en) #play #raidUi .r-boss i{display:none}
+ html:lang(en) #play #raidUi .r-boss p{font-size:10px}
+}
+@media(max-width:690px){
+ html:lang(en) #play #raidUi .r-heat button{padding-inline:.63em}
+ html:lang(en) #play #raidUi .r-section span{font-size:0}
+ html:lang(en) #play #raidUi .r-select button small{display:block}
+ html:lang(en) #play #raidUi :is(.r-sidearm,.r-path){font-size:.88em}
+ html:lang(en) #play #raidUi .r-select button span{line-height:1.08}
+ html:lang(en) #play #raidUi .r-intro .r-copy h1{font-size:3.5em!important}
+ html:lang(en) #play #raidUi .r-choice :is(.r-ghost,.r-gold){padding-inline:.85em}
+}
+
+#stage .tourSheet .tourpick .portCover{position:absolute;inset:0;width:100%;height:100%;z-index:-2;transition:scale .45s var(--snap)}
+#stage .tourSheet .tourpick:is(:hover,:focus-visible) .portCover{scale:1.12}
+#stage .tourpick[data-action=harbor]:before{background:linear-gradient(20deg,#071530eb,#0b30553b 54%,transparent 80%)}
+
+#stage .campaign .jobsShort{display:none}
+#stage .campaign :is(.jobsShort,.jobsWide){font-weight:inherit}
+@media(max-width:485px){
+ #stage .campaign .jobsWide,#stage .campaign header .back kbd{display:none}
+ #stage .campaign .jobsShort{display:inline}
+ #stage .campaign header .back{min-width:44px;gap:.2em;padding-inline:.64em}
+ #stage .campaign .portTag{min-height:44px}
+ #stage .campaign header .strip{gap:.36em}
+}
+@media(max-width:367px){
+ #stage .campaign header .back .ico{display:none}
+ #stage .campaign header .strip>span{letter-spacing:0}
+}

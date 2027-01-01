@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcforge2.dev/schemas/vfx/force-field.schema.json",
+  "title": "VFX Force Field Descriptor",
+  "type": "object",
+  "required": ["id", "kind"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "kind": { "enum": ["directional", "radial", "vortex", "curl", "drag"] },
+    "origin": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "axis": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "strength": { "type": "number" },
+    "radius": { "type": "number", "minimum": 0.001 },
+    "falloff": { "type": "number", "minimum": 0 },
+    "frequency": { "type": "number", "minimum": 0.001 },
+    "phase": { "type": "number" },
+    "enabled": { "type": "boolean" }
+  }
+}

@@ -1,0 +1,346 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcforge2.local/schemas/world.schema.json",
+  "title": "ArcForge 2.0 World Document",
+  "type": "object",
+  "required": ["version", "id", "seed", "bounds", "terrain", "districts", "roads", "parcels", "buildings"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": "2.0" },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9._-]{1,63}$" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "seed": {
+      "oneOf": [
+        { "type": "integer", "minimum": 0 },
+        { "type": "string", "minLength": 1, "maxLength": 128 }
+      ]
+    },
+    "bounds": {
+      "type": "object",
+      "required": ["minX", "minZ", "maxX", "maxZ"],
+      "additionalProperties": false,
+      "properties": {
+        "minX": { "type": "number" },
+        "minZ": { "type": "number" },
+        "maxX": { "type": "number" },
+        "maxZ": { "type": "number" }
+      }
+    },
+    "terrain": {
+      "type": "object",
+      "required": ["baseElevation"],
+      "additionalProperties": false,
+      "properties": {
+        "baseElevation": { "type": "number" },
+        "slopeX": { "type": "number" },
+        "slopeZ": { "type": "number" },
+        "tileSize": { "type": "number", "exclusiveMinimum": 0 },
+        "cutouts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "x", "z", "w", "d"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string" },
+              "kind": { "type": "string" },
+              "x": { "type": "number" },
+              "z": { "type": "number" },
+              "w": { "type": "number", "exclusiveMinimum": 0 },
+              "d": { "type": "number", "exclusiveMinimum": 0 },
+              "yaw": { "type": "number" }
+            }
+          }
+        }
+      }
+    },
+    "districts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "purpose", "outline"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string" },
+          "purpose": { "type": "string", "enum": ["commercial", "residential", "mixed", "civic", "park", "industrial", "transit"] },
+          "style": { "type": "string" },
+          "outline": { "$ref": "#/$defs/ring" },
+          "palette": { "type": "object" },
+          "hasPlaza": { "type": "boolean" }
+        }
+      }
+    },
+    "roads": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "width", "points"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string" },
+          "kind": { "type": "string", "enum": ["arterial", "collector", "local", "alley", "promenade"] },
+          "width": { "type": "number", "exclusiveMinimum": 0 },
+          "walkWidth": { "type": "number", "minimum": 0 },
+          "carriageRatio": { "type": "number", "minimum": 0, "maximum": 1 },
+          "points": {
+            "type": "array",
+            "minItems": 2,
+            "items": { "$ref": "#/$defs/vec2" }
+          },
+          "lanes": { "type": "integer", "minimum": 0, "maximum": 8 },
+          "speedLimit": { "type": "number", "minimum": 0 },
+          "crosswalks": { "type": "array", "items": { "type": "object" } }
+        }
+      }
+    },
+    "parcels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "districtId", "outline"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "districtId": { "type": "string", "minLength": 1 },
+          "use": { "type": "string" },
+          "outline": { "$ref": "#/$defs/ring" },
+          "holes": { "type": "array", "items": { "$ref": "#/$defs/ring" } },
+          "setback": { "type": "number", "minimum": 0 }
+        }
+      }
+    },
+    "buildings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "districtId", "outline", "floors", "floorHeight"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string" },
+          "districtId": { "type": "string", "minLength": 1 },
+          "parcelId": { "type": "string" },
+          "use": { "type": "string", "enum": ["shop", "cafe", "bakery", "bookshop", "office", "residential", "civic", "gallery", "hotel", "warehouse", "kiosk"] },
+          "roof": { "type": "string", "enum": ["flat", "gable", "hip", "green", "shed", "glass", "dome"] },
+          "floors": { "type": "integer", "minimum": 1, "maximum": 120 },
+          "floorHeight": { "type": "number", "exclusiveMinimum": 0, "maximum": 12 },
+          "baseElevation": { "type": "number" },
+          "outline": { "$ref": "#/$defs/ring" },
+          "holes": { "type": "array", "items": { "$ref": "#/$defs/ring" } },
+          "walkIn": { "type": "boolean" },
+          "wallThickness": { "type": "number", "exclusiveMinimum": 0, "maximum": 2 },
+          "palette": {
+            "type": "object",
+            "additionalProperties": { "type": "string" }
+          },
+          "prefabRef": { "type": "string" },
+          "doors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "edgeIndex", "offset", "width", "height"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "type": "string", "minLength": 1 },
+                "edgeIndex": { "type": "integer", "minimum": 0 },
+                "offset": { "type": "number", "minimum": 0, "maximum": 1 },
+                "width": { "type": "number", "exclusiveMinimum": 0.4, "maximum": 12 },
+                "height": { "type": "number", "exclusiveMinimum": 1.6, "maximum": 8 },
+                "kind": { "type": "string", "enum": ["main", "service", "side", "double"] }
+              }
+            }
+          },
+          "thresholds": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "x", "z", "w", "d"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "type": "string" },
+                "x": { "type": "number" },
+                "z": { "type": "number" },
+                "w": { "type": "number", "exclusiveMinimum": 0 },
+                "d": { "type": "number", "exclusiveMinimum": 0 },
+                "yaw": { "type": "number" }
+              }
+            }
+          },
+          "interior": {
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+              "floorHeight": { "type": "number" },
+              "ceilingHeight": { "type": "number" },
+              "fixtures": { "type": "array", "items": { "type": "object" } }
+            }
+          }
+        }
+      }
+    },
+    "plazas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "outline"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "districtId": { "type": "string" },
+          "outline": { "$ref": "#/$defs/ring" }
+        }
+      }
+    },
+    "ecology": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "x", "z"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "kind": { "type": "string" },
+          "x": { "type": "number" },
+          "z": { "type": "number" },
+          "radius": { "type": "number", "exclusiveMinimum": 0 },
+          "scale": { "type": "number", "exclusiveMinimum": 0 },
+          "yaw": { "type": "number" },
+          "prefabRef": { "type": "string" }
+        }
+      }
+    },
+    "trafficLanes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "roadId", "direction", "width", "points"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "roadId": { "type": "string" },
+          "direction": { "type": "string", "enum": ["forward", "backward"] },
+          "width": { "type": "number", "exclusiveMinimum": 0 },
+          "speedLimit": { "type": "number", "minimum": 0 },
+          "points": { "type": "array", "minItems": 2, "items": { "$ref": "#/$defs/vec2" } }
+        }
+      }
+    },
+    "pedestrianPaths": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "width", "points"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "kind": { "type": "string", "enum": ["sidewalk", "crosswalk", "plaza", "interior", "promenade"] },
+          "width": { "type": "number", "exclusiveMinimum": 0 },
+          "points": { "type": "array", "minItems": 2, "items": { "$ref": "#/$defs/vec2" } }
+        }
+      }
+    },
+    "interactions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "x", "y", "z"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "kind": { "type": "string" },
+          "label": { "type": "string" },
+          "buildingId": { "type": "string" },
+          "x": { "type": "number" },
+          "y": { "type": "number" },
+          "z": { "type": "number" },
+          "yaw": { "type": "number" },
+          "radius": { "type": "number", "exclusiveMinimum": 0 },
+          "prompt": { "type": "string" }
+        }
+      }
+    },
+    "nav": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "unit": { "type": "number", "exclusiveMinimum": 0 },
+        "seed": {
+          "type": "object",
+          "required": ["x", "z"],
+          "additionalProperties": false,
+          "properties": {
+            "x": { "type": "number" },
+            "z": { "type": "number" }
+          }
+        }
+      }
+    },
+    "streaming": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sectorSize": { "type": "number", "exclusiveMinimum": 0 },
+        "lodDistances": {
+          "type": "array",
+          "prefixItems": [
+            { "type": "number", "exclusiveMinimum": 0 },
+            { "type": "number", "exclusiveMinimum": 0 },
+            { "type": "number", "exclusiveMinimum": 0 }
+          ],
+          "minItems": 3,
+          "maxItems": 3
+        }
+      }
+    },
+    "locks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "anyOf": [{ "required": ["targetId"] }, { "required": ["targetPath"] }],
+        "additionalProperties": false,
+        "properties": {
+          "targetId": { "type": "string", "minLength": 1 },
+          "targetPath": { "type": "string", "pattern": "^/" },
+          "fields": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "overrides": {
+      "oneOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["targetPath", "patch"],
+            "additionalProperties": false,
+            "properties": {
+              "targetPath": { "type": "string", "pattern": "^/" },
+              "patch": {}
+            }
+          }
+        },
+        { "type": "object" }
+      ]
+    }
+  },
+  "$defs": {
+    "vec2": {
+      "type": "array",
+      "prefixItems": [
+        { "type": "number" },
+        { "type": "number" }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "ring": {
+      "type": "array",
+      "minItems": 3,
+      "items": { "$ref": "#/$defs/vec2" }
+    }
+  }
+}

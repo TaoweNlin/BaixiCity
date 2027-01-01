@@ -1,0 +1,33 @@
+{
+  "name": "@arcforge2/water",
+  "version": "2.1.0",
+  "description": "Optical water surface shader (refraction, caustics, foam, capillary sparkle, optional true-depth bathymetry), parameterized WaterPlane planar reflections, hierarchical Reverse-Z SSR with virtual-image temporal reprojection, and local radiance probe cache.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "dependencies": {
+    "@arcforge2/gpu": "*",
+    "@arcforge2/render-graph": "*"
+  },
+  "peerDependencies": {
+    "three": ">=0.170.0"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "examples"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "license": "MIT"
+}

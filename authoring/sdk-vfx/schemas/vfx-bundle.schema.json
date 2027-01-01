@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcforge2.dev/schemas/vfx/vfx-bundle.schema.json",
+  "title": "VFX Authoring Bundle",
+  "type": "object",
+  "required": ["version", "id", "emitters", "trails", "forceFields", "timelines"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "type": "string", "minLength": 1 },
+    "id": { "type": "string", "minLength": 1 },
+    "seed": { "type": "integer", "minimum": 0 },
+    "emitters": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/emitterRef" }
+    },
+    "trails": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/trailRef" }
+    },
+    "forceFields": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/forceFieldRef" }
+    },
+    "timelines": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/timelineRef" }
+    },
+    "socketBindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "targetId", "targetKind", "bone"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "targetId": { "type": "string", "minLength": 1 },
+          "targetKind": { "enum": ["emitter", "trail", "forceField", "refraction"] },
+          "bone": { "type": "string", "minLength": 1 },
+          "offset": {
+            "type": "array",
+            "items": { "type": "number" },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "followRotation": { "type": "boolean" },
+          "followMode": { "enum": ["rigid", "position-only", "world-spawn"] }
+        }
+      }
+    },
+    "materialParamTracks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "materialSlot", "param", "keyframes"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "materialSlot": { "type": "string", "minLength": 1 },
+          "param": { "type": "string", "minLength": 1 },
+          "keyframes": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "#/$defs/keyframe" }
+          }
+        }
+      }
+    },
+    "eventTriggers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "eventType", "timelineId"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "eventType": { "type": "string", "minLength": 1 },
+          "timelineId": { "type": "string", "minLength": 1 },
+          "socket": { "type": "string" },
+          "scale": { "type": "number", "minimum": 0 },
+          "conditions": { "type": "object" }
+        }
+      }
+    },
+    "refractionSlots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "strength", "radius"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "strength": { "type": "number", "minimum": 0, "maximum": 2 },
+          "radius": { "type": "number", "minimum": 0.001 },
+          "ior": { "type": "number", "minimum": 0.5, "maximum": 3.0 },
+          "mode": { "enum": ["heat-distortion-slot", "grab-pass-future-plan"] },
+          "enabled": { "type": "boolean" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "locks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["targetId"],
+        "properties": {
+          "targetId": { "type": "string", "minLength": 1 },
+          "fields": { "type": "array", "items": { "type": "string" } },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "overrides": { "type": "object" },
+    "meta": { "type": "object" }
+  },
+  "$defs": {
+    "keyframe": {
+      "type": "object",
+      "required": ["t", "v"],
+      "additionalProperties": false,
+      "properties": {
+        "t": { "type": "number", "minimum": 0 },
+        "v": { "type": "number" },
+        "interp": { "enum": ["linear", "smooth", "step"] }
+      }
+    },
+    "emitterRef": {
+      "type": "object",
+      "required": ["id", "kind"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "kind": { "type": "integer", "minimum": 0, "maximum": 9 }
+      }
+    },
+    "trailRef": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 }
+      }
+    },
+    "forceFieldRef": {
+      "type": "object",
+      "required": ["id", "kind"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "kind": { "enum": ["directional", "radial", "vortex", "curl", "drag"] }
+      }
+    },
+    "timelineRef": {
+      "type": "object",
+      "required": ["id", "kind", "clips"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "kind": { "enum": ["emitter", "trail", "forceField", "paramCurve", "event"] },
+        "clips": { "type": "array" }
+      }
+    }
+  }
+}

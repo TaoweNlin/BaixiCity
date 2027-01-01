@@ -1,0 +1,48 @@
+{
+  "name": "@arcforge2/sdk-qa",
+  "version": "2.1.0",
+  "description": "ArcForge 2.1 Tier 1 Agent QA SDK: pure-Node collision/clearance, foot-sliding, clipping, route.wasm reachability, and PSNR/SSIM visual-diff auditors, plus pointer-lock-free single-GPU-browser Playwright runner and structured qa-report history.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "bin": {
+    "arcforge2-qa": "./src/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    },
+    "./cli": {
+      "types": "./src/index.d.ts",
+      "import": "./src/cli.js"
+    },
+    "./no-pointer-lock.js": "./src/no-pointer-lock.js",
+    "./schemas/qa-report.schema.json": "./schemas/qa-report.schema.json",
+    "./schemas/qa-config.schema.json": "./schemas/qa-config.schema.json",
+    "./schemas/qa-shots.schema.json": "./schemas/qa-shots.schema.json"
+  },
+  "files": [
+    "src",
+    "schemas",
+    "examples",
+    "API.md",
+    "verify.mjs"
+  ],
+  "dependencies": {
+    "@arcforge2/animation": "*",
+    "@arcforge2/core": "*",
+    "@arcforge2/navigation": "*",
+    "@arcforge2/sdk-core": "*",
+    "@arcforge2/types": "*",
+    "@arcforge2/wasm": "*"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "verify": "node verify.mjs --json"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "license": "MIT"
+}

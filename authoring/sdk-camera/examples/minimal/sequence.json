@@ -1,0 +1,26 @@
+{
+  "version": "2.0.0",
+  "id": "camera-minimal",
+  "seed": 11,
+  "duration": 3.0,
+  "tracks": [
+    {
+      "id": "intro-pan",
+      "spline": "catmullrom",
+      "tension": 0.5,
+      "keys": [
+        { "t": 0.0, "position": [0, 2, 8], "target": [0, 1, 0], "focalLengthMm": 35 },
+        { "t": 3.0, "position": [4, 2.5, 5], "target": [0, 1, 0], "focalLengthMm": 50 }
+      ]
+    }
+  ],
+  "transitions": [],
+  "shakes": [],
+  "rigs": [],
+  "shots": [
+    { "id": "shot-1", "trackId": "intro-pan", "start": 0.0, "end": 3.0 }
+  ],
+  "events": [],
+  "locks": [],
+  "overrides": {}
+}

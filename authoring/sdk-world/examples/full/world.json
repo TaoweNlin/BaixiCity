@@ -1,0 +1,155 @@
+{
+  "version": "2.0",
+  "id": "harbor-market-full",
+  "title": "Harbor Market District",
+  "seed": 202604,
+  "bounds": { "minX": -72, "minZ": -56, "maxX": 72, "maxZ": 56 },
+  "terrain": { "baseElevation": 0, "slopeX": 0, "slopeZ": 0, "tileSize": 32, "cutouts": [] },
+  "districts": [
+    {
+      "id": "market_west",
+      "name": "Market West Block",
+      "purpose": "commercial",
+      "style": "coastal-modern",
+      "outline": [[-60, -44], [20, -44], [20, 2], [-60, 2]],
+      "hasPlaza": true
+    }
+  ],
+  "roads": [
+    {
+      "id": "road_main_ew",
+      "name": "Main Street",
+      "kind": "collector",
+      "width": 9,
+      "walkWidth": 3.5,
+      "carriageRatio": 0.65,
+      "lanes": 2,
+      "speedLimit": 30,
+      "points": [[-64, 10], [64, 10]],
+      "crosswalks": [
+        { "x": -18, "z": 10, "w": 3, "d": 10.5, "yaw": 0 },
+        { "x": 18, "z": 10, "w": 3, "d": 10.5, "yaw": 0 }
+      ]
+    },
+    {
+      "id": "road_market_ns",
+      "name": "Market Avenue",
+      "kind": "local",
+      "width": 7,
+      "walkWidth": 2.5,
+      "carriageRatio": 0.6,
+      "lanes": 2,
+      "speedLimit": 25,
+      "points": [[28, -48], [28, 48]],
+      "crosswalks": []
+    }
+  ],
+  "parcels": [
+    { "id": "p_cafe", "districtId": "market_west", "use": "cafe", "outline": [[-22, -16], [-8, -16], [-8, 1], [-22, 1]], "setback": 0.4 },
+    { "id": "p_bakery", "districtId": "market_west", "use": "bakery", "outline": [[-6, -16], [6, -16], [6, 1], [-6, 1]], "setback": 0.4 },
+    { "id": "p_bookshop", "districtId": "market_west", "use": "bookshop", "outline": [[8, -16], [19, -16], [19, 1], [8, 1]], "setback": 0.4 }
+  ],
+  "buildings": [
+    {
+      "id": "shop_cafe",
+      "name": "Corner Cafe",
+      "districtId": "market_west",
+      "parcelId": "p_cafe",
+      "use": "cafe",
+      "roof": "flat",
+      "floors": 1,
+      "floorHeight": 3.8,
+      "baseElevation": 0,
+      "outline": [[-20, -14], [-10, -14], [-10, 0], [-20, 0]],
+      "walkIn": true,
+      "wallThickness": 0.25,
+      "palette": { "wall": "#e8dfd1", "trim": "#3d4f5f", "awning": "#b45309" },
+      "doors": [
+        { "id": "door_cafe_main", "edgeIndex": 2, "offset": 0.5, "width": 2.4, "height": 2.6, "kind": "double" }
+      ],
+      "thresholds": [
+        { "id": "thr_cafe", "x": -15, "z": 0.8, "w": 2.8, "d": 2.2, "yaw": 0 }
+      ],
+      "interior": {
+        "floorHeight": 0,
+        "ceilingHeight": 3.6,
+        "fixtures": [
+          { "id": "counter_cafe", "kind": "counter", "x": -15, "z": -11, "w": 4.2, "d": 1.0 },
+          { "id": "seat_cafe_1", "kind": "seat", "x": -17.8, "z": -4.0, "w": 0.9, "d": 0.9 }
+        ]
+      }
+    },
+    {
+      "id": "shop_bakery",
+      "name": "Harbor Bakery",
+      "districtId": "market_west",
+      "parcelId": "p_bakery",
+      "use": "bakery",
+      "roof": "gable",
+      "floors": 2,
+      "floorHeight": 3.5,
+      "baseElevation": 0,
+      "outline": [[-5, -13], [5, -13], [5, 0], [-5, 0]],
+      "walkIn": false,
+      "palette": { "wall": "#dfd6c7", "trim": "#52606d", "awning": "#9a3412" },
+      "doors": [
+        { "id": "door_bakery_main", "edgeIndex": 2, "offset": 0.5, "width": 1.6, "height": 2.4, "kind": "main" }
+      ],
+      "thresholds": [
+        { "id": "thr_bakery", "x": 0, "z": 0.8, "w": 2.2, "d": 1.8, "yaw": 0 }
+      ]
+    },
+    {
+      "id": "shop_bookshop",
+      "name": "Pier Bookshop",
+      "districtId": "market_west",
+      "parcelId": "p_bookshop",
+      "use": "bookshop",
+      "roof": "flat",
+      "floors": 2,
+      "floorHeight": 3.4,
+      "baseElevation": 0,
+      "outline": [[9, -14], [18, -14], [18, 0], [9, 0]],
+      "walkIn": false,
+      "palette": { "wall": "#d6dce2", "trim": "#334155", "awning": "#1d4ed8" },
+      "doors": [
+        { "id": "door_bookshop_main", "edgeIndex": 2, "offset": 0.5, "width": 1.6, "height": 2.4, "kind": "main" }
+      ],
+      "thresholds": [
+        { "id": "thr_bookshop", "x": 13.5, "z": 0.8, "w": 2.2, "d": 1.8, "yaw": 0 }
+      ]
+    }
+  ],
+  "plazas": [
+    {
+      "id": "plaza_corner",
+      "name": "Corner Plaza",
+      "districtId": "market_west",
+      "outline": [[-34, -12], [-23, -12], [-23, 1], [-34, 1]]
+    }
+  ],
+  "ecology": [
+    { "id": "tree_plaza_1", "kind": "tree", "x": -31, "z": -9, "radius": 1.6, "scale": 1.05, "yaw": 0.4 },
+    { "id": "tree_plaza_2", "kind": "tree", "x": -26, "z": -3, "radius": 1.4, "scale": 0.92, "yaw": 1.7 }
+  ],
+  "trafficLanes": [
+    { "id": "lane_main_fwd", "roadId": "road_main_ew", "direction": "forward", "width": 2.925, "speedLimit": 30, "points": [[-64, 11.46], [64, 11.46]] },
+    { "id": "lane_main_bwd", "roadId": "road_main_ew", "direction": "backward", "width": 2.925, "speedLimit": 30, "points": [[64, 8.54], [-64, 8.54]] }
+  ],
+  "pedestrianPaths": [
+    { "id": "ped_north_walk", "kind": "sidewalk", "width": 2.6, "points": [[-60, 3.75], [22, 3.75]] },
+    { "id": "ped_south_walk", "kind": "sidewalk", "width": 2.6, "points": [[-60, 16.25], [22, 16.25]] },
+    { "id": "ped_cafe_entry", "kind": "interior", "width": 1.8, "points": [[-15, 3.75], [-15, 0.5], [-15, -6.5]] }
+  ],
+  "interactions": [
+    { "id": "int_cafe_door", "kind": "door", "label": "Cafe Entrance", "buildingId": "shop_cafe", "x": -15, "y": 1.1, "z": 0.9, "yaw": 0, "radius": 1.8, "prompt": "Enter cafe" },
+    { "id": "int_cafe_counter", "kind": "counter", "label": "Order Counter", "buildingId": "shop_cafe", "x": -15, "y": 1.0, "z": -10.2, "yaw": 3.14, "radius": 1.8, "prompt": "Order drink" },
+    { "id": "int_plaza_bench", "kind": "seat", "label": "Plaza Bench", "x": -28.5, "y": 0.45, "z": -5.5, "yaw": 0, "radius": 1.4, "prompt": "Rest on bench" }
+  ],
+  "nav": { "unit": 0.625, "seed": { "x": -15, "z": 3.75 } },
+  "streaming": { "sectorSize": 48, "lodDistances": [45, 110, 240] },
+  "locks": [
+    { "targetId": "shop_bakery", "reason": "hand-tuned-facade" }
+  ],
+  "overrides": []
+}

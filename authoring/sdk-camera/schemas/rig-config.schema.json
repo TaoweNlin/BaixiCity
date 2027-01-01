@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcforge2.dev/schemas/camera/rig-config.schema.json",
+  "title": "Camera Follow & Obstacle-Avoidance Rig Config",
+  "type": "object",
+  "required": ["id", "mode"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "mode": { "enum": ["shoulder", "chase", "orbit", "fixed"] },
+    "distance": { "type": "number", "minimum": 0.1 },
+    "offset": { "type": "number" },
+    "eye": { "type": "number" },
+    "side": { "enum": [-1, 1] },
+    "fov": { "type": "number", "minimum": 2, "maximum": 170 },
+    "aimFov": { "type": "number", "minimum": 2, "maximum": 170 },
+    "aimDistance": { "type": "number", "minimum": 0.1 },
+    "padding": { "type": "number", "minimum": 0 },
+    "avoidance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "probePadding": { "type": "number", "minimum": 0 },
+        "predictiveLookahead": { "type": "boolean" },
+        "contractSpeed": { "type": "number", "minimum": 0 },
+        "recoverSpeed": { "type": "number", "minimum": 0 }
+      }
+    },
+    "lens": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fovDeg": { "type": "number", "minimum": 2, "maximum": 170 },
+        "focalLengthMm": { "type": "number", "minimum": 1, "maximum": 1000 },
+        "aperture": { "type": "number", "minimum": 0.5, "maximum": 64 },
+        "focusDistance": { "type": "number", "minimum": 0.01 },
+        "shutterAngleDeg": { "type": "number", "minimum": 0, "maximum": 360 },
+        "exposureBias": { "type": "number" },
+        "dofEnabled": { "type": "boolean" },
+        "motionBlurEnabled": { "type": "boolean" },
+        "rushAmount": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    }
+  }
+}

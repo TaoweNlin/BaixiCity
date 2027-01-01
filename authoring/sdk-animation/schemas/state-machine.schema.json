@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcforge2.local/schemas/animation/state-machine.schema.json",
+  "title": "Animation State Machine",
+  "description": "Declarative animation FSM with InertialPose transition durations, triggers, cancel tags, exit times, and BlendTree states.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "initial", "states"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_.-]{1,63}$" },
+    "name": { "type": "string", "maxLength": 120 },
+    "initial": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "profile": { "type": "string", "maxLength": 64 },
+    "parameters": { "type": "object" },
+    "states": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "type": { "type": "string", "enum": ["clip", "blendTree", "pose"] },
+          "clipId": { "type": "string" },
+          "clip": { "type": "object" },
+          "blendTreeId": { "type": "string" },
+          "blendTree": { "type": "object" },
+          "tree": { "type": "object" },
+          "poseId": { "type": "string" },
+          "pose": { "type": ["object", "array"] },
+          "loop": { "type": "boolean" },
+          "speed": { "type": "number", "minimum": 0.05, "maximum": 10 },
+          "duration": { "type": "number", "minimum": 0 }
+        }
+      }
+    },
+    "transitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["from", "to"],
+        "properties": {
+          "id": { "type": "string", "maxLength": 64 },
+          "from": {
+            "oneOf": [
+              { "type": "string", "minLength": 1, "maxLength": 64 },
+              { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+            ]
+          },
+          "to": { "type": "string", "minLength": 1, "maxLength": 64 },
+          "duration": { "type": "number", "minimum": 0, "maximum": 2 },
+          "trigger": { "type": "string", "maxLength": 64 },
+          "cancelTag": { "type": "string", "maxLength": 64 },
+          "exitTime": { "type": "number", "minimum": 0, "maximum": 1 },
+          "priority": { "type": "number" },
+          "allowSelf": { "type": "boolean" },
+          "conditions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "param": { "type": "string" },
+                "op": { "type": "string", "enum": ["==", "!=", ">", ">=", "<", "<="] },
+                "value": { "type": ["number", "string", "boolean"] },
+                "trigger": { "type": "string" },
+                "cancelTag": { "type": "string" },
+                "exitTime": { "type": "number", "minimum": 0, "maximum": 1 }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

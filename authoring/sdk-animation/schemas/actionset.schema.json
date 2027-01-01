@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcforge2.local/schemas/animation/actionset.schema.json",
+  "title": "Animation ActionSet Project",
+  "description": "Complete authoring bundle containing rigs, semantic poses, clips, blend trees, state machines, locks, and overrides.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version"],
+  "properties": {
+    "version": { "type": "integer", "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_.-]{1,63}$" },
+    "name": { "type": "string", "maxLength": 120 },
+    "seed": { "type": "integer", "minimum": 0 },
+    "rigs": { "type": "object", "additionalProperties": { "type": "object" } },
+    "poses": { "type": "object", "additionalProperties": { "type": ["object", "array"] } },
+    "clips": { "type": "object", "additionalProperties": { "type": "object" } },
+    "blendTrees": { "type": "object", "additionalProperties": { "type": "object" } },
+    "stateMachines": { "type": "object", "additionalProperties": { "type": "object" } },
+    "locks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["targetId"],
+        "properties": {
+          "targetId": { "type": "string" },
+          "fields": { "type": "array", "items": { "type": "string" } },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "overrides": { "type": "object" }
+  }
+}

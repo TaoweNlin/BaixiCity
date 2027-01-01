@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcforge2.local/schemas/design-intent.schema.json",
+  "title": "ArcForge 2.0 Design Intent",
+  "type": "object",
+  "required": ["version", "title"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": "2.0" },
+    "projectId": { "type": "string", "pattern": "^[a-z][a-z0-9._-]{1,63}$" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "prompt": { "type": "string", "maxLength": 2000 },
+    "seed": {
+      "oneOf": [
+        { "type": "integer", "minimum": 0 },
+        { "type": "string", "minLength": 1, "maxLength": 128 }
+      ]
+    },
+    "style": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "districts": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/districtIntent" }
+    },
+    "actions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/actionIntent" }
+    },
+    "interactions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/interactionIntent" }
+    },
+    "constraints": { "$ref": "#/$defs/constraints" }
+  },
+  "$defs": {
+    "districtIntent": {
+      "type": "object",
+      "required": ["purpose"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{1,63}$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "purpose": {
+          "type": "string",
+          "enum": ["commercial", "residential", "mixed", "civic", "park", "industrial", "transit"]
+        },
+        "density": { "type": "string", "enum": ["low", "medium", "high"] },
+        "style": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "targetShops": { "type": "integer", "minimum": 0, "maximum": 200 },
+        "walkInShops": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "targetBuildings": { "type": "integer", "minimum": 0, "maximum": 500 },
+        "hasPlaza": { "type": "boolean" },
+        "connectors": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["road", "sidewalk", "crosswalk", "pedestrian", "bike", "bridge"] }
+        },
+        "interactions": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "locked": { "type": "boolean" }
+      }
+    },
+    "actionIntent": {
+      "type": "object",
+      "required": ["name", "kind"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{1,63}$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "kind": { "type": "string", "enum": ["move", "idle", "attack", "dodge", "hit-react", "block", "interact", "custom"] },
+        "durationSec": { "type": "number", "exclusiveMinimum": 0, "maximum": 30 },
+        "rootMotion": { "type": "boolean" },
+        "cancelWindows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "start", "end"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "start": { "type": "number", "minimum": 0 },
+              "end": { "type": "number", "exclusiveMinimum": 0 },
+              "tags": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
+    "interactionIntent": {
+      "type": "object",
+      "required": ["kind"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{1,63}$" },
+        "kind": { "type": "string", "enum": ["door", "counter", "seat", "kiosk", "switch", "lift", "portal", "custom"] },
+        "label": { "type": "string", "maxLength": 80 },
+        "targetId": { "type": "string" },
+        "prompt": { "type": "string", "maxLength": 120 }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "offlineSingleHtml": { "type": "boolean" },
+        "noEngineCodeEdits": { "type": "boolean" },
+        "maxFootprintM": {
+          "type": "array",
+          "prefixItems": [
+            { "type": "number", "exclusiveMinimum": 0 },
+            { "type": "number", "exclusiveMinimum": 0 }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "requiredQaChecks": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}

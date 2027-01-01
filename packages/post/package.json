@@ -1,0 +1,30 @@
+{
+  "name": "@arcforge2/post",
+  "version": "2.1.0",
+  "description": "WebGPU post-processing stack: GTAO + SSGI ScreenLight, Reverse-Z DepthRange pyramid, TAA (YCoCg variance clamp), mip-chain Bloom (+localStop), GPU histogram auto-exposure, per-pixel shutter Motion Blur + radial rush, signed CoC DoF, 3D 40^3 color LUT, RCAS sharpening, and DebugInspector integration.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "dependencies": {
+    "@arcforge2/gpu": "*",
+    "@arcforge2/render-graph": "*"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "examples"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "license": "MIT"
+}

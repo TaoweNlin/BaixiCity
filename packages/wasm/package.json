@@ -1,0 +1,33 @@
+{
+  "name": "@arcforge2/wasm",
+  "version": "2.1.0",
+  "type": "module",
+  "description": "Zero-import freestanding C++17 WebAssembly SIMD runtime and 5 locked kernels for ArcForge 2.1",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    },
+    "./manifest.json": "./manifest.json",
+    "./cloth": "./kernels/cloth/program.js",
+    "./kernels/*": "./kernels/*",
+    "./kernels/bake-tree.wasm": "./kernels/bake-tree.wasm",
+    "./kernels/contact.wasm": "./kernels/contact.wasm",
+    "./kernels/mesh-compiler.wasm": "./kernels/mesh-compiler.wasm",
+    "./kernels/route.wasm": "./kernels/route.wasm",
+    "./kernels/stream.wasm": "./kernels/stream.wasm"
+  },
+  "types": "./src/index.d.ts",
+  "files": [
+    "src",
+    "kernels",
+    "manifest.json",
+    "README.md"
+  ],
+  "dependencies": {
+    "@arcforge2/types": "*"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcforge2.local/schemas/qa-shots.schema.json",
+  "title": "ArcForge 2.0 QA Camera Shots",
+  "description": "Multi-angle screenshot and frame-sequence capture specification for the headless WebGPU browser runner.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["shots"],
+  "properties": {
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1, "pattern": "^[A-Za-z0-9._-]+$" },
+          "label": { "type": "string" },
+          "eye": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": { "type": "number" }
+          },
+          "target": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": { "type": "number" }
+          },
+          "fov": { "type": "number", "minimum": 5, "maximum": 140 },
+          "timeOfDay": { "type": "string", "enum": ["day", "dusk", "night", "dawn"] },
+          "debugView": { "type": "integer", "minimum": 0 },
+          "settleFrames": { "type": "integer", "minimum": 0 },
+          "settleMs": { "type": "number", "minimum": 0 },
+          "fullPage": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

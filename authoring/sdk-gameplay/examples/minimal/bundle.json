@@ -1,0 +1,77 @@
+{
+  "version": "2.0.0",
+  "id": "gameplay-minimal",
+  "seed": 7,
+  "triggers": [
+    {
+      "id": "entry-zone",
+      "shape": { "kind": "sphere", "center": [0, 0, 0], "radius": 3.0 },
+      "events": ["onEnter"]
+    }
+  ],
+  "interactables": [
+    {
+      "id": "front-door",
+      "kind": "door",
+      "prompt": "Open Door",
+      "position": [0, 0, 2],
+      "radius": 1.8,
+      "walkIn": true,
+      "triggerId": "entry-zone"
+    }
+  ],
+  "behaviorTrees": [
+    {
+      "id": "bt-guard",
+      "root": {
+        "id": "root",
+        "type": "selector",
+        "children": [
+          {
+            "id": "attack-seq",
+            "type": "sequence",
+            "children": [
+              { "id": "cond-near", "type": "condition", "key": "targetDist", "op": "lte", "value": 3.0 },
+              { "id": "act-strike", "type": "action", "action": "strike", "setKey": "attacked", "setValue": true }
+            ]
+          },
+          { "id": "act-patrol", "type": "action", "action": "patrol", "setKey": "state", "setValue": "patrol" }
+        ]
+      }
+    }
+  ],
+  "skills": [
+    {
+      "id": "slash-1",
+      "title": "Quick Slash",
+      "ticks": 28,
+      "frames": [[0, 0], [10, 12], [28, 28]],
+      "drive": [[4, 14, 0.9]],
+      "hitWindows": [
+        { "startTick": 8, "endTick": 14, "radius": 2.4, "arcDeg": 110, "power": 25, "breakPower": 10, "push": 1.0 }
+      ],
+      "cancelWindows": [
+        { "name": "chain", "start": 16, "end": 27 },
+        { "name": "evade", "start": 12, "end": 27 }
+      ],
+      "cooldown": 0.4
+    }
+  ],
+  "spawners": [],
+  "quests": [
+    {
+      "id": "q-intro",
+      "title": "First Trial",
+      "initialNode": "start",
+      "nodes": [
+        { "id": "start", "type": "start", "label": "Begin" },
+        { "id": "clear", "type": "complete", "label": "Done" }
+      ],
+      "transitions": [
+        { "from": "start", "to": "clear", "event": "target.defeated" }
+      ]
+    }
+  ],
+  "locks": [],
+  "overrides": {}
+}

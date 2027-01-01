@@ -1,0 +1,36 @@
+{
+  "name": "@arcforge2/sdk-vfx",
+  "version": "2.1.0",
+  "description": "Tier 2 Authoring SDK for VFX: JSON Schemas, CRUD/batch, locks/overrides, diff/rollback, BuildDag compilation, bone sockets, material parameter tracks, event triggers, and honest refraction slots built on @arcforge2/vfx.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    },
+    "./cli": "./src/cli.js"
+  },
+  "dependencies": {
+    "@arcforge2/core": "*",
+    "@arcforge2/sdk-core": "*",
+    "@arcforge2/types": "*",
+    "@arcforge2/vfx": "*"
+  },
+  "files": [
+    "src",
+    "schemas",
+    "examples",
+    "API.md",
+    "verify.mjs"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "verify": "node verify.mjs --json"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "license": "MIT"
+}

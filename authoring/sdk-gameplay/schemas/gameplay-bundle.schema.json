@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcforge2.dev/schemas/gameplay/gameplay-bundle.schema.json",
+  "title": "Gameplay Authoring Bundle",
+  "type": "object",
+  "required": ["version", "id", "triggers", "interactables", "behaviorTrees", "skills", "spawners", "quests"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "type": "string", "minLength": 1 },
+    "id": { "type": "string", "minLength": 1 },
+    "seed": { "type": "integer", "minimum": 0 },
+    "triggers": { "type": "array", "items": { "type": "object", "required": ["id", "shape", "events"] } },
+    "interactables": { "type": "array", "items": { "type": "object", "required": ["id", "kind", "position", "radius"] } },
+    "behaviorTrees": { "type": "array", "items": { "type": "object", "required": ["id", "root"] } },
+    "skills": { "type": "array", "items": { "type": "object", "required": ["id", "title", "ticks", "frames", "hitWindows"] } },
+    "spawners": { "type": "array", "items": { "type": "object", "required": ["id", "region", "waves"] } },
+    "quests": { "type": "array", "items": { "type": "object", "required": ["id", "title", "initialNode", "nodes", "transitions"] } },
+    "locks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["targetId"],
+        "properties": {
+          "targetId": { "type": "string", "minLength": 1 },
+          "fields": { "type": "array", "items": { "type": "string" } },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "overrides": { "type": "object" },
+    "meta": { "type": "object" }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "@arcforge2/workers",
+  "version": "2.1.0",
+  "type": "module",
+  "description": "Inline Blob Worker pool with immediate URL revocation, crash cooldown, timeouts, concurrency limits, and main-thread fallback",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "types": "./src/index.d.ts",
+  "files": ["src", "README.md"],
+  "dependencies": {
+    "@arcforge2/types": "*"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}

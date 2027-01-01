@@ -1,0 +1,7 @@
+{
+  "shots": [
+    { "id": "hero-day", "label": "Hero Angle (Day)", "eye": [0, 3, 12], "target": [0, 1, -2], "fov": 50, "timeOfDay": "day", "settleMs": 200 },
+    { "id": "hero-night", "label": "Hero Angle (Night)", "eye": [0, 3, 12], "target": [0, 1, -2], "fov": 50, "timeOfDay": "night", "settleMs": 200 },
+    { "id": "top-overview", "label": "Overview", "eye": [0, 18, 2], "target": [0, 0, -2], "fov": 55, "debugView": 0, "settleMs": 150 }
+  ]
+}

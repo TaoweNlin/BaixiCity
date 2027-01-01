@@ -1,0 +1,24 @@
+{
+  "version": 2,
+  "name": "minimal-prefab-library",
+  "seed": 1,
+  "prefabs": {
+    "street.bench": {
+      "id": "street.bench",
+      "name": "Timber Park Bench",
+      "category": "street-prop",
+      "origin": "floor-center",
+      "tags": ["prop", "seating"],
+      "recipe": {
+        "kind": "street-prop",
+        "options": { "propType": "bench", "scale": 1 }
+      },
+      "materials": {
+        "wood": { "baseColor": "#8a5a3c", "roughness": 0.68, "metalness": 0.0 }
+      }
+    }
+  },
+  "variants": {},
+  "locks": [],
+  "overrides": {}
+}

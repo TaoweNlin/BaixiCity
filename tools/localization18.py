@@ -1,0 +1,127 @@
+"""Use only with viz.py and its guarded offline game page. No live user profile."""
+import re, math
+summary={}
+run=lambda js:e('async()=>{'+js+'}')
+def cache(k,value):
+    summary[k]=value
+    (out/'localization.json').write_text(json.dumps(summary,ensure_ascii=False,indent=1),'utf8')
+    show([k,value])
+def tap(key,frames=2):
+    p.keyboard.press(key)
+    run("qa.advance("+str(frames)+");await n.device.queue.onSubmittedWorkDone()")
+def render(n=1):
+    run("qa.advance("+str(n)+");await n.device.queue.onSubmittedWorkDone()")
+def click(selector):
+    p.locator(selector).click(timeout=4000)
+    render(2)
+def visible(name,path):
+    v=p.locator(path).inner_text(timeout=3500)
+    cache(name,v.replace('\n',' ')[:340])
+    return v
+render()
+capture=e("""()=>({labels:[...new Set(g.city.anchors.filter(q=>q.action).flatMap(q=>[q.title,q.vendor,q.shop,q.product,q.art?.label,q.art?.note]).filter(Boolean))],points:d.points.map(q=>[q.title,q.short,q.hint]),districts:d.legend,stops:Object.values(g.city.traffic.rail.names||{}),position:position(),stats:qa.summary().draw,assets:{costume:qa.summary().costume,bones:qa.summary().bones,people:g.people.all.length,cars:g.city.traffic.cars.length}})""")
+(out/'prompts.json').write_text(json.dumps(capture,ensure_ascii=False,indent=1),'utf8')
+cache('scene',[capture['assets'],capture['position'],len(capture['points'])])
+assert capture['position']['location']=='杏花里' and abs(capture['position']['x']-441.274)<.001
+assert e("qa.pref.language==='en'")
+tap('o')
+click('[data-do="pref.language.zh"]')
+tap('o')
+assert e("qa.pref.language==='zh'")
+shot('spawn-cn',ui=True)
+tap('o')
+assert e("qa.state.panel==='settings'")
+player=e("()=>[g.a.x,g.a.y,g.a.z,g.a.yaw,g.a.status,g.hero.outfit,qa.pref.quality,qa.pref.reach,qa.pref.crowds,qa.pref.cars]")
+click('[data-do="pref.language.en"]')
+assert e("document.documentElement.lang==='en'&&qa.pref.language==='en'")
+assert e("()=>[g.a.x,g.a.y,g.a.z,g.a.yaw,g.a.status,g.hero.outfit,qa.pref.quality,qa.pref.reach,qa.pref.crowds,qa.pref.cars]")==player
+shot('settings-en',ui=True)
+cache('settings',e("()=>[document.title,document.querySelector('#settings [data-do*=language][aria-pressed=true]').textContent]"))
+tap('o')
+assert 'Xinghua Lane' in visible('start-en','#district')
+shot('spawn-en',ui=True)
+tap('Tab');visible('menu-en','#overlay');shot('menu-en',ui=True);tap('Tab')
+tap('m')
+assert e("qa.state.panel==='map'")
+visible('map-en','#atlas')
+click('#guide-inlet')
+lst=e("()=>Array.from(document.querySelectorAll('#points button'),q=>[q.dataset.location,q.innerText])")
+cache('inlet',[len(lst),lst[0],lst[1]])
+assert len(lst)==23 and lst[0][0]=='sakura' and 'Qinghai Books' in lst[0][1]
+shot('districts',ui=True)
+click('#points [data-location="sakura"]')
+assert 'Qinghai Books' in visible('book-card','#guide-card')
+shot('card',ui=True)
+click('#points [data-location="radio"]')
+p.wait_for_function("!document.querySelector('#trip-view').disabled",timeout=6000)
+visible('radio-card','#guide-card')
+if p.locator('#trip-view').is_visible():click('#trip-view')
+shot('path',ui=True)
+click('#guide-mark')
+render(14)
+cache('marker',e("""()=>[qa.ui.goal?.id,qa.ui.goal?.label,document.querySelector('#way').innerText]"""))
+assert e("qa.ui.goal.id==='radio'")
+tap('o');click('[data-do="pref.language.zh"]');tap('o')
+assert e("qa.ui.goal.id==='radio'&&document.documentElement.lang==='zh-CN'")
+cache('way-cn',e("document.querySelector('#way').innerText"))
+tap('o');click('[data-do="pref.language.en"]');tap('o')
+tap('m');click('#guide-clear');click('#guide-inlet');click('#points [data-location="inlet"]');click('#guide-go')
+run("await walk(35,{},3,8);qa.advance(1)")
+cache('arrival',e('()=>[g.location,document.querySelector("#district").innerText,g.a.x,g.a.z]'))
+tap('5');run('await walk(46,{},4,8);qa.advance(1)')
+assert e("Math.hypot(g.a.x-441.274,g.a.z+32.559)<.1")
+tap('k');render(24)
+cache('cycle',e('()=>[g.location,g.a.x,g.a.z]'))
+tap('5')
+run('await pose([456.025,-39.186,3.12,0,.078,3.81]);qa.advance(1)')
+cache('book-hint',e('()=>[g.context?.title,document.querySelector("#context").innerText]'))
+if e('!!g.context?.art?.book'):
+    tap('e',113);render()
+    cache('read',e('()=>[g.a.status,document.querySelector("#district").innerText,document.querySelector("#context").innerText,document.querySelector("#controls").innerText]'))
+    shot('book-en',ui=True)
+    tap('e',36);assert e("g.a.status==='free'")
+tap('5');render(15);tap('Shift+6',16)
+cache('tour',e('()=>[g.a.status,g.location,g.camera.flight.loop,document.querySelector("#controls").innerText]'))
+assert e("g.camera.flight.loop&&g.camera.flight.active")
+tap('e');tap('f');tap('6',6)
+tap('t');cache('sun',e('l.grade'))
+tap('t');cache('moon',e('l.grade'))
+run("await walk(82,{},6,12);qa.advance(1)")
+shot('night-en',ui=True)
+tap('t')
+tap('5');render(36)
+tap('g',27);render(9)
+cache('air',e('()=>[g.a.status,g.flight.status.mode,document.querySelector("#kitKeys").innerText]'))
+if e("g.a.status==='air'"):
+    for j in ['2','3','1']:
+        tap(j,5);cache('air-'+j,e('g.flight.status.mode'))
+    tap('g',110)
+tap('5');render(36)
+tap('F8',4)
+cache('cast',e('()=>[qa.meet.active,qa.meet.guests.length,document.querySelector("#cast-meeting").innerText]'))
+if e("qa.meet.active"):
+    tap('F7',9);run('await walk(24,{},4,8);qa.advance(1)')
+    shot('cast-en',ui=True);cache('pair',e('document.querySelector("#cast-meeting span").innerText'));tap('F8')
+tap('5');render(20)
+tap('Shift+i',57)
+run('await walk(37,{},4,8);qa.advance(1)')
+cache('zx-call',e('()=>[g.a.status,g.zx.active,g.zx.desired,document.querySelector("#note").innerText]'))
+if e('!g.zx.active'):
+    tap('b');tap('Shift+i',86)
+if e('g.zx.active'):
+    for key in ['1','2','3']:
+        tap(key);run("await walk(131,{fwd:.26},6,6);qa.advance(1)")
+        cache('zx-'+key,e("()=>[g.zx.desired,g.a.status,g.zx.seq.target,document.querySelector('#zx-dock').innerText]"))
+        assert e("g.zx.seq.locked && g.zx.seq.target==="+str(int(key)-1))
+        if key=='3':shot('vehicle-en',ui=True)
+assert e('g.zx.active')
+for bike,style in [(0,'road'),(1,'water'),(2,'wing')]:
+    click('[data-z="zx.trial'+str(bike)+'"]')
+    run("await walk(58,{fwd:.37},6,7);qa.advance(1)")
+    row=e("()=>[g.zx.active,g.zx.seq.locked,g.zx.seq.target,g.zx.state.onSea,g.a.x,g.a.y,g.a.z,g.zx.speed,document.querySelector('.zx-port button').innerText]")
+    cache('demo-'+style,row)
+    assert row[0] and row[1] and row[2]==bike and row[-1]=='Yunhai Avenue'
+    if bike==1:assert row[3]
+    if bike==2:assert row[5]>10
+    shot('trial-'+style,ui=True)
+cache('graphics-errors',e("n.errors"))

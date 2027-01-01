@@ -229,6 +229,16 @@ function findPython() {
   return null;
 }
 
+// zlib stamps its host OS into each gzip header (byte 9). The game data
+// is portable. Mark its source OS as unspecified for identical downloads
+// from the Windows builder and the Linux Pages runner.
+function gzipMember(input, level) {
+  const member = z.gzipSync(input, { level });
+  assert.equal(member[3] & 2, 0, 'Cannot modify a gzip header with a header CRC');
+  member[9] = 255;
+  return member;
+}
+
 function compressLZMA1(raw, pythonBin) {
   const script = [
     'import sys,lzma',
@@ -329,7 +339,7 @@ function packFile({
   let pages = 0;
   for (let i=0; i<dataRaw.length; i+=8388608) {
     const page = dataRaw.subarray(i,i+8388608);
-    const zipped = z.gzipSync(page, {level: 6});
+    const zipped = gzipMember(page, 6);
     assert.ok(z.gunzipSync(zipped).equals(page),'Single-file data round-trip verification failed');
     parts.push([page.length,zipped.length]);
     dataMembers.push(zipped);
@@ -360,7 +370,7 @@ function packFile({
   }
 
   if (!compressed) {
-    compressed = z.gzipSync(prefix, { level: 9 });
+    compressed = gzipMember(prefix, 9);
     decode = inflateGzip;
     codec = 'gzip';
   }

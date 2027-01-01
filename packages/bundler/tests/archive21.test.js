@@ -1,6 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import vm from 'node:vm'
+import {gzipSync} from 'node:zlib'
+import ship from '../src/pack/ship.cjs'
 import {packFile, findPython, MAX_PAYLOAD_BYTES, expandLZ} from '../src/index.js'
 const hold = 'document.currentScript.__assets;'
 async function decode(boot) {
@@ -37,6 +39,15 @@ for (const gzip of [true,false]) {
     assert.ok(Buffer.from(objects.B).equals(small))
     const payload=/"[^"<\\]{1024,}"/.exec(boot)
     assert.ok(payload)
+    const bytes=ship.bytes92(payload[0].slice(1,-1),ship.chars,stats.packed)
+    const header=offset=>assert.deepEqual(Array.from(bytes.subarray(offset,offset+3)).concat(bytes[offset+9]),[31,139,8,255])
+    if(gzip)header(0)
+    let offset=stats.corePacked+stats.stored
+    for(let from=0;from<big.length;from+=8388608){
+      header(offset)
+      offset+=gzipSync(big.subarray(from,from+8388608),{level:6}).length
+    }
+    assert.equal(offset,stats.packed)
     const k=payload.index+payload[0].length-79
     const corrupt=await decode(boot.slice(0,k)+(boot[k]==='Q'?'A':'Q')+boot.slice(k+1))
     assert.ok(corrupt.errors.length>0)

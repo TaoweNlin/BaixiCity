@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en" data-light="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Baixi City · Open-world WebGPU game</title>
+  <meta name="description" content="Explore a coastal city as Qinglan. Fly between towers, ride across the bay and take on a harbor operation. Play online or keep one offline HTML file.">
+  <meta name="theme-color" content="#0a1832">
+  <meta property="og:title" content="Baixi City · 白汐市">
+  <meta property="og:description" content="An open-source city, from the bookshop to the skyline. Built with ArcForge 2.1 and WebGPU.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://taowenlin.github.io/BaixiCity/gallery/bay.jpg">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="night.webp">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="s-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="s-share" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="s-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 2.5 22 12 5 21.5Z"/></symbol>
+  <symbol id="s-download" viewBox="0 0 24 24"><path d="M3 16v5h18v-5M12 2v13m-5-5 5 5 5-5"/></symbol>
+  <symbol id="s-moon" viewBox="0 0 24 24"><path d="M20.5 14.8a9 9 0 0 1-11-11A9 9 0 1 0 20.5 14.8Z"/><path fill="currentColor" stroke="none" d="m17 1 1.2 4L22 6.2l-3.8 1.2L17 11l-1.1-3.6L12 6.2 15.9 5Z"/></symbol>
+  <symbol id="s-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2m11.6 11.6L20 20M4 20l2.2-2.2M17.8 6.2 20 4"/></symbol>
+  <symbol id="s-cross" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></symbol>
+  <symbol id="s-expand" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7-7.5 7.5M10 21H3v-7m0 7 7.5-7.5"/></symbol>
+  <symbol id="s-wave" viewBox="0 0 54 28"><path stroke="none" fill="currentColor" d="M0 19C16 -7 35 18 54 0C36 28 19 3 0 19ZM0 28C16 2 35 27 54 9C36 37 19 12 0 28Z"/></symbol>
+  <symbol id="s-code" viewBox="0 0 24 24"><path d="M7 6 1 12l6 6m10-12 6 6-6 6M14 3l-4 18"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header id="top">
+  <div class="nav inner">
+    <a class="brand" href="#top" aria-label="Baixi City"><img alt="" width="46" height="46" src="mark.svg"><span>BAIXI<small>BAIXI CITY</small></span></a>
+    <nav aria-label="Sections">
+      <a href="#films" data-zh="影像">Films</a>
+      <a href="#gallery" data-zh="相册">Gallery</a>
+      <a href="#engine" data-zh="技术">Technology</a>
+    </nav>
+    <div class="actions">
+      <button id="locale" type="button" lang="zh-Hans" aria-label="切换为中文">中文</button>
+      <a class="source" href="https://github.com/TaoweNlin/BaixiCity"><svg><use href="#s-code"/></svg>GitHub<svg><use href="#s-share"/></svg></a>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="title">
+    <div class="art" aria-hidden="true">
+      <img src="night.webp" alt="" fetchpriority="high" width="1672" height="941">
+      <img class="sunrise" src="day.webp" alt="" fetchpriority="low" width="1672" height="941">
+    </div>
+    <div class="hero-inner inner">
+      <div class="wording">
+        <p class="kicker"><span>VOL. 19.6</span><i></i><b data-zh="杏花里">Xinghua Lane</b></p>
+        <h1 id="title"><span class="sr">Baixi City</span><img src="title.svg" alt="" width="476" height="201"></h1>
+        <p class="tagline" data-zh="从杏花里的书店出发，骑车过桥，迎着晚霞飞向海湾。">Start at the bookshop. Ride across the river. Catch the last light over the bay.</p>
+        <div class="primary">
+          <a class="play cta" href="play/"><svg><use href="#s-play"/></svg><span data-zh="开始游戏">Play now</span></a>
+          <a id="trailer" href="#film/baixi"><span class="round"><svg><use href="#s-play"/></svg></span><span data-zh="实机预告">Watch trailer</span></a>
+        </div>
+        <a class="download" href="play/index.html" download="BaixiCity-19.6.html"><svg><use href="#s-download"/></svg><span data-zh="下载离线单文件">Download offline HTML</span><span class="size">__SIZE__</span></a>
+        <p id="support" data-zh="需要 WebGPU 和硬件加速，推荐桌面浏览器。">Requires WebGPU and hardware acceleration. Desktop recommended.</p>
+      </div>
+    </div>
+    <div class="hero-foot inner">
+      <div class="light-toggle" role="group" aria-label="Illustration lighting">
+        <button type="button" aria-label="Day" data-light="day" aria-pressed="false"><svg><use href="#s-sun"/></svg></button>
+        <button type="button" aria-label="Night" data-light="night" aria-pressed="true"><svg><use href="#s-moon"/></svg></button>
+      </div>
+      <span class="caption" data-zh="青岚　/　主菜单原画">QINGLAN　/　MENU ART</span>
+      <a class="down" href="#films"><span data-zh="向下浏览">Scroll</span><svg><use href="#s-arrow"/></svg></a>
+    </div>
+  </section>
+  <section class="film-section section" id="films">
+    <div class="inner">
+      <div class="heading">
+        <div><p class="label"><svg><use href="#s-wave"/></svg><span data-zh="实机影像">In-game footage</span></p>
+        <h2 data-zh="城市放映室">City in motion</h2></div>
+        <div class="index"><span>01</span> / 03</div>
+      </div>
+      <div class="theatre">
+        <div>
+          <div class="frame">
+            <video id="player" controls playsinline preload="none" poster="gallery/bay.jpg" aria-label="Baixi City gameplay trailer" src="films/baixi.mp4"></video>
+            <button id="bigplay" aria-label="Play video" hidden><svg><use href="#s-play"/></svg></button>
+          </div>
+          <div class="film-meta" aria-live="polite">
+            <div><p id="description"></p><small id="music"></small></div>
+            <a id="savefilm" href="films/baixi.mp4" download aria-label="Download MP4"><svg><use href="#s-download"/></svg>MP4</a>
+          </div>
+        </div>
+        <div class="playlist" id="playlist"></div>
+      </div>
+      <noscript><p><a href="films/xinghua.mp4">Xinghua Lane</a> · <a href="films/bridge.mp4">Yundu</a> · <a href="films/flight.mp4">Flight</a> · <a href="films/circuit.mp4">Sky Circuit</a> · <a href="films/harbor.mp4">Outer Harbor</a></p></noscript>
+    </div>
+  </section>
+  <section class="gallery-section section" id="gallery">
+    <div class="inner">
+      <div class="heading">
+        <div><p class="label"><svg><use href="#s-wave"/></svg><span data-zh="26 张实机画面">26 game captures</span></p><h2 data-zh="白汐留影">City stills</h2></div>
+        <div class="index"><span>02</span> / 03</div>
+      </div>
+      <div class="filters" aria-label="Gallery filters" role="group">
+        <button data-group="all" aria-pressed="true" data-zh="全部">All</button>
+        <button data-group="streets" aria-pressed="false" data-zh="街巷">Street life</button>
+        <button data-group="views" aria-pressed="false" data-zh="远景">Skyline</button>
+        <button data-group="motion" aria-pressed="false" data-zh="动作">Action</button>
+        <button data-group="ui" aria-pressed="false" data-zh="界面">Interface</button>
+      </div>
+      <div id="stills" class="stills"></div>
+      <button class="more" type="button" id="more" hidden><span data-zh="查看全部画面">Show all captures</span><svg><use href="#s-arrow"/></svg></button>
+      <noscript><a href="gallery/lane.jpg">Xinghua Lane</a> · <a href="gallery/flight.jpg">Flying</a> · <a href="gallery/tower-night.jpg">Yunxi</a></noscript>
+    </div>
+  </section>
+  <section class="tech-section section" id="engine">
+    <div class="inner">
+      <div class="heading">
+        <div><p class="label"><svg><use href="#s-wave"/></svg><span>ArcForge 2.1</span></p><h2 data-zh="走进源码">Inside the build</h2></div>
+        <div class="index"><span>03</span> / 03</div>
+      </div>
+      <div class="engine-info">
+        <div>
+          <p class="intro" data-zh="引擎、游戏和自有素材按 MIT 协议开放。修改街道、光照或动作后，可将整座城市重新打包成一个离线 HTML。">Explore the source and original assets under MIT. Edit a street, change the light or tune a pose, then build the whole game into a single offline HTML file.</p>
+          <a class="cta" href="https://github.com/TaoweNlin/BaixiCity"><span data-zh="在 GitHub 查看">View on GitHub</span><svg><use href="#s-share"/></svg></a>
+        </div>
+        <div class="techlinks">
+          <a href="https://github.com/TaoweNlin/BaixiCity/blob/main/docs/technology.md#rendering"><span data-zh="渲染管线">Rendering</span><small>WebGPU / WGSL</small><svg><use href="#s-share"/></svg></a>
+          <a href="https://github.com/TaoweNlin/BaixiCity/blob/main/docs/technology.md#world"><span data-zh="城市编译">World compiler</span><small>C++ / Wasm SIMD</small><svg><use href="#s-share"/></svg></a>
+          <a href="https://github.com/TaoweNlin/BaixiCity/blob/main/docs/technology.md#animation"><span data-zh="动作系统">Character motion</span><small>IK / Cloth</small><svg><use href="#s-share"/></svg></a>
+          <a href="https://github.com/TaoweNlin/BaixiCity/blob/main/docs/deployment.md"><span data-zh="构建和部署">Build &amp; deploy</span><small>HTML / GitHub Pages</small><svg><use href="#s-share"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="inner">
+  <a href="#top" class="brand"><img width="34" height="34" src="mark.svg" alt=""><span>BAIXI CITY</span></a>
+  <a href="https://github.com/TaoweNlin/BaixiCity/blob/main/LICENSE">© TaoweNlin · MIT</a>
+  <a href="https://github.com/TaoweNlin/BaixiCity/blob/main/THIRD_PARTY_NOTICES.md" data-zh="鸣谢与许可">Credits</a>
+  <a href="#top" class="top"><span data-zh="回到顶部">Back to top</span><svg><use href="#s-arrow"/></svg></a>
+</div></footer>
+<dialog id="viewer" aria-labelledby="caption">
+ <button id="close" class="x" type="button" aria-label="Close"><svg><use href="#s-cross"/></svg></button>
+ <div class="preview"><img id="full" alt=""></div>
+ <div class="tools">
+   <span id="counter"></span><b id="caption"></b>
+   <a download id="saveimage" aria-label="Save original image"><svg><use href="#s-download"/></svg></a>
+   <button type="button" id="prev" aria-label="Previous"><svg><use href="#s-arrow"/></svg></button>
+   <button type="button" id="next" aria-label="Next"><svg><use href="#s-arrow"/></svg></button>
+ </div>
+</dialog>
+</body>
+</html>

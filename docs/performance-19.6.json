@@ -1,0 +1,245 @@
+{
+  "method": "Native WebGPU surface acquisitions, high, no generated frames, headless offline Chrome, WASD plus pointer drag, 12 s per run. Initial loading time is wall-clock and includes harness overhead.",
+  "device": "GeForce RTX 3070",
+  "samples": [
+    {
+      "base": {
+        "file": "白汐市_19.5_外港交锋_ArcForge2.html",
+        "width": 1920,
+        "height": 1080,
+        "frames": 929,
+        "readySeconds": 34.44,
+        "runs": [
+          {
+            "label": "drag0",
+            "hz": 35.97,
+            "p50": 26.7,
+            "p95": 44.4,
+            "p99": 56.7,
+            "max": 89.3,
+            "vsync95": 40.1,
+            "count": 438,
+            "slow": 57
+          },
+          {
+            "label": "drag1",
+            "hz": 40.82,
+            "p50": 23.6,
+            "p95": 33.1,
+            "p99": 39.0,
+            "max": 46.2,
+            "vsync95": 40.0,
+            "count": 491,
+            "slow": 24
+          }
+        ],
+        "overallHz": 38.38,
+        "p95Ms": 38.0,
+        "over33Ms": 81,
+        "maxMs": 89.3,
+        "otherBrowsers": 0,
+        "maxDeviceMiB": 6147.0
+      },
+      "release": {
+        "file": "白汐市_19.6_杏花里_ArcForge2.1.html",
+        "width": 1920,
+        "height": 1080,
+        "frames": 1295,
+        "readySeconds": 39.02,
+        "runs": [
+          {
+            "label": "drag0",
+            "hz": 54.5,
+            "p50": 17.7,
+            "p95": 24.2,
+            "p99": 29.5,
+            "max": 50.1,
+            "vsync95": 26.7,
+            "count": 655,
+            "slow": 2
+          },
+          {
+            "label": "drag1",
+            "hz": 53.34,
+            "p50": 18.2,
+            "p95": 24.9,
+            "p99": 29.3,
+            "max": 41.1,
+            "vsync95": 26.7,
+            "count": 640,
+            "slow": 3
+          }
+        ],
+        "overallHz": 53.92,
+        "p95Ms": 24.6,
+        "over33Ms": 5,
+        "maxMs": 50.1,
+        "otherBrowsers": 0,
+        "maxDeviceMiB": 6717.0
+      }
+    },
+    {
+      "base": {
+        "file": "白汐市_19.5_外港交锋_ArcForge2.html",
+        "width": 2560,
+        "height": 1440,
+        "frames": 849,
+        "readySeconds": 32.77,
+        "runs": [
+          {
+            "label": "drag0",
+            "hz": 31.91,
+            "p50": 28.8,
+            "p95": 57.0,
+            "p99": 76.2,
+            "max": 105.2,
+            "vsync95": 53.4,
+            "count": 392,
+            "slow": 84
+          },
+          {
+            "label": "drag1",
+            "hz": 37.97,
+            "p50": 25.7,
+            "p95": 34.3,
+            "p99": 44.9,
+            "max": 192.9,
+            "vsync95": 40.0,
+            "count": 457,
+            "slow": 29
+          }
+        ],
+        "overallHz": 34.91,
+        "p95Ms": 44.7,
+        "over33Ms": 113,
+        "maxMs": 192.9,
+        "otherBrowsers": 0,
+        "maxDeviceMiB": 6404.0
+      },
+      "release": {
+        "file": "白汐市_19.6_杏花里_ArcForge2.1.html",
+        "width": 2560,
+        "height": 1440,
+        "frames": 1168,
+        "readySeconds": 38.59,
+        "runs": [
+          {
+            "label": "drag0",
+            "hz": 44.21,
+            "p50": 21.0,
+            "p95": 34.3,
+            "p99": 46.1,
+            "max": 72.9,
+            "vsync95": 39.9,
+            "count": 542,
+            "slow": 34
+          },
+          {
+            "label": "drag1",
+            "hz": 52.1,
+            "p50": 18.8,
+            "p95": 25.1,
+            "p99": 29.8,
+            "max": 35.8,
+            "vsync95": 26.7,
+            "count": 626,
+            "slow": 2
+          }
+        ],
+        "overallHz": 48.12,
+        "p95Ms": 30.8,
+        "over33Ms": 36,
+        "maxMs": 72.9,
+        "otherBrowsers": 0,
+        "maxDeviceMiB": 7164.0
+      }
+    },
+    {
+      "base": {
+        "file": "白汐市_19.5_外港交锋_ArcForge2.html",
+        "width": 1440,
+        "height": 810,
+        "frames": 1360,
+        "readySeconds": 33.28,
+        "runs": [
+          {
+            "label": "drag0",
+            "hz": 35.56,
+            "p50": 26.6,
+            "p95": 43.9,
+            "p99": 60.4,
+            "max": 96.3,
+            "vsync95": 40.1,
+            "count": 434,
+            "slow": 62
+          },
+          {
+            "label": "drag1",
+            "hz": 35.99,
+            "p50": 26.9,
+            "p95": 39.0,
+            "p99": 56.4,
+            "max": 100.5,
+            "vsync95": 40.0,
+            "count": 433,
+            "slow": 58
+          },
+          {
+            "label": "drag2",
+            "hz": 40.97,
+            "p50": 23.9,
+            "p95": 31.4,
+            "p99": 38.7,
+            "max": 49.6,
+            "vsync95": 26.8,
+            "count": 493,
+            "slow": 10
+          }
+        ],
+        "overallHz": 37.5,
+        "p95Ms": 38.1,
+        "over33Ms": 130,
+        "maxMs": 100.5,
+        "otherBrowsers": 0,
+        "maxDeviceMiB": 6067.0
+      },
+      "release": {
+        "file": "白汐市_19.6_杏花里_ArcForge2.1.html",
+        "width": 1440,
+        "height": 810,
+        "frames": 1340,
+        "readySeconds": 36.34,
+        "runs": [
+          {
+            "label": "drag0",
+            "hz": 55.3,
+            "p50": 17.6,
+            "p95": 24.8,
+            "p99": 28.1,
+            "max": 33.8,
+            "vsync95": 26.7,
+            "count": 664,
+            "slow": 2
+          },
+          {
+            "label": "drag1",
+            "hz": 56.28,
+            "p50": 17.2,
+            "p95": 23.8,
+            "p99": 30.8,
+            "max": 44.4,
+            "vsync95": 26.7,
+            "count": 676,
+            "slow": 6
+          }
+        ],
+        "overallHz": 55.79,
+        "p95Ms": 24.2,
+        "over33Ms": 8,
+        "maxMs": 44.4,
+        "otherBrowsers": 0,
+        "maxDeviceMiB": 6689.0
+      }
+    }
+  ]
+}
